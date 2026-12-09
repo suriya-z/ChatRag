@@ -125,7 +125,7 @@ export function ShareChatButton({ className }: ShareChatButtonProps) {
           onClick={() => setIsOpen(true)}
           disabled={!currentChatId}
           className={cn(
-            "flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-200 bg-transparent hover:bg-[#FFE0D0] dark:bg-transparent dark:hover:bg-[#424242] transition-colors backdrop-blur-md rounded-lg",
+            "flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-200 bg-transparent hover:bg-[#e4e4e4] dark:bg-transparent dark:hover:bg-[#424242] transition-colors backdrop-blur-md rounded-lg",
             className
           )}
         >
@@ -135,7 +135,7 @@ export function ShareChatButton({ className }: ShareChatButtonProps) {
       </PortalTooltip>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="sm:max-w-md bg-[#FFFAF5] dark:bg-[#212121]">
+        <DialogContent className="sm:max-w-md bg-[#fafafa] dark:bg-[#212121]">
           <DialogHeader>
             <DialogTitle>{t('shareChatTitle')}</DialogTitle>
             <DialogDescription>
@@ -153,7 +153,7 @@ export function ShareChatButton({ className }: ShareChatButtonProps) {
             <Button
               onClick={handleShare}
               disabled={isLoading}
-              className="bg-[#FF6417] hover:bg-[#E05A15] text-white dark:bg-[#2A2A2A] dark:hover:bg-[#1A1A1A]"
+              className="bg-[#a08672] hover:bg-[#8c7461] text-white dark:bg-[#2A2A2A] dark:hover:bg-[#1A1A1A]"
             >
               {isLoading ? t('generatingLink') : t('generateShareLink')}
             </Button>
@@ -164,11 +164,11 @@ export function ShareChatButton({ className }: ShareChatButtonProps) {
                   type="text"
                   readOnly
                   value={shareUrl}
-                  className="flex-1 p-2 rounded-md bg-[#FFF0E8] dark:bg-[#1A1A1A] border border-[#E0D5C9] dark:border-[#3A3A3A] text-gray-900 dark:text-white"
+                  className="flex-1 p-2 rounded-md bg-[#f5f5f5] dark:bg-[#1A1A1A] border border-[#d4d4d4] dark:border-[#3A3A3A] text-gray-900 dark:text-white"
                 />
                 <Button
                   onClick={handleCopy}
-                  className="bg-[#FF6417] hover:bg-[#E05A15] text-white dark:bg-[#2A2A2A] dark:hover:bg-[#1A1A1A]"
+                  className="bg-[#a08672] hover:bg-[#8c7461] text-white dark:bg-[#2A2A2A] dark:hover:bg-[#1A1A1A]"
                 >
                   {t('copy')}
                 </Button>

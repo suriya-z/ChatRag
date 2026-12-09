@@ -67,7 +67,7 @@ export function ThemeProvider({
     root.classList.add(resolvedTheme);
     
     // Set background color CSS variable
-    root.style.setProperty('--bg-color', '#000000');
+    root.style.setProperty('--bg-color', 'hsl(var(--background))');
     
     window.localStorage.setItem(storageKey, theme);
   }, [theme, resolvedTheme, storageKey]);

@@ -4,21 +4,22 @@ import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/components/theme-provider';
 import { useLanguage } from '@/components/providers/language-provider';
 import { PortalTooltip } from './portal-tooltip';
+import { nextTheme } from '@/lib/theme-toggle';
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const { t } = useLanguage();
 
   return (
     <PortalTooltip content={t('themeToggle')}>
       <button
-        onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-        className="flex items-center justify-center w-10 h-10 bg-transparent hover:bg-[#FFE0D0] dark:bg-transparent dark:hover:bg-[#424242] transition-colors rounded-lg"
+        onClick={() => setTheme(nextTheme(resolvedTheme))}
+        className="flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1] transition-colors"
       >
-        {theme === 'light' ? (
-          <Moon className="h-[18px] w-[18px] text-gray-800 dark:text-gray-200" />
+        {resolvedTheme === 'light' ? (
+          <Moon className="h-[18px] w-[18px]" />
         ) : (
-          <Sun className="h-[18px] w-[18px] text-gray-800 dark:text-gray-200" />
+          <Sun className="h-[18px] w-[18px]" />
         )}
         <span className="sr-only">Toggle theme</span>
       </button>

@@ -181,7 +181,7 @@ const ChatItem = React.memo(({
         "w-full flex items-center justify-between rounded-lg transition-colors group cursor-pointer",
         "px-3 py-3 lg:py-2 text-sm",
         "chat-item-hover", // Mobile-safe hover from CSS
-        "[&:has([data-state=open])]:bg-[#FFE8DC] dark:[&:has([data-state=open])]:bg-[#2F2F2F]",
+        "[&:has([data-state=open])]:bg-[#e8e8e8] dark:[&:has([data-state=open])]:bg-[#2F2F2F]",
         className
       )}
     >
@@ -530,7 +530,7 @@ const FolderItem = React.memo(({
       <div className={cn(
         "w-full flex items-center justify-between rounded-lg transition-colors group cursor-pointer px-3 py-2 text-sm",
         "folder-item-hover", // Mobile-safe hover from CSS
-        "[&:has([data-state=open])]:bg-[#FFE8DC] dark:[&:has([data-state=open])]:bg-[#2F2F2F]"
+        "[&:has([data-state=open])]:bg-[#e8e8e8] dark:[&:has([data-state=open])]:bg-[#2F2F2F]"
       )}>
         <div
           className="flex items-center space-x-2 min-w-0 flex-1"
@@ -922,8 +922,8 @@ const ScrollingTitle = React.memo(({ title, className, isMenuOpen = false, uniqu
 ScrollingTitle.displayName = 'ScrollingTitle';
 
 // Local storage cache key
-const CHATS_CACHE_KEY = 'chatrag_sidebar_chats';
-const CACHE_EXPIRY_KEY = 'chatrag_sidebar_cache_expiry';
+const CHATS_CACHE_KEY = 'runerag_sidebar_chats';
+const CACHE_EXPIRY_KEY = 'runerag_sidebar_cache_expiry';
 const CACHE_EXPIRY_TIME = 5 * 60 * 1000; // 5 minutes
 const MAX_CHATS_TO_CACHE = 10; // Limit to storing only 10 most recent chats
 
@@ -1058,7 +1058,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
   }, []);
 
   // Initialize sidebar button configuration
-  const [sidebarButtonText, setSidebarButtonText] = useState<string>('Pulsar');
+  const [sidebarButtonText, setSidebarButtonText] = useState<string>('RuneRAG');
   const [sidebarButtonUrl, setSidebarButtonUrl] = useState<string>('https://www.chatrag.ai/');
 
   useEffect(() => {
@@ -1066,7 +1066,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
     const savedButtonText = localStorage.getItem('SIDEBAR_BUTTON_TEXT');
     const savedButtonUrl = localStorage.getItem('SIDEBAR_BUTTON_URL');
 
-    if (savedButtonText && savedButtonText !== 'ChatRAG') { setSidebarButtonText(savedButtonText); } else { setSidebarButtonText('Pulsar'); localStorage.setItem('SIDEBAR_BUTTON_TEXT', 'Pulsar'); }
+    if (savedButtonText && savedButtonText !== 'RuneRAG') { setSidebarButtonText(savedButtonText); } else { setSidebarButtonText('RuneRAG'); localStorage.setItem('SIDEBAR_BUTTON_TEXT', 'RuneRAG'); }
     if (savedButtonUrl) setSidebarButtonUrl(savedButtonUrl);
 
     // Then fetch latest from server
@@ -1292,9 +1292,9 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
       }
     };
 
-    window.addEventListener('chatrag:voice-session-ended', handleVoiceSessionEnd);
+    window.addEventListener('runerag:voice-session-ended', handleVoiceSessionEnd);
     return () => {
-      window.removeEventListener('chatrag:voice-session-ended', handleVoiceSessionEnd);
+      window.removeEventListener('runerag:voice-session-ended', handleVoiceSessionEnd);
     };
   }, [fetchChats, orgId, updateCache, setCurrentChat, toast]);
 
@@ -1955,7 +1955,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
               "w-full z-[9999] lg:w-64 lg:z-[60]",
               // Ensure full viewport coverage on mobile
               "h-screen lg:h-full",
-              theme === 'dark' ? "bg-[#212121]" : "bg-[#FFF1E5]"
+              theme === 'dark' ? "bg-[#212121]" : "bg-[#f5f5f5]"
             )}
             style={
               isChromeIOS ? {
@@ -1969,8 +1969,8 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
             <div className={cn(
               "h-full w-full",
               // Remove border on mobile, keep on desktop
-              "lg:border-r border-[#FFE0D0] dark:border-[#2F2F2F]",
-              theme === 'dark' ? "bg-[#212121]" : "bg-[#FFF1E5]",
+              "lg:border-r border-[#e4e4e4] dark:border-[#2F2F2F]",
+              theme === 'dark' ? "bg-[#212121]" : "bg-[#f5f5f5]",
               "sidebar-main-container"
             )}>
               <div className="flex flex-col h-full sidebar-content">
@@ -1980,8 +1980,8 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                     "flex items-center justify-between border-b relative z-[70]",
                     // Mobile: larger height, Desktop: current height
                     "h-16 lg:h-16 px-4 lg:px-6",
-                    "border-[#FFE0D0] dark:border-[#2F2F2F]",
-                    theme === 'dark' ? "bg-[#212121]" : "bg-[#FFF1E5]"
+                    "border-[#e4e4e4] dark:border-[#2F2F2F]",
+                    theme === 'dark' ? "bg-[#212121]" : "bg-[#f5f5f5]"
                   )}
                 >
                   {/* Mobile Header Layout */}
@@ -1989,7 +1989,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                     {/* Left: Back/Close Button */}
                     <button
                       onClick={onClose}
-                      className="flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-200 hover:bg-[#FFE0D0] dark:hover:bg-[#424242] rounded-lg transition-all duration-200"
+                      className="flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-200 hover:bg-[#e4e4e4] dark:hover:bg-[#424242] rounded-lg transition-all duration-200"
                     >
                       <ArrowLeft className="h-6 w-6" />
                     </button>
@@ -2011,7 +2011,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                     <PortalTooltip content={t('closeSidebar')} align="right">
                       <button
                         onClick={onClose}
-                        className="flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#FFE0D0] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]"
+                        className="flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#e4e4e4] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]"
                       >
                         <PanelLeft className="h-5 w-5" />
                       </button>
@@ -2022,8 +2022,8 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                           <button
                             onClick={handleSearchToggle}
                             className={cn(
-                              "flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#FFE0D0] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]",
-                              isSearching && "bg-[#FFE0D0] dark:bg-[#424242]"
+                              "flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#e4e4e4] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]",
+                              isSearching && "bg-[#e4e4e4] dark:bg-[#424242]"
                             )}
                           >
                             <Search className="h-5 w-5" />
@@ -2034,8 +2034,8 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                         <button
                           onClick={handleSearchToggle}
                           className={cn(
-                            "flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#FFE0D0] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]",
-                            "bg-[#FFE0D0] dark:bg-[#424242]"
+                            "flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#e4e4e4] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]",
+                            "bg-[#e4e4e4] dark:bg-[#424242]"
                           )}
                         >
                           <Search className="h-5 w-5" />
@@ -2047,7 +2047,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                             e.stopPropagation();
                             dispatch({ type: 'OPEN_CREATE_FOLDER_MODAL' });
                           }}
-                          className="flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#FFE0D0] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]"
+                          className="flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#e4e4e4] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]"
                         >
                           <FolderPlus className="h-5 w-5" />
                         </button>
@@ -2059,7 +2059,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                               e.stopPropagation();
                               onNewChat();
                             }}
-                            className="flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#FFE0D0] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]"
+                            className="flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-200 hover:bg-[#e4e4e4] dark:hover:bg-[#424242] rounded-lg transition-all duration-200 group relative z-[101]"
                           >
                             <SquarePen className="h-5 w-5" />
                           </button>
@@ -2070,7 +2070,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                 </div>
 
                 {/* Mobile Search Bar */}
-                <div className="lg:hidden border-b border-[#FFE0D0] dark:border-[#2F2F2F] px-4 py-3">
+                <div className="lg:hidden border-b border-[#e4e4e4] dark:border-[#2F2F2F] px-4 py-3">
                   {/* Search input - full width */}
                   <div className="relative mb-3">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -2079,7 +2079,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                       placeholder={t('search')}
                       value={localSearchQuery}
                       onChange={(e) => debouncedSetSearchQuery(e.target.value)}
-                      className="w-full pl-10 bg-[#EFE1D5] dark:bg-[#2F2F2F] border-[#FFE0D0] dark:border-[#424242] focus:ring-[#FF6417] dark:focus:ring-[#424242] h-11"
+                      className="w-full pl-10 bg-[#e8e8e8] dark:bg-[#2F2F2F] border-[#e4e4e4] dark:border-[#424242] focus:ring-[#a08672] dark:focus:ring-[#424242] h-11"
                     />
                   </div>
 
@@ -2091,7 +2091,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                           e.stopPropagation();
                           onNewChat();
                         }}
-                        className="flex-1 h-11 min-h-[44px] rounded-lg bg-[#FF6417] hover:bg-[#E55A15] text-white flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#FF6417] focus:ring-offset-2 text-sm font-medium box-border"
+                        className="flex-1 h-11 min-h-[44px] rounded-lg bg-[#a08672] hover:bg-[#8c7461] text-white flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#a08672] focus:ring-offset-2 text-sm font-medium box-border"
                       >
                         <SquarePen className="h-4 w-4" />
                         <span>{t('newChat')}</span>
@@ -2102,7 +2102,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                         e.stopPropagation();
                         dispatch({ type: 'OPEN_CREATE_FOLDER_MODAL' });
                       }}
-                      className="flex-1 min-h-[46px] rounded-lg border border-[#FFE0D0] dark:border-[#424242] bg-transparent hover:bg-[#FFE0D0] dark:hover:bg-[#2F2F2F] text-gray-700 dark:text-gray-200 flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#FF6417] focus:ring-offset-2 text-sm font-medium box-border"
+                      className="flex-1 min-h-[46px] rounded-lg border border-[#e4e4e4] dark:border-[#424242] bg-transparent hover:bg-[#e4e4e4] dark:hover:bg-[#2F2F2F] text-gray-700 dark:text-gray-200 flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#a08672] focus:ring-offset-2 text-sm font-medium box-border"
                     >
                       <FolderPlus className="h-4 w-4" />
                       <span>{t('newFolder')}</span>
@@ -2112,7 +2112,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
 
                 {/* Organization Switcher (Multi-tenant only) */}
                 {isMultiTenant() && (
-                  <div className="border-b border-[#FFE0D0] dark:border-[#2F2F2F] px-4 py-3 relative z-50">
+                  <div className="border-b border-[#e4e4e4] dark:border-[#2F2F2F] px-4 py-3 relative z-50">
                     <OrganizationSwitcher />
                   </div>
                 )}
@@ -2140,8 +2140,8 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                       }}
                       className={cn(
                         "border-b overflow-hidden hidden lg:block",
-                        "border-[#FFE0D0] dark:border-[#2F2F2F]",
-                        theme === 'dark' ? "bg-[#212121]" : "bg-[#FFF1E5]"
+                        "border-[#e4e4e4] dark:border-[#2F2F2F]",
+                        theme === 'dark' ? "bg-[#212121]" : "bg-[#f5f5f5]"
                       )}
                     >
                       <motion.div
@@ -2174,7 +2174,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                           placeholder={t('searchChats')}
                           value={localSearchQuery}
                           onChange={(e) => debouncedSetSearchQuery(e.target.value)}
-                          className="w-full bg-[#EFE1D5] dark:bg-[#2F2F2F] border-[#FFE0D0] dark:border-[#424242] focus:ring-[#FF6417] dark:focus:ring-[#424242]"
+                          className="w-full bg-[#e8e8e8] dark:bg-[#2F2F2F] border-[#e4e4e4] dark:border-[#424242] focus:ring-[#a08672] dark:focus:ring-[#424242]"
                         />
                       </motion.div>
                     </motion.div>
@@ -2193,14 +2193,14 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                     className={cn(
                       "flex-1 overflow-y-auto scrollbar",
                       "scrollbar-w-3",
-                      "scrollbar-track-[#FFF1E5] dark:scrollbar-track-[#212121]",
-                      "scrollbar-thumb-[#EADDD7]",
+                      "scrollbar-track-[#f5f5f5] dark:scrollbar-track-[#212121]",
+                      "scrollbar-thumb-[#dcdcdc]",
                       "dark:scrollbar-thumb-[#2F2F2F]",
-                      "group-hover/sidebar:scrollbar-thumb-[#D4C0B6]",
+                      "group-hover/sidebar:scrollbar-thumb-[#d4d4d4]",
                       "group-hover/sidebar:dark:scrollbar-thumb-[#424242]",
-                      "group-data-[state=dimmed]/root:scrollbar-thumb-[#EADDD7]",
+                      "group-data-[state=dimmed]/root:scrollbar-thumb-[#dcdcdc]",
                       "group-data-[state=dimmed]/root:dark:scrollbar-thumb-[#2F2F2F]",
-                      theme === 'dark' ? "bg-[#212121]" : "bg-[#FFF1E5]"
+                      theme === 'dark' ? "bg-[#212121]" : "bg-[#f5f5f5]"
                     )}
                   >
                     <div className="p-4 space-y-4">
@@ -2539,8 +2539,8 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                     variants={childVariants}
                     className={cn(
                       "p-4 border-t",
-                      "border-[#FFE0D0] dark:border-[#2F2F2F]",
-                      theme === 'dark' ? "bg-[#212121]" : "bg-[#FFF1E5]"
+                      "border-[#e4e4e4] dark:border-[#2F2F2F]",
+                      theme === 'dark' ? "bg-[#212121]" : "bg-[#f5f5f5]"
                     )}
                     style={
                       isIOSSafari ? {
@@ -2554,7 +2554,7 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                       href={sidebarButtonUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center space-x-2 px-3 py-2 text-sm rounded-lg hover:bg-[#FFE8DC] dark:hover:bg-[#2F2F2F] transition-all duration-200"
+                      className="flex items-center space-x-2 px-3 py-2 text-sm rounded-lg hover:bg-[#e8e8e8] dark:hover:bg-[#2F2F2F] transition-all duration-200"
                     >
                       <ExternalLink className="h-4 w-4" />
                       <span>{sidebarButtonText}</span>
@@ -2590,8 +2590,8 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
             }}
             className={cn(
               "w-full max-w-md rounded-xl shadow-lg border",
-              "bg-[#FFF1E5] dark:bg-[#212121]",
-              "border-[#FFE0D0] dark:border-[#2F2F2F]"
+              "bg-[#f5f5f5] dark:bg-[#212121]",
+              "border-[#e4e4e4] dark:border-[#2F2F2F]"
             )}
           >
             <div className="p-6">
@@ -2610,9 +2610,9 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                   onClick={handleCancelDelete}
                   className={cn(
                     "px-4 py-2 rounded-lg font-medium transition-all duration-200",
-                    "bg-transparent hover:bg-[#FFE0D0] dark:hover:bg-[#2F2F2F]",
+                    "bg-transparent hover:bg-[#e4e4e4] dark:hover:bg-[#2F2F2F]",
                     "text-gray-700 dark:text-gray-300",
-                    "border border-[#FFE0D0] dark:border-[#424242]"
+                    "border border-[#e4e4e4] dark:border-[#424242]"
                   )}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -2668,8 +2668,8 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
             }}
             className={cn(
               "w-full max-w-md rounded-xl shadow-lg border",
-              "bg-[#FFF1E5] dark:bg-[#212121]",
-              "border-[#FFE0D0] dark:border-[#2F2F2F]"
+              "bg-[#f5f5f5] dark:bg-[#212121]",
+              "border-[#e4e4e4] dark:border-[#2F2F2F]"
             )}
           >
             <div className="p-6">
@@ -2704,9 +2704,9 @@ export function Sidebar({ isOpen, onClose, onNewChat, onSelectChat, userEmail, o
                   onClick={handleCancelFolderDelete}
                   className={cn(
                     "px-4 py-2 rounded-lg font-medium transition-all duration-200",
-                    "bg-transparent hover:bg-[#FFE0D0] dark:hover:bg-[#2F2F2F]",
+                    "bg-transparent hover:bg-[#e4e4e4] dark:hover:bg-[#2F2F2F]",
                     "text-gray-700 dark:text-gray-300",
-                    "border border-[#FFE0D0] dark:border-[#424242]"
+                    "border border-[#e4e4e4] dark:border-[#424242]"
                   )}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}

@@ -1093,6 +1093,7 @@ export function DocumentDashboard({
             <button
               ref={triggerRef}
               type="button"
+              aria-label={tooltip}
               onClick={() => { }}
               disabled={disabled || isProcessing}
               className={cn(
@@ -1100,12 +1101,12 @@ export function DocumentDashboard({
                 className,
                 !className && "inline-flex h-9 w-9 items-center justify-center rounded-xl p-2 transition-colors",
                 !className && (isActive
-                  ? "bg-white dark:bg-[#1A1A1A] hover:bg-[#FFE0D0] dark:hover:bg-[#212121] text-gray-900 dark:text-white border border-[#333333] dark:border-0"
-                  : "bg-[#FFF0E8] dark:bg-[#212121] hover:bg-white dark:hover:bg-[#1A1A1A] text-gray-700 dark:text-gray-300 border border-[#333333] dark:border-0"),
+                  ? "bg-white dark:bg-[#1A1A1A] hover:bg-[#e4e4e4] dark:hover:bg-[#212121] text-gray-900 dark:text-white border border-[#333333] dark:border-0"
+                  : "bg-[#f5f5f5] dark:bg-[#212121] hover:bg-white dark:hover:bg-[#1A1A1A] text-gray-700 dark:text-gray-300 border border-[#333333] dark:border-0"),
                 (disabled || isProcessing) && "opacity-50 cursor-not-allowed"
               )}
               style={{
-                backgroundColor: open && !className ? (isDarkMode ? '#2E2E2E' : '#FFE8DC') : undefined
+                backgroundColor: open && !className ? (isDarkMode ? '#2E2E2E' : '#e8e8e8') : undefined
               }}
             >
               <HardDriveUpload className="h-5 w-5" />
@@ -1124,12 +1125,12 @@ export function DocumentDashboard({
               className,
               !className && "inline-flex h-9 w-9 items-center justify-center rounded-xl p-2 transition-colors",
               !className && (isActive
-                ? "bg-white dark:bg-[#1A1A1A] hover:bg-[#FFE0D0] dark:hover:bg-[#212121] text-gray-900 dark:text-white border border-[#333333] dark:border-0"
-                : "bg-[#FFF0E8] dark:bg-[#212121] hover:bg-white dark:hover:bg-[#1A1A1A] text-gray-700 dark:text-gray-300 border border-[#333333] dark:border-0"),
+                ? "bg-white dark:bg-[#1A1A1A] hover:bg-[#e4e4e4] dark:hover:bg-[#212121] text-gray-900 dark:text-white border border-[#333333] dark:border-0"
+                : "bg-[#f5f5f5] dark:bg-[#212121] hover:bg-white dark:hover:bg-[#1A1A1A] text-gray-700 dark:text-gray-300 border border-[#333333] dark:border-0"),
               (disabled || isProcessing) && "opacity-50 cursor-not-allowed"
             )}
             style={{
-              backgroundColor: open && !className ? (isDarkMode ? '#2E2E2E' : '#FFE8DC') : undefined
+              backgroundColor: open && !className ? (isDarkMode ? '#2E2E2E' : '#e8e8e8') : undefined
             }}
           >
             <HardDriveUpload className="h-5 w-5" />
@@ -1139,7 +1140,7 @@ export function DocumentDashboard({
 
       <DialogContent
         ref={dialogRef}
-        className="max-w-[calc(100vw-1rem)] sm:max-w-[800px] max-h-[85vh] w-full flex flex-col bg-[#FFF1E5] dark:bg-[#212121] rounded-xl document-dialog mx-auto"
+        className="max-w-[calc(100vw-1rem)] sm:max-w-[800px] max-h-[85vh] w-full flex flex-col bg-[#f5f5f5] dark:bg-[#212121] rounded-xl document-dialog mx-auto"
         onPointerDownOutside={() => setOpen(false)}
         onEscapeKeyDown={() => setOpen(false)}
       >
@@ -1147,7 +1148,7 @@ export function DocumentDashboard({
           {/* Custom close button with inline styles and important classes to ensure correct positioning */}
           <DialogPrimitive.Close
             style={{ position: 'absolute', right: '0.125rem', top: '0.125rem', zIndex: 100 }}
-            className="!absolute !right-0.5 !top-0.5 rounded-full p-2 bg-[#FFE0D0] dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-100 hover:bg-[#FF6417] dark:hover:bg-[#FF8A4D] hover:text-white dark:hover:text-white shadow-md transition-all duration-200 focus:outline-none cursor-pointer w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
+            className="!absolute !right-0.5 !top-0.5 rounded-full p-2 bg-[#e4e4e4] dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-100 hover:bg-[#a08672] dark:hover:bg-[#b39a86] hover:text-foreground dark:hover:text-foreground shadow-md transition-all duration-200 focus:outline-none cursor-pointer w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
             onClick={() => setOpen(false)}
           >
             <X className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
@@ -1173,7 +1174,7 @@ export function DocumentDashboard({
           >
             <TabsList
               className={cn(
-                "grid w-full bg-[#FFE0D0] dark:bg-[#2A2A2A] p-1 text-gray-600 dark:text-gray-400",
+                "grid w-full bg-[#e4e4e4] dark:bg-[#2A2A2A] p-1 text-gray-600 dark:text-gray-400",
                 readOnly
                   ? "grid-cols-1"
                   : (isNangoEnabled && connectorConfig?.feature_enabled && connectorConfig?.show_on_dashboard && isFirecrawlEnabled)
@@ -1203,20 +1204,20 @@ export function DocumentDashboard({
                 <>
                   <TabsTrigger
                     value="upload"
-                    className="data-[state=active]:bg-[#FF6417] dark:data-[state=active]:bg-[#FF6417] data-[state=active]:text-white dark:data-[state=active]:text-white text-sm px-3 h-9"
+                    className="data-[state=active]:bg-[#a08672] dark:data-[state=active]:bg-[#a08672] data-[state=active]:text-white dark:data-[state=active]:text-white text-sm px-3 h-9"
                   >
                     {t('uploadNew')}
                   </TabsTrigger>
                   <TabsTrigger
                     value="stored"
-                    className="data-[state=active]:bg-[#FF6417] dark:data-[state=active]:bg-[#FF6417] data-[state=active]:text-white dark:data-[state=active]:text-white text-sm px-3 h-9"
+                    className="data-[state=active]:bg-[#a08672] dark:data-[state=active]:bg-[#a08672] data-[state=active]:text-white dark:data-[state=active]:text-white text-sm px-3 h-9"
                   >
                     {t('storedDocuments')}
                   </TabsTrigger>
                   {(demoMode || (isNangoEnabled && connectorConfig?.feature_enabled && connectorConfig?.show_on_dashboard)) && (
                     <TabsTrigger
                       value="connectors"
-                      className="data-[state=active]:bg-[#FF6417] dark:data-[state=active]:bg-[#FF6417] data-[state=active]:text-white dark:data-[state=active]:text-white text-sm px-3 h-9"
+                      className="data-[state=active]:bg-[#a08672] dark:data-[state=active]:bg-[#a08672] data-[state=active]:text-white dark:data-[state=active]:text-white text-sm px-3 h-9"
                     >
                       {t('connectors') || 'Connectors'}
                     </TabsTrigger>
@@ -1224,7 +1225,7 @@ export function DocumentDashboard({
                   {(demoMode || isFirecrawlEnabled) && (
                     <TabsTrigger
                       value="scraper"
-                      className="data-[state=active]:bg-[#FF6417] dark:data-[state=active]:bg-[#FF6417] data-[state=active]:text-white dark:data-[state=active]:text-white text-sm px-3 h-9"
+                      className="data-[state=active]:bg-[#a08672] dark:data-[state=active]:bg-[#a08672] data-[state=active]:text-white dark:data-[state=active]:text-white text-sm px-3 h-9"
                     >
                       Web Scraper
                     </TabsTrigger>
@@ -1233,7 +1234,7 @@ export function DocumentDashboard({
               ) : (
                 <TabsTrigger
                   value="stored"
-                  className="data-[state=active]:bg-[#FF6417] dark:data-[state=active]:bg-[#FF6417] data-[state=active]:text-white dark:data-[state=active]:text-white col-span-2"
+                  className="data-[state=active]:bg-[#a08672] dark:data-[state=active]:bg-[#a08672] data-[state=active]:text-white dark:data-[state=active]:text-white col-span-2"
                 >
                   {t('documents')}
                 </TabsTrigger>
@@ -1249,12 +1250,12 @@ export function DocumentDashboard({
                       onDragLeave={handleDragLeave}
                       onDrop={handleDrop}
                       className={cn(
-                        "transition-all duration-200 bg-[#FFF0E8] dark:bg-[#1A1A1A] group border-2 border-dashed flex-shrink-0",
+                        "transition-all duration-200 bg-[#f5f5f5] dark:bg-[#1A1A1A] group border-2 border-dashed flex-shrink-0",
                         !files.length && "h-[280px]",
                         files.length && "h-[120px]",
                         isDragging
-                          ? "border-[#FF6417] dark:border-[#2A2A2A] bg-[#FFF0E8]/80 dark:bg-[#212121]"
-                          : "border-[#FF6417]/50 dark:border-[#2A2A2A] hover:bg-[#FFF0E8]/80 dark:hover:bg-[#212121]/50",
+                          ? "border-[#a08672] dark:border-[#2A2A2A] bg-[#f5f5f5]/80 dark:bg-[#212121]"
+                          : "border-[#a08672]/50 dark:border-[#2A2A2A] hover:bg-[#f5f5f5]/80 dark:hover:bg-[#212121]/50",
                       )}
                     >
                       <CardContent className={cn(
@@ -1263,11 +1264,11 @@ export function DocumentDashboard({
                       )}>
                         <div
                           className={cn(
-                            "rounded-full bg-[#FFE0D0] dark:bg-[#212121] ring-2 ring-offset-2 transition-all duration-200",
+                            "rounded-full bg-[#e4e4e4] dark:bg-[#212121] ring-2 ring-offset-2 transition-all duration-200",
                             !files.length ? "p-3" : "p-1.5",
                             isDragging
-                              ? "ring-[#FF6417] dark:ring-[#2A2A2A] ring-offset-white/20 dark:ring-offset-[#1A1A1A]"
-                              : "ring-[#FF6417] dark:ring-[#2A2A2A] ring-offset-[#FFF0E8] dark:ring-offset-[#1A1A1A] group-hover:ring-[#FF6417] dark:group-hover:ring-[#2A2A2A]",
+                              ? "ring-[#a08672] dark:ring-[#2A2A2A] ring-offset-white/20 dark:ring-offset-[#1A1A1A]"
+                              : "ring-[#a08672] dark:ring-[#2A2A2A] ring-offset-[#f5f5f5] dark:ring-offset-[#1A1A1A] group-hover:ring-[#a08672] dark:group-hover:ring-[#2A2A2A]",
                           )}
                         >
                           <FileUp className={cn(
@@ -1288,7 +1289,7 @@ export function DocumentDashboard({
                         <label
                           htmlFor="file-upload"
                           className={cn(
-                            "inline-flex cursor-pointer rounded-full font-medium text-white dark:text-white ring-1 ring-[#FF6417] dark:ring-[#3A3A3A] bg-[#FF6417] dark:bg-[#212121] hover:bg-[#E05A15] dark:hover:bg-[#1A1A1A] focus-visible:outline-none focus-visible:ring-2 transition-all duration-200",
+                            "inline-flex cursor-pointer rounded-full font-medium text-white dark:text-white ring-1 ring-[#a08672] dark:ring-[#3A3A3A] bg-[#a08672] dark:bg-[#212121] hover:bg-[#8c7461] dark:hover:bg-[#1A1A1A] focus-visible:outline-none focus-visible:ring-2 transition-all duration-200",
                             !files.length ? "px-4 py-2 text-base" : "px-2.5 py-0.5 text-xs"
                           )}
                         >
@@ -1309,9 +1310,9 @@ export function DocumentDashboard({
 
                     {files.length > 0 && (
                       <div className="flex-1 flex flex-col min-h-0">
-                        <div className="flex-1 border rounded-lg border-[#FFE0D0] dark:border-[#2A2A2A] bg-[#FFF0E8] dark:bg-[#212121] max-h-[140px]">
+                        <div className="flex-1 border rounded-lg border-[#e4e4e4] dark:border-[#2A2A2A] bg-[#f5f5f5] dark:bg-[#212121] max-h-[140px]">
                           <ScrollArea
-                            className="h-full [&_[data-radix-scroll-area-thumb]]:bg-[#FF6417]/50 dark:[&_[data-radix-scroll-area-thumb]]:bg-gray-400/50 [&_[data-radix-scroll-area-thumb]]:rounded-full"
+                            className="h-full [&_[data-radix-scroll-area-thumb]]:bg-[#a08672]/50 dark:[&_[data-radix-scroll-area-thumb]]:bg-gray-400/50 [&_[data-radix-scroll-area-thumb]]:rounded-full"
                             type="always"
                           >
                             <div>
@@ -1341,7 +1342,7 @@ export function DocumentDashboard({
 
                         <div className="flex justify-end pt-3 h-[40px] items-center">
                           <Button
-                            className="rounded-full bg-[#FF6417] font-medium text-white hover:bg-[#E05A15] dark:bg-[#212121] dark:text-white dark:hover:bg-[#1A1A1A] px-6 dark:border dark:border-[#3A3A3A]"
+                            className="rounded-full bg-[#a08672] font-medium text-white hover:bg-[#8c7461] dark:bg-[#212121] dark:text-white dark:hover:bg-[#1A1A1A] px-6 dark:border dark:border-[#3A3A3A]"
                             size="sm"
                             disabled={isProcessing}
                             onClick={handleUpload}
@@ -1359,7 +1360,7 @@ export function DocumentDashboard({
               {!readOnly && isFirecrawlEnabled && (
                 <TabsContent value="scraper" className="h-[320px]">
                   <div className="flex flex-col h-full">
-                    <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#FFE0D0] [&::-webkit-scrollbar-track]:dark:bg-[#2A2A2A] [&::-webkit-scrollbar-thumb]:bg-[#FF6417]/50 [&::-webkit-scrollbar-thumb]:dark:bg-[#3A3A3A] [&::-webkit-scrollbar-thumb]:rounded-full">
+                    <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#e4e4e4] [&::-webkit-scrollbar-track]:dark:bg-[#2A2A2A] [&::-webkit-scrollbar-thumb]:bg-[#a08672]/50 [&::-webkit-scrollbar-thumb]:dark:bg-[#3A3A3A] [&::-webkit-scrollbar-thumb]:rounded-full">
                       <UrlScraper
                         organizationId={isMultiTenant() && !isPersonalMode && currentOrganization ? currentOrganization.id : null}
                         onComplete={refreshDocuments}
@@ -1378,18 +1379,18 @@ export function DocumentDashboard({
                         placeholder={t('searchDocuments')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-9 bg-[#FFF0E8] dark:bg-[#1A1A1A] border-[#FFE0D0] dark:border-[#2A2A2A] text-gray-900 dark:text-white placeholder-gray-600 dark:placeholder-gray-500"
+                        className="pl-9 bg-[#f5f5f5] dark:bg-[#1A1A1A] border-[#e4e4e4] dark:border-[#2A2A2A] text-gray-900 dark:text-white placeholder-gray-600 dark:placeholder-gray-500"
                       />
                     </div>
                   </div>
 
                   <div
                     ref={tableContainerRef}
-                    className="flex-1 border border-[#FFE0D0] dark:border-[#2A2A2A] bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg overflow-hidden"
+                    className="flex-1 border border-[#e4e4e4] dark:border-[#2A2A2A] bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg overflow-hidden"
                   >
                     <div className="relative h-full">
                       {/* Resizable column divider - hidden for now */}
-                      <div ref={tableRef} className="h-full overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#FFE0D0] [&::-webkit-scrollbar-track]:dark:bg-[#2A2A2A] [&::-webkit-scrollbar-thumb]:bg-[#FF6417]/50 [&::-webkit-scrollbar-thumb]:dark:bg-[#3A3A3A] [&::-webkit-scrollbar-thumb]:rounded-full">
+                      <div ref={tableRef} className="h-full overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#e4e4e4] [&::-webkit-scrollbar-track]:dark:bg-[#2A2A2A] [&::-webkit-scrollbar-thumb]:bg-[#a08672]/50 [&::-webkit-scrollbar-thumb]:dark:bg-[#3A3A3A] [&::-webkit-scrollbar-thumb]:rounded-full">
                         <Table className="w-full">
                           <TableHeader>
                             <TableRow>
@@ -1416,17 +1417,17 @@ export function DocumentDashboard({
                                 {[...Array(5)].map((_, index) => (
                                   <TableRow key={`skeleton-${index}`} className="h-14 animate-pulse-subtle">
                                     <TableCell className="pl-4 pr-3">
-                                      <div className="h-4 bg-[#FFE0D0] dark:bg-[#2A2A2A] rounded w-3/4 opacity-60"></div>
+                                      <div className="h-4 bg-[#e4e4e4] dark:bg-[#2A2A2A] rounded w-3/4 opacity-60"></div>
                                     </TableCell>
                                     <TableCell className="pl-2 pr-2">
-                                      <div className="h-4 bg-[#FFE0D0] dark:bg-[#2A2A2A] rounded w-16 opacity-60"></div>
+                                      <div className="h-4 bg-[#e4e4e4] dark:bg-[#2A2A2A] rounded w-16 opacity-60"></div>
                                     </TableCell>
                                     <TableCell className="pl-2 pr-2">
-                                      <div className="h-4 bg-[#FFE0D0] dark:bg-[#2A2A2A] rounded w-12 opacity-60"></div>
+                                      <div className="h-4 bg-[#e4e4e4] dark:bg-[#2A2A2A] rounded w-12 opacity-60"></div>
                                     </TableCell>
                                     {!readOnly && (
                                       <TableCell className="text-center px-1">
-                                        <div className="h-7 w-7 bg-[#FFE0D0] dark:bg-[#2A2A2A] rounded mx-auto opacity-60"></div>
+                                        <div className="h-7 w-7 bg-[#e4e4e4] dark:bg-[#2A2A2A] rounded mx-auto opacity-60"></div>
                                       </TableCell>
                                     )}
                                   </TableRow>
@@ -1440,7 +1441,7 @@ export function DocumentDashboard({
                               </TableRow>
                             ) : (
                               filteredDocuments.map((doc) => (
-                                <TableRow key={doc.id} className="table-row-hover h-14 hover:bg-[#FFF0E8]/50 dark:hover:bg-[#212121]/50 transition-colors">
+                                <TableRow key={doc.id} className="table-row-hover h-14 hover:bg-[#f5f5f5]/50 dark:hover:bg-[#212121]/50 transition-colors">
                                   <TableCell className="pl-4 pr-3" style={{ maxWidth: '450px' }}>
                                     <div className="flex items-center gap-2">
                                       <div className="flex-1 min-w-0">
@@ -1481,7 +1482,7 @@ export function DocumentDashboard({
                                         )}
                                         {doc.source_provider === 'firecrawl' && (
                                           <div
-                                            className="mt-1 inline-flex max-w-full items-center rounded border border-[#FF6417]/30 bg-[#FFF0E8] px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-normal text-[#B54708] dark:border-[#3A3A3A] dark:bg-[#212121] dark:text-[#FFB38A]"
+                                            className="mt-1 inline-flex max-w-full items-center rounded border border-[#a08672]/30 bg-[#f5f5f5] px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-normal text-[#B54708] dark:border-[#3A3A3A] dark:bg-[#212121] dark:text-[#c8b5a6]"
                                             title={doc.source_file_id || doc.external_url || 'Firecrawl'}
                                           >
                                             Firecrawl
@@ -1499,7 +1500,7 @@ export function DocumentDashboard({
                                     <div className="flex items-center gap-1.5 overflow-hidden">
                                       <div className="flex -space-x-1 overflow-hidden flex-shrink-0">
                                         {doc.status === "processing" && (
-                                          <div className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] dark:bg-blue-500 animate-pulse" />
+                                          <div className="h-2.5 w-2.5 rounded-full bg-[#a08672] dark:bg-blue-500 animate-pulse" />
                                         )}
                                         {doc.status === "failed" && (
                                           <div className="h-2.5 w-2.5 rounded-full bg-[#F87171] dark:bg-red-500" />
@@ -1544,8 +1545,8 @@ export function DocumentDashboard({
                                               className={cn(
                                                 "h-3.5 w-3.5 transition-colors",
                                                 doc.external_url
-                                                  ? "text-[#FF6417] hover:text-[#FF6417]/80"
-                                                  : "text-gray-600 dark:text-gray-400 hover:text-[#FF6417]"
+                                                  ? "text-[#a08672] hover:text-[#a08672]/80"
+                                                  : "text-gray-600 dark:text-gray-400 hover:text-[#a08672]"
                                               )}
                                             />
                                           )}
@@ -1587,7 +1588,7 @@ export function DocumentDashboard({
               {isNangoEnabled && connectorConfig?.feature_enabled && connectorConfig?.show_on_dashboard && (
                 <TabsContent value="connectors" className="h-[320px]">
                   <div className="flex flex-col h-full">
-                    <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#FFE0D0] [&::-webkit-scrollbar-track]:dark:bg-[#2A2A2A] [&::-webkit-scrollbar-thumb]:bg-[#FF6417]/50 [&::-webkit-scrollbar-thumb]:dark:bg-[#3A3A3A] [&::-webkit-scrollbar-thumb]:rounded-full">
+                    <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#e4e4e4] [&::-webkit-scrollbar-track]:dark:bg-[#2A2A2A] [&::-webkit-scrollbar-thumb]:bg-[#a08672]/50 [&::-webkit-scrollbar-thumb]:dark:bg-[#3A3A3A] [&::-webkit-scrollbar-thumb]:rounded-full">
                       <ConnectorGrid
                         onConnectionChange={() => {
                           // Refresh documents when a new connection is made
@@ -1664,7 +1665,7 @@ export function DocumentDashboard({
         }
         
         .document-dialog {
-          background-color: #FFF1E5 !important; 
+          background-color: #f5f5f5 !important; 
           backdrop-filter: none !important;
           -webkit-backdrop-filter: none !important;
           margin: 1rem auto !important;
@@ -1736,7 +1737,7 @@ export function DocumentDashboard({
         
         .resize-column-divider:hover,
         .resize-column-divider.active {
-          background-color: #FF6417;
+          background-color: #a08672;
           width: 6px;
         }
         

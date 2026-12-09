@@ -371,7 +371,7 @@ export function ArtifactSidebar({
         {isOpen && (
           <motion.aside
             ref={sidebarRef}
-            className="fixed right-2 top-4 bottom-4 z-[60] bg-[#090a0f] border border-[#1a1c24] rounded-[4px] overflow-hidden shadow-2xl"
+            className="fixed right-2 top-4 bottom-4 z-[60] bg-background border border-border rounded-[4px] overflow-hidden shadow-2xl"
             style={{ width: `${width}px` }}
             initial={{ x: '100%' }}
             animate={{ x: 0, transition: { type: 'spring', stiffness: 300, damping: 30, mass: 1 } }}
@@ -379,14 +379,14 @@ export function ArtifactSidebar({
           >
             <div className="flex h-full flex-col">
               {/* Header - Modern design matching sources sidebar */}
-              <div className="flex items-center justify-between px-6 py-4 bg-[#11131a] border-b border-[#1a1c24]">
+              <div className="flex items-center justify-between px-6 py-4 bg-card border-b border-border">
                 <h2 className="text-lg font-semibold text-white tracking-tight">
                   {displayTitle}
                 </h2>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleCopy}
-                    className="group relative flex items-center justify-center w-8 h-8 rounded-[4px] text-gray-300 hover:text-white bg-[#090a0f] hover:bg-[#181b24] border border-[#1a1c24] hover:border-[#38bdf8] transition-colors"
+                    className="group relative flex items-center justify-center w-8 h-8 rounded-[4px] text-gray-300 hover:text-foreground bg-background hover:bg-secondary border border-border hover:border-[#a08672] transition-colors"
                     title="Copy code"
                   >
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -400,7 +400,7 @@ export function ArtifactSidebar({
                   </button>
                   <button
                     onClick={onClose}
-                    className="group relative flex items-center justify-center w-8 h-8 rounded-[4px] text-gray-300 hover:text-white bg-[#090a0f] hover:bg-[#181b24] border border-[#1a1c24] hover:border-[#38bdf8] transition-colors"
+                    className="group relative flex items-center justify-center w-8 h-8 rounded-[4px] text-gray-300 hover:text-foreground bg-background hover:bg-secondary border border-border hover:border-[#a08672] transition-colors"
                   >
                     <X className="w-4 h-4 transition-transform duration-200 group-hover:rotate-90" />
                   </button>
@@ -424,7 +424,7 @@ export function ArtifactSidebar({
               <div className="flex-1 overflow-hidden">
                 <div className="w-full h-full overflow-auto p-4 custom-scrollbar">
                   {iframeContent && (
-                    <div className="w-full h-full rounded-xl overflow-hidden bg-white dark:bg-gray-900 border border-[#FFE0D0]/40 dark:border-[#2F2F2F]/40">
+                    <div className="w-full h-full rounded-xl overflow-hidden bg-white dark:bg-gray-900 border border-[#e4e4e4]/40 dark:border-[#2F2F2F]/40">
                       <iframe
                         srcDoc={iframeContent}
                         title="Code Preview"

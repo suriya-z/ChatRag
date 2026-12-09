@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Inter, Merriweather, Source_Code_Pro } from "next/font/google";
+import { Host_Grotesk, JetBrains_Mono, Merriweather, Source_Code_Pro } from "next/font/google";
 import { Atkinson_Hyperlegible } from "next/font/google";
 import { Lexend } from "next/font/google";
 import { Open_Sans, Lato } from "next/font/google";
@@ -29,7 +29,8 @@ import { MobileToolsProvider } from '@/contexts/mobile-tools-context';
 import { DynamicTitle } from '@/components/dynamic-title';
 import { MotionConfig } from 'framer-motion';
 
-const inter = Inter({ subsets: ["latin"] });
+const hostGrotesk = Host_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const merriweather = Merriweather({ 
   weight: ['300', '400', '700'],
   subsets: ['latin'],
@@ -70,6 +71,8 @@ export default function ClientLayout({
   return (
     <html lang="en" suppressHydrationWarning className={cn(
       "h-full",
+      hostGrotesk.variable,
+      jetbrainsMono.variable,
       merriweather.variable,
       sourceCodePro.variable,
       atkinsonHyperlegible.variable,
@@ -114,11 +117,11 @@ export default function ClientLayout({
           }
           
           html.light {
-            --bg-color: #000000;
+            --bg-color: hsl(var(--background));
           }
           
           html.dark {
-            --bg-color: #000000;
+            --bg-color: hsl(var(--background));
           }
           
           html, body {
@@ -361,7 +364,7 @@ export default function ClientLayout({
       </head>
       <body
         className={clsx(
-          inter.className,
+          hostGrotesk.className,
           "font-sans antialiased",
           "text-gray-900 dark:text-gray-100"
         )}
@@ -392,13 +395,13 @@ export default function ClientLayout({
               <main className={`main-content scrollbar
                 scrollbar-w-3
                 scrollbar-track-transparent dark:scrollbar-track-transparent
-                scrollbar-thumb-[#1a1c24]
-                dark:scrollbar-thumb-[#1a1c24]
-                group-data-[state=dimmed]/root:scrollbar-thumb-[#1a1c24]
-                group-data-[state=dimmed]/root:dark:scrollbar-thumb-[#1a1c24]
+                scrollbar-thumb-[#2e2e2e]
+                dark:scrollbar-thumb-[#2e2e2e]
+                group-data-[state=dimmed]/root:scrollbar-thumb-[#2e2e2e]
+                group-data-[state=dimmed]/root:dark:scrollbar-thumb-[#2e2e2e]
                 hover:scrollbar-thumb-[#262936]
                 hover:dark:scrollbar-thumb-[#262936]
-                bg-[#000000] dark:bg-[#000000]
+                bg-background dark:bg-[#111111]
                 w-full h-full`}
               >
                 {children}

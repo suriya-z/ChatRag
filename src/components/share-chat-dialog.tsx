@@ -49,8 +49,8 @@ export function ShareChatDialog({ chatId, open, onOpenChange }: ShareChatDialogP
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className={cn(
         "sm:max-w-md",
-        "bg-[#090a0f] border border-[#1a1c24]",
-        "border border-[#E0D5C9] dark:border-[#3A3A3A]",
+        "bg-background border border-border",
+        "border border-[#d4d4d4] dark:border-[#3A3A3A]",
         "shadow-lg",
         "backdrop-blur-none"
       )}>
@@ -62,7 +62,7 @@ export function ShareChatDialog({ chatId, open, onOpenChange }: ShareChatDialogP
             <Button
               onClick={handleShare}
               disabled={isLoading}
-              className="w-full bg-white text-black hover:bg-[#38bdf8] hover:text-black font-semibold rounded-[4px] uppercase text-xs font-mono tracking-wider"
+              className="w-full bg-white text-black hover:bg-[#a08672] hover:text-black font-semibold rounded-[4px] uppercase text-xs font-mono tracking-wider"
             >
               {isLoading ? (
                 <>
@@ -81,13 +81,13 @@ export function ShareChatDialog({ chatId, open, onOpenChange }: ShareChatDialogP
                 type="text"
                 readOnly
                 value={shareUrl}
-                className="flex-1 px-3 py-2 text-sm border rounded-md bg-[#FFF0E8] dark:bg-[#1A1A1A] border-[#E0D5C9] dark:border-[#3A3A3A] text-gray-900 dark:text-white"
+                className="flex-1 px-3 py-2 text-sm border rounded-md bg-[#f5f5f5] dark:bg-[#1A1A1A] border-[#d4d4d4] dark:border-[#3A3A3A] text-gray-900 dark:text-white"
               />
               <Button
                 size="icon"
                 variant="outline"
                 onClick={copyToClipboard}
-                className="bg-white text-black hover:bg-[#38bdf8] hover:text-black font-semibold rounded-[4px] uppercase text-xs font-mono tracking-wider"
+                className="bg-white text-black hover:bg-[#a08672] hover:text-black font-semibold rounded-[4px] uppercase text-xs font-mono tracking-wider"
               >
                 {copied ? (
                   <Check className="h-4 w-4" />

@@ -1,10 +1,10 @@
-# Design System — Pulsar (Factory Records Catalog)
+# Design System — RuneRAG (Factory Records Catalog)
 
 <!-- impeccable:design-schema 1 -->
 
 ## Philosophy & Lineage
 
-Pulsar is anchored in the austere, authoritative graphic lineage of Peter Saville and Factory Records (FAC 1 through FAC 501), married to the scientific data-visualization purity of CP 1919 radio pulsar plots (*Unknown Pleasures*). 
+RuneRAG is anchored in the austere, authoritative graphic lineage of Peter Saville and Factory Records (FAC 1 through FAC 501), married to the scientific data-visualization purity of CP 1919 radio runerag plots (*Unknown Pleasures*). 
 
 The platform treats 23 administrative and operational configuration zones as individual catalog releases (`FAC-01` through `FAC-23`). The interface completely rejects SaaS template cliches (no bubbly pastel cards, no soft purple gradients, no rounded pill badges, no conversational filler). Every element is an exact, high-contrast, machine-calibrated instrument designed for sub-50ms vector query oversight and enterprise deployment management.
 
@@ -56,7 +56,7 @@ All values are verified for strict WCAG AA / AAA compliance against the `#000000
 - **Geometry**: Razor-sharp rectangular architecture. Border radius is strictly restricted to `0px` (true Saville sleeve) or `4px` (for tactile keyboard focus fields). No pill buttons, no bubbly corners.
 - **Grid Structure**:
   - **Left Catalog Rail (280px)**: Permanent, vertically scrollable index displaying `FAC-01` through `FAC-23` with live health telemetry pills and search filtering.
-  - **Main Console Deck (Remaining Width)**: Fixed-header with live vector pulsar SVG frequency canvas, followed by the active catalog module workspace.
+  - **Main Console Deck (Remaining Width)**: Fixed-header with live vector runerag SVG frequency canvas, followed by the active catalog module workspace.
 - **Spacing**: 8px baseline scale. Tight, disciplined groups (`gap-2`, `gap-3`), generous separation between independent modules (`gap-6`, `p-6`).
 
 ---
@@ -67,7 +67,7 @@ All values are verified for strict WCAG AA / AAA compliance against the `#000000
 - Displays monospace serial `FAC-01`, catalog name in uppercase, and a status ping (`green` = configured, `amber` = incomplete).
 - Active state: `#12141c` background, `#38bdf8` left indicator line (1px), `#ffffff` text.
 
-### 2. Pulsar Frequency Plot
+### 2. RuneRAG Frequency Plot
 - A real-time SVG rendering of stacked horizontal wave lines representing vector distance frequencies and database embeddings.
 - Renders in pure white hairline strokes (`stroke="#ffffff"`, `stroke-width="1"`) with cyan highlights (`stroke="#38bdf8"`).
 

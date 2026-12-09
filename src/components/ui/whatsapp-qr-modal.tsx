@@ -118,7 +118,7 @@ export function WhatsAppQRModal({
       <DialogContent className="sm:max-w-md">
         {/* Custom close button matching document dashboard style */}
         <DialogPrimitive.Close
-          className="absolute left-auto right-4 top-4 rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100 hover:bg-[#FF6417] dark:hover:bg-[#FF8A4D] hover:text-white dark:hover:text-white shadow-md transition-all duration-200 focus:outline-none cursor-pointer z-10 w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
+          className="absolute left-auto right-4 top-4 rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100 hover:bg-[#a08672] dark:hover:bg-[#b39a86] hover:text-foreground dark:hover:text-foreground shadow-md transition-all duration-200 focus:outline-none cursor-pointer z-10 w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
           onClick={onClose}
           style={{
             position: 'absolute',

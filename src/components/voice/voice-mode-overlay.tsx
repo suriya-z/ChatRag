@@ -87,7 +87,7 @@ export default function VoiceModeOverlay({ isActive, onEnd }: VoiceModeOverlayPr
                 }
 
                 const identity = `user-${userId}-${Math.floor(Math.random() * 1000)}`;
-                const resp = await fetch(`/api/livekit/token?room=chatrag-voice&username=${identity}`);
+                const resp = await fetch(`/api/livekit/token?room=runerag-voice&username=${identity}`);
                 const data = await resp.json();
 
                 if (data.error) {
@@ -532,7 +532,7 @@ function VoiceChatOverlay({ displayMode }: { displayMode: string }) {
                                         className={cn(
                                             "rounded-2xl px-5 py-3 text-sm md:text-base",
                                             msg.role === 'user'
-                                                ? "bg-[#EFE1D5] dark:bg-secondary/80 text-secondary-foreground backdrop-blur-md shadow-sm"
+                                                ? "bg-[#e8e8e8] dark:bg-secondary/80 text-secondary-foreground backdrop-blur-md shadow-sm"
                                                 : "max-w-[85%] bg-transparent p-0 shadow-none pt-1" // AI: Transparent, no shadow, added top padding for alignment
                                         )}
                                     >

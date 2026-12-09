@@ -32,21 +32,21 @@ export function McpProviderSelector() {
   };
 
   return (
-    <div className="p-2 bg-[#EFE1D5] dark:bg-[#2F2F2F] rounded-lg">
+    <div className="p-2 bg-[#e8e8e8] dark:bg-[#2F2F2F] rounded-lg">
       {MCP_PROVIDERS.map((option) => (
         <div 
           key={option.id}
           className="flex items-center justify-between gap-2 text-sm w-full cursor-pointer px-4 py-3 my-1 rounded-lg group relative text-gray-700 dark:text-gray-200 transition-colors"
           onClick={() => setSelectedProvider(option.id)}
         >
-          <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 bg-[#E5D6C9] dark:bg-[#424242] transition-opacity duration-200"></div>
+          <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 bg-[#d4d4d4] dark:bg-[#424242] transition-opacity duration-200"></div>
           <div className="relative z-10 flex items-center justify-between w-full">
             <div className="flex flex-col">
               <span className="font-medium">{option.displayName}</span>
               <span className="text-xs text-gray-500 dark:text-gray-400">{option.description}</span>
             </div>
             {selectedProvider === option.id && (
-              <Check className="h-4 w-4 text-[#FF6417] dark:text-[#E6E6E6]" />
+              <Check className="h-4 w-4 text-[#a08672] dark:text-[#E6E6E6]" />
             )}
           </div>
         </div>

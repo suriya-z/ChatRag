@@ -559,7 +559,7 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         .suggestion-buttons-list {
           display: flex;
           flex-wrap: wrap;
-          justify-content: center;
+          justify-content: flex-start;
           overflow-x: visible;
           padding: 0px 16px;
           gap: 8px;
@@ -627,45 +627,39 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
           }
           
           .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
           
           .dark .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
           
           /* Hide buttons when mobile dropdown is active */
@@ -784,7 +778,7 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
           width: min(560px, 100%);
           max-height: min(62vh, 560px);
           /* Opaque surface matching app beige theme */
-          background: #FFF1E5;
+          background: #f5f5f5;
           border-radius: 18px;
           border: 1px solid rgba(0, 0, 0, 0.08);
           /* Softer multi-layer shadow to reduce banding (esp. on desktop-narrow) */
@@ -843,7 +837,7 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
 
         .mobile-dropdown-title {
           text-align: center;
-          font-size: 13px;
+          font-size: 14px;
           font-weight: 600;
           letter-spacing: 0.2px;
           color: rgba(0, 0, 0, 0.70);
@@ -987,7 +981,7 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         }
         
         .mobile-suggestion-prefix {
-          color: #000000;
+          color: #111111;
           font-weight: 500;
         }
         
@@ -1061,86 +1055,74 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         
         /* Light mode styles */
         .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
         
         .suggestion-button:hover {
-          background: rgba(28, 30, 38, 0.9) !important;
-          border-color: rgba(255, 255, 255, 0.22) !important;
-          background: rgba(22, 23, 29, 0.95) !important;
+          border-color: rgba(255, 255, 255, 0.24) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
           color: #ffffff !important;
-          transform: translateY(-1.5px);
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+          transform: translateY(-1px);
         }
         
         .suggestion-button.active {
-          background: rgba(28, 30, 38, 0.95) !important;
-          border-color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border-color: hsl(var(--primary)) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
           z-index: 30;
         }
         
         /* Intermediate screen size - smaller buttons to prevent overlap */
         @media (min-width: 640px) and (max-width: 767px) {
           .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
         }
 
         /* Mobile button hover - no transform */
         @media (max-width: 639px) {
           .suggestion-button:hover {
-          background: rgba(28, 30, 38, 0.9) !important;
-          border-color: rgba(255, 255, 255, 0.22) !important;
-          background: rgba(22, 23, 29, 0.95) !important;
+          border-color: rgba(255, 255, 255, 0.24) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
           color: #ffffff !important;
-          transform: translateY(-1.5px);
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+          transform: translateY(-1px);
         }
         }
         
         /* Mobile active state - button moves UP instead of down */
         @media (max-width: 639px) {
           .suggestion-button.active {
-          background: rgba(28, 30, 38, 0.95) !important;
-          border-color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border-color: hsl(var(--primary)) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
           z-index: 30;
         }
           
@@ -1151,74 +1133,64 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         
         /* Dark mode styles */
         html.dark .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
         
         html.dark .suggestion-button:hover {
-          background: rgba(28, 30, 38, 0.9) !important;
-          border-color: rgba(255, 255, 255, 0.22) !important;
-          background: rgba(22, 23, 29, 0.95) !important;
+          border-color: rgba(255, 255, 255, 0.24) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
           color: #ffffff !important;
-          transform: translateY(-1.5px);
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+          transform: translateY(-1px);
         }
         
         html.dark .suggestion-button.active {
-          background: rgba(28, 30, 38, 0.95) !important;
-          border-color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border-color: hsl(var(--primary)) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
           z-index: 30;
         }
 
         /* Intermediate screen size - smaller buttons for dark mode */
         @media (min-width: 640px) and (max-width: 767px) {
           html.dark .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
         }
         
         /* Mobile dark mode active state */
         @media (max-width: 639px) {
           .dark .suggestion-button.active {
-          background: rgba(28, 30, 38, 0.95) !important;
-          border-color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border-color: hsl(var(--primary)) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
           z-index: 30;
         }
         }
@@ -1262,7 +1234,7 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         html.dark .suggestion-dropdown-menu {
           background: rgba(15, 16, 21, 0.95) !important;
           border: 1px solid rgba(255, 255, 255, 0.1) !important;
-          border-radius: 10px !important;
+          border-radius: 8px !important;
           box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
@@ -1360,29 +1332,26 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         }
         
         .suggestion-group-container.active-group .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
 
         /* Prefix/suffix styling */
         .suggestion-prefix {
-          color: #000000;
+          color: #111111;
           font-weight: 500;
         }
 
@@ -1397,64 +1366,55 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
 
         /* Make sure dark mode is properly applied when using data-theme */
         [data-theme="dark"] .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
         
         [data-theme="dark"] .suggestion-button:hover {
-          background: rgba(28, 30, 38, 0.9) !important;
-          border-color: rgba(255, 255, 255, 0.22) !important;
-          background: rgba(22, 23, 29, 0.95) !important;
+          border-color: rgba(255, 255, 255, 0.24) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
           color: #ffffff !important;
-          transform: translateY(-1.5px);
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+          transform: translateY(-1px);
         }
         
         [data-theme="dark"] .suggestion-button.active {
-          background: rgba(28, 30, 38, 0.95) !important;
-          border-color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border-color: hsl(var(--primary)) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
           z-index: 30;
         }
 
         /* Intermediate screen size - smaller buttons for data-theme dark */
         @media (min-width: 640px) and (max-width: 767px) {
           [data-theme="dark"] .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
         }
         
@@ -1489,74 +1449,64 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         
         /* Additional support for .dark class */
         .dark .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
         
         .dark .suggestion-button:hover {
-          background: rgba(28, 30, 38, 0.9) !important;
-          border-color: rgba(255, 255, 255, 0.22) !important;
-          background: rgba(22, 23, 29, 0.95) !important;
+          border-color: rgba(255, 255, 255, 0.24) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
           color: #ffffff !important;
-          transform: translateY(-1.5px);
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+          transform: translateY(-1px);
         }
         
         .dark .suggestion-button.active {
-          background: rgba(28, 30, 38, 0.95) !important;
-          border-color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border-color: hsl(var(--primary)) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
           z-index: 30;
         }
 
         /* Intermediate screen size - smaller buttons for .dark class */
         @media (min-width: 640px) and (max-width: 767px) {
           .dark .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
         }
         
         /* Mobile dark mode active state */
         @media (max-width: 639px) {
           .dark .suggestion-button.active {
-          background: rgba(28, 30, 38, 0.95) !important;
-          border-color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border-color: hsl(var(--primary)) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
           z-index: 30;
         }
         }
@@ -1593,40 +1543,34 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         /* For compatibility with other dark mode implementations */
         @media (prefers-color-scheme: dark) {
           :root:not(.light) .suggestion-button {
-          background: rgba(18, 19, 24, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          background: transparent !important;
+          border: 1px solid hsl(var(--border)) !important;
           color: #d4d4d8 !important;
-          height: 42px;
+          height: 40px;
           padding: 0 16px;
-          border-radius: 10px !important;
-          font-size: 13px;
+          border-radius: 8px !important;
+          font-size: 14px;
           font-weight: 500;
           display: flex;
           align-items: center;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
           cursor: pointer;
           white-space: nowrap;
           z-index: 20;
           position: relative;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
         }
           
           :root:not(.light) .suggestion-button:hover {
-          background: rgba(28, 30, 38, 0.9) !important;
-          border-color: rgba(255, 255, 255, 0.22) !important;
-          background: rgba(22, 23, 29, 0.95) !important;
+          border-color: rgba(255, 255, 255, 0.24) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
           color: #ffffff !important;
-          transform: translateY(-1.5px);
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+          transform: translateY(-1px);
         }
           
           :root:not(.light) .suggestion-button.active {
-          background: rgba(28, 30, 38, 0.95) !important;
-          border-color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+          border-color: hsl(var(--primary)) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
           z-index: 30;
         }
           
@@ -1664,12 +1608,10 @@ export function SuggestionButtonsClient({ suggestionGroups, onSuggestionClick }:
         @media (max-width: 639px) {
           html.dark .suggestion-button:hover,
           .dark .suggestion-button:hover {
-          background: rgba(28, 30, 38, 0.9) !important;
-          border-color: rgba(255, 255, 255, 0.22) !important;
-          background: rgba(22, 23, 29, 0.95) !important;
+          border-color: rgba(255, 255, 255, 0.24) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
           color: #ffffff !important;
-          transform: translateY(-1.5px);
-          box-shadow: 0 4px 16px rgba(255, 255, 255, 0.12);
+          transform: translateY(-1px);
         }
         }
 

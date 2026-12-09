@@ -27,10 +27,10 @@ export function MobileTextSizeModal({ open, onOpenChange }: MobileTextSizeModalP
   const { t } = useLanguage();
   const isDarkMode = theme === 'dark';
   
-  const hoverColor = isDarkMode ? '#424242' : '#E5D6C9';
+  const hoverColor = isDarkMode ? '#424242' : '#d4d4d4';
   const textColor = isDarkMode ? '#E6E6E6' : '#444';
-  const accentColor = isDarkMode ? '#424242' : '#FF6417';
-  const checkColor = isDarkMode ? '#E6E6E6' : '#FF6417';
+  const accentColor = isDarkMode ? '#424242' : '#a08672';
+  const checkColor = isDarkMode ? '#E6E6E6' : '#a08672';
 
   const sizeToValue = {
     'small': 0,
@@ -56,7 +56,7 @@ export function MobileTextSizeModal({ open, onOpenChange }: MobileTextSizeModalP
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-[#FFFAF5] dark:bg-[#212121]">
+      <DialogContent className="sm:max-w-md bg-[#fafafa] dark:bg-[#212121]">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
             <span>{t('textSettings')}</span>
@@ -88,7 +88,7 @@ export function MobileTextSizeModal({ open, onOpenChange }: MobileTextSizeModalP
             >
               <Slider.Track 
                 className="relative grow rounded-full h-[3px]" 
-                style={{ backgroundColor: isDarkMode ? '#3A3A3A' : '#FFE0D0' }}
+                style={{ backgroundColor: isDarkMode ? '#3A3A3A' : '#e4e4e4' }}
               >
                 <Slider.Range 
                   className="absolute rounded-full h-full" 
@@ -114,8 +114,8 @@ export function MobileTextSizeModal({ open, onOpenChange }: MobileTextSizeModalP
                     "w-full text-left text-sm rounded-lg transition-colors flex items-center justify-between p-3",
                     font.className,
                     fontFamily === font.id 
-                      ? "bg-[#FFE0D0] dark:bg-[#2F2F2F]" 
-                      : "hover:bg-[#FFE0D0]/50 dark:hover:bg-[#2F2F2F]/50"
+                      ? "bg-[#e4e4e4] dark:bg-[#2F2F2F]" 
+                      : "hover:bg-[#e4e4e4]/50 dark:hover:bg-[#2F2F2F]/50"
                   )}
                 >
                   <span>{font.name}</span>

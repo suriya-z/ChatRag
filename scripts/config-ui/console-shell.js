@@ -4,7 +4,6 @@
 let originalConfig = {};
 let commandPaletteIndex = 0;
 let filteredCommands = [];
-let cursorDistort = 0.5;
 
 function logEvent(type, msg) {
   const container = document.getElementById('log-stream');
@@ -24,7 +23,7 @@ function logEvent(type, msg) {
 }
 
 const TOAST_COLORS = {
-  info: 'var(--accent-cyan)',
+  info: 'var(--accent)',
   success: 'var(--accent-green)',
   warning: 'var(--accent-amber)',
   error: 'var(--accent-rose)',
@@ -41,49 +40,6 @@ function showToast(message, type = 'info') {
   logEvent(type === 'error' ? 'warn' : type === 'success' ? 'ok' : 'info', message);
 }
 window.showToast = showToast;
-
-function initPulsarCanvas() {
-  const canvas = document.getElementById('pulsar-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let width = canvas.width = canvas.offsetWidth;
-  let height = canvas.height = canvas.offsetHeight;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = canvas.offsetWidth;
-    height = canvas.height = canvas.offsetHeight;
-  });
-  canvas.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    cursorDistort = (e.clientX - rect.left) / rect.width;
-  });
-
-  const linesCount = 20;
-  let t = 0;
-  function render() {
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(0, 0, width, height);
-    ctx.lineWidth = 1;
-    if (!prefersReduced) t += 0.02;
-    for (let i = 0; i < linesCount; i++) {
-      const yBase = (height / (linesCount + 1)) * (i + 1);
-      ctx.beginPath();
-      ctx.strokeStyle = i === 10 ? '#38bdf8' : 'rgba(255, 255, 255, 0.4)';
-      for (let x = 0; x < width; x += 3) {
-        const normX = x / width;
-        const envelope = Math.max(0, 1 - Math.abs(normX - cursorDistort) * 3.5);
-        const wave = Math.sin(x * 0.03 + t + i * 0.4) * Math.cos(x * 0.015 - t);
-        const yOffset = wave * envelope * 24;
-        if (x === 0) ctx.moveTo(x, yBase - yOffset);
-        else ctx.lineTo(x, yBase - yOffset);
-      }
-      ctx.stroke();
-    }
-    if (!prefersReduced) requestAnimationFrame(render);
-  }
-  render();
-}
 
 function getConfig() {
   return (window.configManager && window.configManager.config) || {};
@@ -154,7 +110,7 @@ function showDiffModal() {
   } else {
     body.innerHTML = diffs.map((d) => `
       <div style="margin-bottom: 12px;">
-        <div style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 4px; font-variant-numeric: tabular-nums;">${escapeHtml(d.key)}</div>
+        <div style="color: var(--accent); font-weight: 600; margin-bottom: 4px; font-variant-numeric: tabular-nums;">${escapeHtml(d.key)}</div>
         <div class="diff-line diff-del">- ${escapeHtml(d.oldVal) || '(empty)'}</div>
         <div class="diff-line diff-add">+ ${escapeHtml(d.newVal) || '(empty)'}</div>
       </div>
@@ -379,7 +335,6 @@ window.addEventListener('hashchange', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  initPulsarCanvas();
   const hash = window.location.hash.replace('#', '');
   const startTab = hash && document.getElementById(hash) ? hash : 'deployment';
   if (!document.querySelector('.tab-content.active')) activateTab(startTab);

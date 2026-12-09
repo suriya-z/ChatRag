@@ -1,6 +1,6 @@
 'use client';
 
-import { PulsarWaveHero } from '@/components/ui/pulsar-wave-hero';
+import { WelcomeHero } from '@/components/ui/welcome-hero';
 import { resolveWelcomeText, getWelcomeTextGradientStyle } from '@/lib/welcome-text';
 
 import { useChat } from '@ai-sdk/react';
@@ -504,7 +504,7 @@ export default function Home() {
     window.addEventListener('storage', handleStorageChange);
 
     // Listen for BroadcastChannel updates (same-tab updates)
-    const channel = new BroadcastChannel('chatrag-config');
+    const channel = new BroadcastChannel('runerag-config');
     channel.addEventListener('message', (event) => {
       // Check if the update is for welcome text
       if (event.data.key && (
@@ -926,7 +926,7 @@ export default function Home() {
       // which happens asynchronously after disconnection.
       setTimeout(() => {
         console.log('[Page] Dispatching global refresh event');
-        window.dispatchEvent(new CustomEvent('chatrag:voice-session-ended'));
+        window.dispatchEvent(new CustomEvent('runerag:voice-session-ended'));
       }, 4000); // 4s delay to be absolutely sure DB is consistent
     }
 
@@ -4491,7 +4491,7 @@ export default function Home() {
     <main className={cn(
       "flex flex-col h-screen transition-[margin] duration-200 ease-in-out relative",
       isSidebarOpen ? "lg:ml-64" : "",
-      !backgroundImage ? "bg-[#000000]" : ""
+      !backgroundImage ? "bg-background" : ""
     )}>
       {/* Removed Tool call confirmation dialog */}
       {backgroundImage && (
@@ -4522,7 +4522,7 @@ export default function Home() {
         />
         <div className={cn(
           "absolute inset-0 flex flex-col",
-          !backgroundImage && "bg-[#000000]"
+          !backgroundImage && "bg-background"
         )}>
           {/* Add keyboard aware handler */}
           <script
@@ -4570,9 +4570,9 @@ export default function Home() {
                 <div
                   ref={chatContainerRef}
                   id="main-chat-container"
-                  className="absolute inset-0 overflow-y-auto scrollbar scroll-container chat-message-container main-content-mobile-padding chat-messages-fade-mask scrollbar-w-3 scrollbar-track-[#000000] dark:scrollbar-track-[#000000] scrollbar-thumb-[#1a1c24] dark:scrollbar-thumb-[#1a1c24] group-hover/chat:scrollbar-thumb-[#38bdf8] group-hover/chat:dark:scrollbar-thumb-[#38bdf8] group-data-[state=dimmed]/root:scrollbar-thumb-[#1a1c24] group-data-[state=dimmed]/root:dark:scrollbar-thumb-[#1a1c24]"
+                  className="absolute inset-0 overflow-y-auto scrollbar scroll-container chat-message-container main-content-mobile-padding chat-messages-fade-mask scrollbar-w-3 scrollbar-track-[#111111] dark:scrollbar-track-[#111111] scrollbar-thumb-[#2e2e2e] dark:scrollbar-thumb-[#2e2e2e] group-hover/chat:scrollbar-thumb-[#a08672] group-hover/chat:dark:scrollbar-thumb-[#a08672] group-data-[state=dimmed]/root:scrollbar-thumb-[#2e2e2e] group-data-[state=dimmed]/root:dark:scrollbar-thumb-[#2e2e2e]"
                   style={{
-                    backgroundColor: !backgroundImage ? '#000000' : 'transparent'
+                    backgroundColor: !backgroundImage ? 'hsl(var(--background))' : 'transparent'
                   }}
                 >
                   <AnimatePresence mode="wait">
@@ -4616,7 +4616,7 @@ export default function Home() {
               <div
                 className="flex-1 flex flex-col relative main-content-mobile-padding"
                 style={{
-                  backgroundColor: !backgroundImage ? '#000000' : 'transparent'
+                  backgroundColor: !backgroundImage ? 'hsl(var(--background))' : 'transparent'
                 }}
               >
                 {/* Chat switching transition overlay - invisible, same color as background */}
@@ -4624,7 +4624,7 @@ export default function Home() {
                   <div
                     className="absolute inset-0 z-50 pointer-events-none"
                     style={{
-                      backgroundColor: !backgroundImage ? '#000000' : 'transparent'
+                      backgroundColor: !backgroundImage ? 'hsl(var(--background))' : 'transparent'
                     }}
                   >
                     {/* Invisible overlay */}
@@ -4633,8 +4633,8 @@ export default function Home() {
                 {/* Container for welcome text and chat - positioned slightly higher */}
                 <div className="flex-1 flex flex-col items-center justify-center -mt-6 sm:-mt-8 mobile-welcome-container">
                   <div className="w-full max-w-[52rem] flex flex-col items-center px-4 lg:px-0">
-                    {/* Pulsar Kinetic Hero Core */}
-                    <PulsarWaveHero
+                    {/* RuneRAG Kinetic Hero Core */}
+                    <WelcomeHero
                       title={resolveWelcomeText({
                         mode: welcomeTextMode,
                         text: welcomeText,
@@ -4729,14 +4729,14 @@ export default function Home() {
 
                 {/* Disclaimer text - narrow desktop (640px-1024px) */}
                 <div className="absolute bottom-0 left-0 right-0 text-center hidden sm:block lg:hidden pointer-events-none">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 pb-2">
+                  <p className="text-[13px] text-gray-500 dark:text-gray-400 pb-2">
                     {t('disclaimer')}
                   </p>
                 </div>
 
                 {/* Disclaimer text - positioned at absolute bottom of screen in desktop */}
                 <div className="absolute bottom-0 left-0 right-0 text-center hidden lg:block pointer-events-none">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 pb-1">
+                  <p className="text-[13px] text-gray-500 dark:text-gray-400 pb-2">
                     {t('disclaimer')}
                   </p>
                 </div>
@@ -4892,27 +4892,27 @@ export default function Home() {
                 {/* Mobile disclaimer for conversation view - fixed at absolute bottom, above ChatInput */}
                 {/* ios-hidden: On iOS, this is hidden via CSS because chat-input.tsx already shows the disclaimer */}
                 <div
-                  className="sm:hidden ios-hidden fixed bottom-0 left-0 right-0 text-center pointer-events-none bg-[#000000] dark:bg-[#000000] z-50"
+                  className="sm:hidden ios-hidden fixed bottom-0 left-0 right-0 text-center pointer-events-none bg-background dark:bg-[#111111] z-50"
                   style={{
                     paddingTop: '4px',
                     paddingBottom: '12px'
                   }}
                 >
-                  <p className="text-gray-500 dark:text-gray-400 text-center" style={{ fontSize: '10px' }}>
+                  <p className="text-gray-500 dark:text-gray-400 text-center text-[13px]">
                     {t('mobileDisclaimer')}
                   </p>
                 </div>
 
                 {/* Disclaimer text - narrow desktop (640px-1024px) */}
                 <div className="absolute bottom-0 left-0 right-0 text-center hidden sm:block lg:hidden pointer-events-none">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 pb-2">
+                  <p className="text-[13px] text-gray-500 dark:text-gray-400 pb-2">
                     {t('disclaimer')}
                   </p>
                 </div>
 
                 {/* Disclaimer text at the bottom - hidden on mobile to keep chat input flush */}
                 <div className="absolute bottom-0 left-0 right-0 text-center hidden lg:block pointer-events-none">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 pb-1">
+                  <p className="text-[13px] text-gray-500 dark:text-gray-400 pb-2">
                     {t('disclaimer')}
                   </p>
                 </div>

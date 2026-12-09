@@ -31,7 +31,7 @@ export function MobileToolsButton({
       disabled={disabled}
       className={cn(
         "inline-flex h-9 w-9 items-center justify-center rounded-xl transition-colors border-[0.5px] overflow-hidden group relative",
-        "bg-transparent border-[#D4C0B6] dark:border-gray-600 hover:bg-[#FFE0D0] dark:bg-transparent dark:hover:bg-[#424242]",
+        "bg-transparent border-[#d4d4d4] dark:border-gray-600 hover:bg-[#e4e4e4] dark:bg-transparent dark:hover:bg-[#424242]",
         disabled && "opacity-50 cursor-not-allowed",
         className
       )}
@@ -40,7 +40,7 @@ export function MobileToolsButton({
       <Wrench className="h-5 w-5 text-gray-700 dark:text-gray-300" />
 
       {/* Tooltip */}
-      <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] bg-[#FF6417] dark:bg-[#1A1A1A] rounded-md opacity-0 group-hover:opacity-100 transition-opacity delay-150 duration-200 whitespace-nowrap z-[9980]">
+      <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] bg-[#a08672] dark:bg-[#1A1A1A] rounded-md opacity-0 group-hover:opacity-100 transition-opacity delay-150 duration-200 whitespace-nowrap z-[9980]">
         {t('otherTools')}
       </div>
     </button>

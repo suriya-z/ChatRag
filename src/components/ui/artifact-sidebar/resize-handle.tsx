@@ -39,8 +39,8 @@ export function ResizeHandle({
     <div
       className={cn(
         "absolute top-0 bottom-0 w-4 cursor-ew-resize transition-colors",
-        "hover:bg-[#FF6417]/10 dark:hover:bg-[#FF8A4D]/10",
-        isResizing && "bg-[#FF6417]/20 dark:bg-[#FF8A4D]/20",
+        "hover:bg-[#a08672]/10 dark:hover:bg-[#b39a86]/10",
+        isResizing && "bg-[#a08672]/20 dark:bg-[#b39a86]/20",
         className
       )}
       style={{ 
@@ -78,7 +78,7 @@ export function ResizeHandle({
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="w-1 h-1 rounded-full bg-[#FF6417]/70 dark:bg-[#FF8A4D]/70"
+            className="w-1 h-1 rounded-full bg-[#a08672]/70 dark:bg-[#b39a86]/70"
           />
         ))}
       </div>

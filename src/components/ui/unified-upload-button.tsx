@@ -38,8 +38,8 @@ export function UnifiedUploadButton({ disabled, onTempDocUpload, onProcessingSta
   // Get current workspace context for multi-tenant document uploads
   const { currentOrganization, isPersonalMode } = useOrganizationStore();
 
-  const dropdownBgColor = isDarkMode ? '#2F2F2F' : '#EFE1D5';
-  const hoverColor = isDarkMode ? '#424242' : '#E5D6C9';
+  const dropdownBgColor = isDarkMode ? '#2F2F2F' : '#e8e8e8';
+  const hoverColor = isDarkMode ? '#424242' : '#d4d4d4';
   const textColor = isDarkMode ? '#E6E6E6' : '#444';
   const iconColor = isDarkMode ? '#9E9E9E' : '#444';
 
@@ -140,20 +140,21 @@ export function UnifiedUploadButton({ disabled, onTempDocUpload, onProcessingSta
         <DropdownMenuTrigger asChild>
           <button
             type="button"
+            aria-label={t('uploadFiles')}
             disabled={disabled}
             className={cn(
-              "dropdown-trigger inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.04] border border-white/[0.08] p-2 hover:bg-white/[0.08] hover:border-white/[0.18] transition-all group relative mr-0.5 text-zinc-400 hover:text-white",
+              "dropdown-trigger inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border p-2 hover:bg-foreground/[0.06] active:bg-foreground/[0.1] transition-colors group relative mr-0.5 text-muted-foreground hover:text-foreground",
               disabled && "opacity-50 cursor-not-allowed"
             )}
           >
-            <Plus className="h-5 w-5 text-zinc-400 group-hover:text-white transition-colors" />
+            <Plus className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors" />
             <div className="pointer-events-none absolute 
               sm:left-1/2 sm:-translate-x-1/2
               max-[639px]:left-0 max-[639px]:translate-x-0
               sm:top-[calc(100%+4px)] 
               max-[639px]:bottom-[calc(100%+4px)] max-[639px]:top-auto
               px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] 
-              bg-[#FF6417] dark:bg-[#1A1A1A] rounded-md opacity-0 
+              bg-[#a08672] dark:bg-[#1A1A1A] rounded-md opacity-0 
               group-hover:opacity-100 whitespace-nowrap desktop-narrow-tooltip">
               {t('uploadFiles')}
             </div>

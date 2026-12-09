@@ -123,15 +123,15 @@
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 0 0 rgba(160, 134, 114, 0.5);
   }
 
   70% {
-    box-shadow: 0 0 0 5px rgba(59, 130, 246, 0);
+    box-shadow: 0 0 0 5px rgba(160, 134, 114, 0);
   }
 
   100% {
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    box-shadow: 0 0 0 0 rgba(160, 134, 114, 0);
   }
 }
 
@@ -690,26 +690,26 @@
 
 @layer base {
   :root, .dark {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
-    --card: 231 28% 4%;
-    --card-foreground: 0 0% 100%;
-    --popover: 227 21% 8%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 199 95% 61%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 227 21% 8%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 227 21% 8%;
-    --muted-foreground: 215 16% 65%;
-    --accent: 227 21% 8%;
-    --accent-foreground: 199 95% 61%;
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 26 19% 54%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 95%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
-    --border: 229 16% 12%;
-    --input: 229 16% 12%;
-    --ring: 199 95% 61%;
-    --radius: 0.25rem;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 26 19% 54%;
+    --radius: 0.5rem;
     --z-header: 100;
     --z-overlay: 200;
     --z-visual-backdrop: 250;
@@ -718,12 +718,12 @@
     --z-dropdown: 10000;
     --z-tooltip: 10001;
     --scrollbar-width: 5px;
-    --scrollbar-track: #000000;
-    --scrollbar-track-dark: #000000;
-    --scrollbar-thumb: #1a1c24;
-    --scrollbar-thumb-dark: #1a1c24;
-    --scrollbar-thumb-hover: #38bdf8;
-    --scrollbar-thumb-hover-dark: #38bdf8;
+    --scrollbar-track: hsl(var(--background));
+    --scrollbar-track-dark: hsl(var(--background));
+    --scrollbar-thumb: #2e2e2e;
+    --scrollbar-thumb-dark: #2e2e2e;
+    --scrollbar-thumb-hover: #444444;
+    --scrollbar-thumb-hover-dark: #444444;
     --z-negative: -1;
     --z-normal: 1;
     --z-sticky: 10;
@@ -740,14 +740,39 @@
   }
 }
 
+@layer base {
+  .light {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 26 19% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 91%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 91%;
+    --muted-foreground: 0 0% 36%;
+    --accent: 0 0% 91%;
+    --accent-foreground: 0 0% 7%;
+    --border: 0 0% 84%;
+    --input: 0 0% 84%;
+    --ring: 26 19% 40%;
+    --scrollbar-track: #f5f5f5;
+    --scrollbar-thumb: #d4d4d4;
+    --scrollbar-thumb-hover: #a3a3a3;
+  }
+}
+
 ::selection {
-  background: #38bdf8;
-  color: #000000;
+  background: #a08672;
+  color: #111111;
 }
 
 /* Font Family Classes - Only applied when explicitly added to elements */
 .font-inter {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 .font-merriweather {
@@ -785,7 +810,7 @@
 .chat-message.font-inter h6,
 .chat-message.font-inter span,
 .chat-message.font-inter div {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 .chat-message.font-merriweather p,
@@ -825,7 +850,7 @@
 .chat-message.font-inter .react-markdown h6,
 .chat-message.font-inter .react-markdown span,
 .chat-message.font-inter .react-markdown div {
-  font-family: 'Inter', system-ui, sans-serif !important;
+  font-family: var(--font-sans), system-ui, sans-serif !important;
 }
 
 .chat-message.font-merriweather .react-markdown p,
@@ -937,7 +962,7 @@
 
 /* Direct approach for chat messages - higher specificity */
 .chat-message[class*="font-inter"] {
-  font-family: 'Inter', system-ui, sans-serif !important;
+  font-family: var(--font-sans), system-ui, sans-serif !important;
 }
 
 .chat-message[class*="font-merriweather"] {
@@ -976,7 +1001,7 @@
 .chat-message.font-inter .prose h4,
 .chat-message.font-inter .prose h5,
 .chat-message.font-inter .prose h6 {
-  font-family: 'Inter', system-ui, sans-serif !important;
+  font-family: var(--font-sans), system-ui, sans-serif !important;
 }
 
 .chat-message.font-merriweather .prose p,
@@ -1506,16 +1531,16 @@ html {
 
 /* Direct child div of wrapper (the actual dropdown content) */
 [data-radix-popper-content-wrapper]>div {
-  background-color: #11131a !important;
+  background-color: hsl(var(--card)) !important;
   border-radius: 4px !important;
   overflow: hidden !important;
-  border: 1px solid #1a1c24 !important;
+  border: 1px solid hsl(var(--border)) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
 }
 
 .dark [data-radix-popper-content-wrapper]>div {
-  background-color: #11131a !important;
-  border: 1px solid #1a1c24 !important;
+  background-color: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
 }
 
 /* Select/listbox dropdowns - remove double border effect */
@@ -1561,7 +1586,7 @@ html {
 /* Custom hover color for dropdown menu items */
 [data-radix-popper-content-wrapper] .radix-dropdown-item:hover,
 [data-radix-popper-content-wrapper] [role="menuitem"]:hover {
-  background-color: #E5D6C9 !important;
+  background-color: #d4d4d4 !important;
   border-radius: 8px !important;
 }
 
@@ -1603,15 +1628,15 @@ html {
 
 /* Prevent flash of white content in dropdowns */
 html.dark {
-  --dropdown-bg: #11131a;
-  --dropdown-border: #1a1c24;
-  --dropdown-hover: #181b24;
+  --dropdown-bg: #1c1c1c;
+  --dropdown-border: hsl(var(--border));
+  --dropdown-hover: #242424;
 }
 
 html:not(.dark) {
-  --dropdown-bg: #11131a;
-  --dropdown-border: #1a1c24;
-  --dropdown-hover: #181b24;
+  --dropdown-bg: #1c1c1c;
+  --dropdown-border: hsl(var(--border));
+  --dropdown-hover: #242424;
 }
 
 /* Pre-style dropdown elements before they animate in */
@@ -1929,7 +1954,7 @@ body.dialog-open {
 
 .dark .chat-message::-webkit-scrollbar-track,
 .dark .scroll-container::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 /* Light theme scrollbar */
@@ -1941,7 +1966,7 @@ body.dialog-open {
 
 .chat-message::-webkit-scrollbar-track,
 .scroll-container::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 /* Scrollbar Fix for Dialog and Chat Messages */
@@ -2091,7 +2116,7 @@ html.dialog-open body::-webkit-scrollbar {
 }
 
 .chat-message-container::-webkit-scrollbar-thumb {
-  background-color: #D4C0B6 !important;
+  background-color: #d4d4d4 !important;
   border-radius: 4px !important;
   display: block !important;
   visibility: visible !important;
@@ -2319,7 +2344,7 @@ body,
 
 /* Ensure the scrollbar hover works */
 .chat-message-container::-webkit-scrollbar-thumb:hover {
-  background-color: #c0a796 !important;
+  background-color: #a3a3a3 !important;
 }
 
 .dark .chat-message-container::-webkit-scrollbar-thumb:hover {
@@ -2343,7 +2368,7 @@ body:not(.dialog-open) .absolute.inset-0.overflow-y-auto.scrollbar.scroll-contai
 
 /* Ensure hover effects are preserved */
 .chat-message-container:hover::-webkit-scrollbar-thumb {
-  background-color: #c0a796 !important;
+  background-color: #a3a3a3 !important;
 }
 
 .dark .chat-message-container:hover::-webkit-scrollbar-thumb {
@@ -2421,7 +2446,7 @@ html {
 #main-chat-container::-webkit-scrollbar-track,
 .absolute.inset-0.overflow-y-auto.scrollbar.scroll-container::-webkit-scrollbar-track,
 .chat-message-container::-webkit-scrollbar-track {
-  background-color: var(--scrollbar-track, #000000) !important;
+  background-color: var(--scrollbar-track, #111111) !important;
   position: absolute !important;
   right: 0 !important;
   top: 0 !important;
@@ -2435,14 +2460,14 @@ html {
 .dark #main-chat-container::-webkit-scrollbar-track,
 .dark .absolute.inset-0.overflow-y-auto.scrollbar.scroll-container::-webkit-scrollbar-track,
 .dark .chat-message-container::-webkit-scrollbar-track {
-  background-color: var(--scrollbar-track-dark, #000000) !important;
+  background-color: var(--scrollbar-track-dark, #111111) !important;
 }
 
 /* Thumb styling - chat containers only */
 #main-chat-container::-webkit-scrollbar-thumb,
 .absolute.inset-0.overflow-y-auto.scrollbar.scroll-container::-webkit-scrollbar-thumb,
 .chat-message-container::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb, #EADDD7) !important;
+  background-color: var(--scrollbar-thumb, #dcdcdc) !important;
   border-radius: 4px !important;
   border: none !important;
   position: absolute !important;
@@ -2456,7 +2481,7 @@ html {
 .dark #main-chat-container::-webkit-scrollbar-thumb,
 .dark .absolute.inset-0.overflow-y-auto.scrollbar.scroll-container::-webkit-scrollbar-thumb,
 .dark .chat-message-container::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb-dark, #1a1c24) !important;
+  background-color: var(--scrollbar-thumb-dark, #2e2e2e) !important;
 }
 
 /* SIDEBAR SPECIFIC SCROLLBAR STYLING */
@@ -2479,33 +2504,33 @@ html {
 .sidebar .scrollbar::-webkit-scrollbar-track,
 .group\/sidebar .scrollbar::-webkit-scrollbar-track,
 .fixed.top-0.left-0.z-40.h-full.w-64.overflow-hidden .overflow-y-auto.scrollbar::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 .dark .sidebar .scrollbar::-webkit-scrollbar-track,
 .dark .group\/sidebar .scrollbar::-webkit-scrollbar-track,
 .dark .fixed.top-0.left-0.z-40.h-full.w-64.overflow-hidden .overflow-y-auto.scrollbar::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 .sidebar .scrollbar::-webkit-scrollbar-thumb,
 .group\/sidebar .scrollbar::-webkit-scrollbar-thumb,
 .fixed.top-0.left-0.z-40.h-full.w-64.overflow-hidden .overflow-y-auto.scrollbar::-webkit-scrollbar-thumb {
-  background-color: #EADDD7 !important;
+  background-color: #dcdcdc !important;
   border-radius: 4px !important;
 }
 
 .dark .sidebar .scrollbar::-webkit-scrollbar-thumb,
 .dark .group\/sidebar .scrollbar::-webkit-scrollbar-thumb,
 .dark .fixed.top-0.left-0.z-40.h-full.w-64.overflow-hidden .overflow-y-auto.scrollbar::-webkit-scrollbar-thumb {
-  background-color: #1a1c24 !important;
+  background-color: #2e2e2e !important;
 }
 
 /* Sidebar scrollbar hover effects */
 .sidebar .scrollbar:hover::-webkit-scrollbar-thumb,
 .group\/sidebar .scrollbar:hover::-webkit-scrollbar-thumb,
 .fixed.top-0.left-0.z-40.h-full.w-64.overflow-hidden .overflow-y-auto.scrollbar:hover::-webkit-scrollbar-thumb {
-  background-color: #D4C0B6 !important;
+  background-color: #d4d4d4 !important;
 }
 
 .dark .sidebar .scrollbar:hover::-webkit-scrollbar-thumb,
@@ -2527,16 +2552,16 @@ html {
 }
 
 .light-scrollbar::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 .light-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #D4C0B6 !important;
+  background-color: #d4d4d4 !important;
   border-radius: 4px !important;
 }
 
 .light-scrollbar:hover::-webkit-scrollbar-thumb {
-  background-color: #C0A99D !important;
+  background-color: #a3a3a3 !important;
 }
 
 /* Dark mode explicit classes */
@@ -2552,7 +2577,7 @@ html {
 }
 
 .dark-scrollbar::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 .dark-scrollbar::-webkit-scrollbar-thumb {
@@ -2566,7 +2591,7 @@ html {
 
 /* Hover effects */
 .chat-message-container::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scrollbar-thumb-hover, #D4C0B6) !important;
+  background-color: var(--scrollbar-thumb-hover, #d4d4d4) !important;
 }
 
 .dark .chat-message-container::-webkit-scrollbar-thumb:hover {
@@ -2638,25 +2663,25 @@ body,
 }
 
 /* Sidebar-specific scrollbar utility classes */
-.scrollbar-track-\[\#FFF1E5\]::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+.scrollbar-track-\[\#f5f5f5\]::-webkit-scrollbar-track {
+  background-color: hsl(var(--background)) !important;
 }
 
 .dark .scrollbar-track-\[\#212121\]::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
-.scrollbar-thumb-\[\#EADDD7\]::-webkit-scrollbar-thumb {
-  background-color: #EADDD7 !important;
+.scrollbar-thumb-\[\#dcdcdc\]::-webkit-scrollbar-thumb {
+  background-color: #dcdcdc !important;
   border-radius: 4px !important;
 }
 
 .dark .scrollbar-thumb-\[\#2F2F2F\]::-webkit-scrollbar-thumb {
-  background-color: #1a1c24 !important;
+  background-color: #2e2e2e !important;
 }
 
-.group-hover\/sidebar\:scrollbar-thumb-\[\#D4C0B6\]:hover::-webkit-scrollbar-thumb {
-  background-color: #D4C0B6 !important;
+.group-hover\/sidebar\:scrollbar-thumb-\[\#d4d4d4\]:hover::-webkit-scrollbar-thumb {
+  background-color: #d4d4d4 !important;
 }
 
 .dark .group-hover\/sidebar\:dark\:scrollbar-thumb-\[\#424242\]:hover::-webkit-scrollbar-thumb {
@@ -2688,30 +2713,30 @@ body,
 }
 
 .chat-message-container::-webkit-scrollbar-track {
-  background-color: #FFF1E5 !important;
+  background-color: #f5f5f5 !important;
   right: 0 !important;
   margin-right: 0 !important;
   padding-right: 0 !important;
 }
 
 .dark .chat-message-container::-webkit-scrollbar-track {
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 .chat-message-container::-webkit-scrollbar-thumb {
-  background-color: #EADDD7 !important;
+  background-color: #dcdcdc !important;
   border-radius: 4px !important;
   border: none !important;
   right: 0 !important;
 }
 
 .dark .chat-message-container::-webkit-scrollbar-thumb {
-  background-color: #1a1c24 !important;
+  background-color: #2e2e2e !important;
 }
 
 /* Add hover effects for scrollbar */
 .chat-message-container:hover::-webkit-scrollbar-thumb {
-  background-color: #D4C0B6 !important;
+  background-color: #d4d4d4 !important;
 }
 
 .dark .chat-message-container:hover::-webkit-scrollbar-thumb {
@@ -2735,7 +2760,7 @@ body,
   box-shadow: none !important;
   border: 1px solid rgba(224, 213, 201, 0.8) !important;
   /* Subtle light beige border */
-  background-color: #FFF1E5 !important;
+  background-color: #f5f5f5 !important;
   /* Warm white */
 }
 
@@ -2743,13 +2768,13 @@ body,
   box-shadow: none !important;
   border: 1px solid rgba(58, 58, 58, 1) !important;
   /* Dark gray border instead of white */
-  background-color: #000000 !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 /* Document dashboard hover effects for tables */
 .document-dialog .group:hover {
   background-color: rgba(255, 240, 232, 0.6) !important;
-  /* #FFF0E8 with opacity */
+  /* #f5f5f5 with opacity */
 }
 
 .dark .document-dialog .group:hover {
@@ -2775,7 +2800,7 @@ body,
 /* Table row hover styles for consistent appearance */
 .document-dialog table tbody tr:hover {
   background-color: rgba(255, 240, 232, 0.6) !important;
-  /* #FFF0E8 with opacity */
+  /* #f5f5f5 with opacity */
 }
 
 .dark .document-dialog table tbody tr:hover {
@@ -2829,10 +2854,10 @@ body,
 
 /* First column cells (row headers) styling */
 .chat-message table tr td:first-child {
-  background-color: #0d0f15 !important;
+  background-color: hsl(var(--background)) !important;
   font-weight: 600 !important;
   color: #ffffff !important;
-  border-right: 1px solid #1a1c24 !important;
+  border-right: 1px solid hsl(var(--border)) !important;
 }
 
 /* Bottom-left corner cell special styling */
@@ -2842,9 +2867,9 @@ body,
 }
 
 .dark .chat-message table tr td:first-child {
-  background-color: #0d0f15 !important;
+  background-color: hsl(var(--background)) !important;
   color: #ffffff !important;
-  border-right: 1px solid #1a1c24 !important;
+  border-right: 1px solid hsl(var(--border)) !important;
 }
 
 /* Ensure top-left corner cell has proper styling */
@@ -2866,9 +2891,9 @@ body,
 
   .chat-message table th,
   .chat-message table td {
-  border: 1px solid #1a1c24 !important;
+  border: 1px solid hsl(var(--border)) !important;
   padding: 0.5rem 0.75rem !important;
-  background-color: #090a0f !important;
+  background-color: hsl(var(--background)) !important;
   color: #cbd5e1 !important;
 }
 
@@ -2885,8 +2910,8 @@ body,
   }
 
   .chat-message div:has(> table)::-webkit-scrollbar-track {
-    background-color: #ffe8dc !important;
-    /* Changed from #F5E9DF to #ffe8dc as requested */
+    background-color: #e8e8e8 !important;
+    /* Changed from #ededed to #e8e8e8 as requested */
   }
 
   .chat-message div:has(> table)::-webkit-scrollbar-thumb {
@@ -2913,7 +2938,7 @@ body,
   margin-bottom: 0.5rem !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border: 1px solid #1a1c24 !important;
+  border: 1px solid hsl(var(--border)) !important;
   border-radius: 8px !important;
   overflow: hidden !important;
   width: 100% !important;
@@ -2926,7 +2951,7 @@ body,
 .chat-message h3:has(+ table),
 .chat-message h3:has(+ div table) {
   font-weight: bold !important;
-  border-bottom: 1px solid #1a1c24 !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
   padding-bottom: 0.5rem !important;
   margin-bottom: 0.75rem !important;
   margin-top: 2rem !important;
@@ -2951,20 +2976,20 @@ body,
 
 /* Table header styling */
 .chat-message table th {
-  background-color: #11131a !important;
+  background-color: hsl(var(--card)) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
-  border: 1px solid #1a1c24 !important;
+  border: 1px solid hsl(var(--border)) !important;
   padding: 0.5rem 0.75rem !important;
   text-align: left !important;
 }
 
 /* First column cells (row headers) styling */
 .chat-message table tr td:first-child {
-  background-color: #0d0f15 !important;
+  background-color: hsl(var(--background)) !important;
   font-weight: 600 !important;
   color: #ffffff !important;
-  border-right: 1px solid #1a1c24 !important;
+  border-right: 1px solid hsl(var(--border)) !important;
 }
 
 /* Bottom-left corner cell special styling */
@@ -2974,9 +2999,9 @@ body,
 }
 
 .dark .chat-message table tr td:first-child {
-  background-color: #0d0f15 !important;
+  background-color: hsl(var(--background)) !important;
   color: #ffffff !important;
-  border-right: 1px solid #1a1c24 !important;
+  border-right: 1px solid hsl(var(--border)) !important;
 }
 
 /* Ensure top-left corner cell has proper styling */
@@ -2990,22 +3015,22 @@ body,
 }
 
 .dark .chat-message table th {
-  background-color: #11131a !important;
+  background-color: hsl(var(--card)) !important;
   color: #ffffff !important;
-  border-color: #1a1c24 !important;
+  border-color: hsl(var(--border)) !important;
 }
 
 /* Table cell styling */
 .chat-message table td {
-  border: 1px solid #1a1c24 !important;
+  border: 1px solid hsl(var(--border)) !important;
   padding: 0.5rem 0.75rem !important;
-  background-color: #090a0f !important;
+  background-color: hsl(var(--background)) !important;
   color: #cbd5e1 !important;
 }
 
 .dark .chat-message table td {
-  border-color: #1a1c24 !important;
-  background-color: #090a0f !important;
+  border-color: hsl(var(--border)) !important;
+  background-color: hsl(var(--background)) !important;
   color: #cbd5e1 !important;
 }
 
@@ -3017,7 +3042,7 @@ iframe[data-theme-isolated="true"] {
 
 /* Custom styles for dropdown triggers - don't modify these */
 [data-state="open"].dropdown-trigger {
-  background-color: #FFE8DC !important;
+  background-color: #e8e8e8 !important;
 }
 
 .dark [data-state="open"].dropdown-trigger {
@@ -3026,16 +3051,16 @@ iframe[data-theme-isolated="true"] {
 
 /* Custom styles for dropdown triggers - don't modify these */
 button.dropdown-trigger[data-state="open"] {
-  background-color: #FFE8DC !important;
+  background-color: #e8e8e8 !important;
 }
 
 .dark button.dropdown-trigger[data-state="open"] {
   background-color: #2E2E2E !important;
 }
 
-/* Styles for dialog triggers - these apply when the .!bg-[#FFE8DC] class is applied */
-button.dropdown-trigger.\!bg-\[\#FFE8DC\] {
-  background-color: #FFE8DC !important;
+/* Styles for dialog triggers - these apply when the .!bg-[#e8e8e8] class is applied */
+button.dropdown-trigger.\!bg-\[\#e8e8e8\] {
+  background-color: #e8e8e8 !important;
 }
 
 .dark button.dropdown-trigger.\!bg-\[\#2E2E2E\] {
@@ -3043,8 +3068,8 @@ button.dropdown-trigger.\!bg-\[\#FFE8DC\] {
 }
 
 /* Styles for dialog triggers with important background classes */
-button.dropdown-trigger.\!bg-\[\#FFE8DC\] {
-  background-color: #FFE8DC !important;
+button.dropdown-trigger.\!bg-\[\#e8e8e8\] {
+  background-color: #e8e8e8 !important;
 }
 
 .dark button.dropdown-trigger.\!bg-\[\#2E2E2E\] {
@@ -3137,7 +3162,7 @@ body.artifact-sidebar-open .chat-message-container {
 [data-radix-popper-content-wrapper] .radix-dropdown-item:hover,
 [data-radix-popper-content-wrapper] [role="menuitem"]:hover,
 [data-radix-popper-content-wrapper] [role="option"][data-highlighted] {
-  background-color: #e5d6c9 !important;
+  background-color: #d4d4d4 !important;
   border-radius: 0.5rem !important;
 }
 
@@ -3356,11 +3381,11 @@ div[class*="text-"]::after {
 .explanation-text {
   animation: fadeIn 0.3s ease-in-out;
   position: relative;
-  border-left: 1px solid #38bdf8 !important;
+  border-left: 1px solid #a08672 !important;
 }
 
 .dark .explanation-text {
-  border-left: 1px solid #38bdf8 !important;
+  border-left: 1px solid #a08672 !important;
 }
 
 /* At the end of the file, add this CSS */
@@ -3528,7 +3553,8 @@ body.keyboard-visible .fixed.top-0.z-\[99\] {
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: none;
+    outline: 2px solid #c8b5a6;
+    outline-offset: 2px;
   }
 
   /* Prevent content shifts during loading */
@@ -3958,4 +3984,14 @@ body.keyboard-visible .fixed.top-0.z-\[99\] {
     padding: 0 !important;
     line-height: 1.2 !important;
   }
+}
+
+/* Keyboard focus: one visible ring on every control. The chat field shows it on its panel instead. */
+:focus-visible {
+  outline: 2px solid #c8b5a6 !important;
+  outline-offset: 2px;
+}
+
+.chat-input-container textarea:focus-visible {
+  outline: none !important;
 }

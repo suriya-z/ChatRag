@@ -20,7 +20,7 @@ const tooltipStyles = `
     left: 50%;
     transform: translateX(-50%) translateY(-4px);
     padding: 4px 8px;
-    background: #11131a; border: 1px solid #1a1c24; border-radius: 4px;
+    background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 4px;
     color: white;
     font-size: 11px;
     font-weight: 500;
@@ -57,10 +57,10 @@ export function ModelSelector() {
     }
   }, []);
 
-  const dropdownBgColor = '#11131a';
-  const hoverColor = '#181b24';
+  const dropdownBgColor = 'hsl(var(--popover))';
+  const hoverColor = 'hsl(var(--secondary))';
   const textColor = '#ffffff';
-  const checkColor = '#38bdf8';
+  const checkColor = '#a08672';
 
   return (
     <div
@@ -85,8 +85,8 @@ export function ModelSelector() {
             style={{
               backgroundColor: dropdownBgColor,
               color: selectedModel?.id === option.id
-                ? isDarkMode ? '#fff' : '#000'
-                : isDarkMode ? '#ddd' : '#555',
+                ? 'hsl(var(--foreground))'
+                : 'hsl(var(--muted-foreground))',
               padding: '12px 16px',
               border: 'none',
               margin: '2px 0'

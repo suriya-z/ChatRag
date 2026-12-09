@@ -79,7 +79,7 @@ export default function AuthPage() {
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-[420px] z-10"
       >
-        <div className="relative rounded-2xl bg-[#0b0c10]/95 backdrop-blur-2xl border border-white/[0.08] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.02)] p-8 sm:p-9">
+        <div className="relative rounded-2xl bg-[#0b0c10]/95 backdrop-blur-2xl border border-foreground/[0.08] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.02)] p-8 sm:p-9">
           
           {/* Hermes Agent Badge & Icon */}
           <div className="flex flex-col items-center text-center mb-7">
@@ -89,7 +89,7 @@ export default function AuthPage() {
               transition={{ delay: 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="relative mb-5"
             >
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-b from-zinc-800/90 to-zinc-950 border border-white/[0.12] flex items-center justify-center shadow-[0_12px_28px_-8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.15)]">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-b from-zinc-800/90 to-zinc-950 border border-foreground/[0.12] flex items-center justify-center shadow-[0_12px_28px_-8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.15)]">
                 <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
                   <circle cx="12" cy="12" r="3" fill="currentColor" />
                   <path d="M12 2v3m0 14v3M2 12h3m14 0h3" strokeLinecap="round" />
@@ -101,7 +101,7 @@ export default function AuthPage() {
             <h1 className="text-2xl font-semibold tracking-tight text-white mb-1.5 font-sans">
               {isLogin ? 'Welcome back' : 'Create an account'}
             </h1>
-            <p className="text-sm text-zinc-400 max-w-[280px]">
+            <p className="text-sm text-muted-foreground max-w-[280px]">
               {isLogin ? 'Sign in to your intelligence workspace' : 'Create your intelligence workspace'}
             </p>
           </div>
@@ -109,7 +109,7 @@ export default function AuthPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email Field */}
             <div className="space-y-1.5">
-              <label htmlFor="email" className="block text-xs font-medium text-zinc-300">
+              <label htmlFor="email" className="block text-xs font-medium text-muted-foreground">
                 Email
               </label>
               <input
@@ -118,7 +118,7 @@ export default function AuthPage() {
                 type="email"
                 autoComplete="email"
                 required
-                className="h-11 w-full bg-zinc-900/60 border border-zinc-800/80 rounded-lg px-3.5 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/20 focus:border-zinc-400 transition-all"
+                className="h-11 w-full bg-card border border-border rounded-lg px-3.5 text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/20 focus:border-zinc-400 transition-all"
                 placeholder="name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -128,13 +128,13 @@ export default function AuthPage() {
             {/* Password Field */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label htmlFor="password" className="block text-xs font-medium text-zinc-300">
+                <label htmlFor="password" className="block text-xs font-medium text-muted-foreground">
                   Password
                 </label>
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-xs text-zinc-400 hover:text-zinc-200 transition-colors flex items-center gap-1"
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
                 >
                   {showPassword ? (
                     <>
@@ -155,7 +155,7 @@ export default function AuthPage() {
                 type={showPassword ? 'text' : 'password'}
                 autoComplete={isLogin ? 'current-password' : 'new-password'}
                 required
-                className="h-11 w-full bg-zinc-900/60 border border-zinc-800/80 rounded-lg px-3.5 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/20 focus:border-zinc-400 transition-all"
+                className="h-11 w-full bg-card border border-border rounded-lg px-3.5 text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/20 focus:border-zinc-400 transition-all"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -170,9 +170,9 @@ export default function AuthPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 rounded bg-zinc-900 border-zinc-700 text-white focus:ring-1 focus:ring-white/20 cursor-pointer accent-white"
+                  className="h-4 w-4 rounded bg-card border-border text-white focus:ring-1 focus:ring-white/20 cursor-pointer accent-white"
                 />
-                <span className="text-xs text-zinc-400 group-hover:text-zinc-300 transition-colors">
+                <span className="text-xs text-muted-foreground group-hover:text-muted-foreground transition-colors">
                   Remember me
                 </span>
               </label>
@@ -209,10 +209,10 @@ export default function AuthPage() {
             {/* Divider */}
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-white/[0.08]" />
+                <div className="w-full border-t border-foreground/[0.08]" />
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="bg-[#0f1015] px-3 text-zinc-500 font-normal">
+                <span className="bg-[#0f1015] px-3 text-muted-foreground font-normal">
                   or continue with
                 </span>
               </div>
@@ -229,7 +229,7 @@ export default function AuthPage() {
                     setError(err instanceof Error ? err.message : 'Google sign-in failed')
                   );
                 }}
-                className="h-10 flex items-center justify-center gap-2.5 rounded-lg bg-zinc-900/40 hover:bg-zinc-800/60 border border-white/[0.08] hover:border-white/[0.15] text-zinc-200 transition-all text-xs font-medium"
+                className="h-10 flex items-center justify-center gap-2.5 rounded-lg bg-card hover:bg-secondary border border-foreground/[0.08] hover:border-foreground/[0.15] text-foreground transition-all text-xs font-medium"
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24">
                   <path
@@ -261,9 +261,9 @@ export default function AuthPage() {
                     setError(err instanceof Error ? err.message : 'GitHub sign-in failed')
                   );
                 }}
-                className="h-10 flex items-center justify-center gap-2.5 rounded-lg bg-zinc-900/40 hover:bg-zinc-800/60 border border-white/[0.08] hover:border-white/[0.15] text-zinc-200 transition-all text-xs font-medium"
+                className="h-10 flex items-center justify-center gap-2.5 rounded-lg bg-card hover:bg-secondary border border-foreground/[0.08] hover:border-foreground/[0.15] text-foreground transition-all text-xs font-medium"
               >
-                <Github className="h-4 w-4 text-zinc-200" />
+                <Github className="h-4 w-4 text-foreground" />
                 <span>GitHub</span>
               </motion.button>
             </div>
@@ -277,34 +277,34 @@ export default function AuthPage() {
                   if (typeof window !== 'undefined') {
                     localStorage.setItem(DEMO_USER_STORAGE_KEY, JSON.stringify({
                       id: 'demo-lead-operator',
-                      email: 'lead.operator@pulsar.internal',
+                      email: 'lead.operator@runerag.internal',
                       user_metadata: { name: 'Lead Operator' }
                     }));
                   }
                   router.push('/');
                   router.refresh();
                 }}
-                className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-zinc-900/70 hover:bg-zinc-800/90 border border-white/[0.08] hover:border-white/[0.22] text-zinc-300 hover:text-white transition-all text-xs font-medium"
+                className="w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-card hover:bg-secondary border border-foreground/[0.08] hover:border-foreground/[0.22] text-muted-foreground hover:text-foreground transition-all text-xs font-medium"
               >
                 <span>Enter Demo Workspace</span>
-                <span className="text-[10px] text-zinc-500 font-mono tracking-wider">• INSTANT PREVIEW</span>
+                <span className="text-[10px] text-muted-foreground font-mono tracking-wider">• INSTANT PREVIEW</span>
               </motion.button>
             </div>}
 
             {/* Toggle Login / Register */}
-            <div className="text-center pt-5 border-t border-white/[0.06]">
+            <div className="text-center pt-5 border-t border-foreground/[0.06]">
               <button
                 type="button"
                 onClick={() => {
                   setIsLogin(!isLogin);
                   setError('');
                 }}
-                className="text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
                 {isLogin ? (
-                  <>Don&apos;t have an account? <span className="text-zinc-200 font-medium hover:underline ml-1">Sign up</span></>
+                  <>Don&apos;t have an account? <span className="text-foreground font-medium hover:underline ml-1">Sign up</span></>
                 ) : (
-                  <>Already have an account? <span className="text-zinc-200 font-medium hover:underline ml-1">Sign in</span></>
+                  <>Already have an account? <span className="text-foreground font-medium hover:underline ml-1">Sign in</span></>
                 )}
               </button>
             </div>

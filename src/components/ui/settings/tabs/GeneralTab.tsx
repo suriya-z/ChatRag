@@ -111,7 +111,7 @@ export const GeneralTab = memo(function GeneralTab() {
 
       <div className="space-y-3 sm:space-y-4">
         {/* Language Selection */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 pb-4 border-b border-[#FFE0D0] dark:border-[#2A2A2A]">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 pb-4 border-b border-[#e4e4e4] dark:border-[#2A2A2A]">
           <div className="flex-1 min-w-0">
             <h4 className="text-base font-medium text-gray-900 dark:text-white">{t('language')}</h4>
             <p className="text-sm text-gray-500 dark:text-gray-400 break-words">{t('languageSelector')}</p>
@@ -121,7 +121,7 @@ export const GeneralTab = memo(function GeneralTab() {
               value={language}
               onValueChange={handleLanguageChange}
               onOpenChange={handleLanguageSelectOpenChange}
-              className="w-full sm:w-[180px] relative group border border-[#FFE0D0] dark:border-[#2A2A2A] bg-transparent"
+              className="w-full sm:w-[180px] relative group border border-[#e4e4e4] dark:border-[#2A2A2A] bg-transparent"
               placeholder={t('language')}
               debounceMs={100}
             >
@@ -184,7 +184,7 @@ export const GeneralTab = memo(function GeneralTab() {
         </div>
 
         {/* Notification Sound Toggle */}
-        <div className="space-y-2 pb-4 border-b border-[#FFE0D0] dark:border-[#2A2A2A]">
+        <div className="space-y-2 pb-4 border-b border-[#e4e4e4] dark:border-[#2A2A2A]">
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2">
@@ -192,10 +192,10 @@ export const GeneralTab = memo(function GeneralTab() {
                   <div className="relative">
                     {notificationSoundEnabled ? (
                       <>
-                        <Volume2 className="h-5 w-5 text-[#38bdf8] transition-all" />
+                        <Volume2 className="h-5 w-5 text-[#a08672] transition-all" />
                         <span className="absolute -right-1 -top-1 flex h-3 w-3">
-                          <span className="hidden absolute inline-flex h-full w-full rounded-full bg-[#38bdf8] opacity-30"></span>
-                          <span className="relative inline-flex rounded-full h-3 w-3 bg-[#38bdf8]"></span>
+                          <span className="hidden absolute inline-flex h-full w-full rounded-full bg-[#a08672] opacity-30"></span>
+                          <span className="relative inline-flex rounded-full h-3 w-3 bg-[#a08672]"></span>
                         </span>
                       </>
                     ) : (
@@ -218,7 +218,7 @@ export const GeneralTab = memo(function GeneralTab() {
 
           {soundOptionsVisible && (
             <div className={cn(
-              "mt-3 ml-2 px-2 border-l-2 border-[#FFE0D0] dark:border-[#2A2A2A] transition-all duration-300",
+              "mt-3 ml-2 px-2 border-l-2 border-[#e4e4e4] dark:border-[#2A2A2A] transition-all duration-300",
               notificationSoundEnabled
                 ? "max-h-40 opacity-100"
                 : "max-h-0 opacity-0 overflow-hidden"
@@ -232,7 +232,7 @@ export const GeneralTab = memo(function GeneralTab() {
                     onValueChange={handleSoundTypeChange}
                     onOpenChange={handleSoundSelectOpenChange}
                     disabled={!notificationSoundEnabled}
-                    className="w-full sm:w-[180px] relative group border border-[#FFE0D0] dark:border-[#2A2A2A] bg-transparent"
+                    className="w-full sm:w-[180px] relative group border border-[#e4e4e4] dark:border-[#2A2A2A] bg-transparent"
                     placeholder={t('soundType')}
                     debounceMs={100}
                   >
@@ -251,7 +251,7 @@ export const GeneralTab = memo(function GeneralTab() {
                     onClick={testNotificationSound}
                     className={cn(
                       "w-full sm:w-[180px] px-4 py-2 rounded-md transition-colors relative group",
-                      "border border-[#FFE0D0] dark:border-[#2A2A2A] bg-transparent",
+                      "border border-[#e4e4e4] dark:border-[#2A2A2A] bg-transparent",
                       "text-gray-700 dark:text-gray-300",
                       "flex items-center justify-center gap-2",
                       isTestingSound && "relative",
@@ -260,17 +260,17 @@ export const GeneralTab = memo(function GeneralTab() {
                     disabled={isTestingSound || !notificationSoundEnabled}
                     title="Test notification sound"
                   >
-                    <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#FFE0D0] dark:bg-[#424242] transition-opacity duration-200"></div>
+                    <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#e4e4e4] dark:bg-[#424242] transition-opacity duration-200"></div>
                     <div className="relative z-10 flex items-center justify-center gap-2">
                       <Volume2 className="h-4 w-4 flex-shrink-0" />
                       <span className="text-xs font-medium whitespace-nowrap">{t('playSound')}</span>
                     </div>
                     {isTestingSound && (
-                      <span className="absolute inset-0 flex items-center justify-center bg-[#FFD0B5] dark:bg-[#3A3A3A] rounded-md z-20">
+                      <span className="absolute inset-0 flex items-center justify-center bg-[#d4d4d4] dark:bg-[#3A3A3A] rounded-md z-20">
                         <span className="flex items-center space-x-1">
-                          <span className="h-1.5 w-1.5 bg-[#38bdf8] rounded-full animate-pulse"></span>
-                          <span className="h-1.5 w-1.5 bg-[#38bdf8] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></span>
-                          <span className="h-1.5 w-1.5 bg-[#38bdf8] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></span>
+                          <span className="h-1.5 w-1.5 bg-[#a08672] rounded-full animate-pulse"></span>
+                          <span className="h-1.5 w-1.5 bg-[#a08672] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></span>
+                          <span className="h-1.5 w-1.5 bg-[#a08672] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></span>
                         </span>
                       </span>
                     )}
@@ -306,7 +306,7 @@ export const GeneralTab = memo(function GeneralTab() {
               onClick={() => fileInputRef.current?.click()}
               className={cn(
                 "px-4 py-2.5 rounded-lg transition-colors relative group",
-                "border border-[#FFE0D0] dark:border-[#2A2A2A] bg-transparent",
+                "border border-[#e4e4e4] dark:border-[#2A2A2A] bg-transparent",
                 "text-gray-700 dark:text-gray-300",
                 "flex items-center justify-center gap-2",
                 // Full width on mobile for better touch target
@@ -314,17 +314,17 @@ export const GeneralTab = memo(function GeneralTab() {
               )}
               disabled={isUploading}
             >
-              <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 bg-[#FFE0D0] dark:bg-[#424242] transition-opacity duration-200"></div>
+              <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 bg-[#e4e4e4] dark:bg-[#424242] transition-opacity duration-200"></div>
               <div className="relative z-10 flex items-center justify-center gap-2">
                 <Upload className="h-4 w-4" />
                 <span className="text-sm font-medium">{t('upload')}</span>
               </div>
               {isUploading && (
-                <span className="absolute inset-0 flex items-center justify-center bg-[#FFD0B5] dark:bg-[#3A3A3A] rounded-lg z-20">
+                <span className="absolute inset-0 flex items-center justify-center bg-[#d4d4d4] dark:bg-[#3A3A3A] rounded-lg z-20">
                   <span className="flex items-center space-x-1">
-                    <span className="h-1.5 w-1.5 bg-[#38bdf8] rounded-full animate-pulse"></span>
-                    <span className="h-1.5 w-1.5 bg-[#38bdf8] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></span>
-                    <span className="h-1.5 w-1.5 bg-[#38bdf8] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></span>
+                    <span className="h-1.5 w-1.5 bg-[#a08672] rounded-full animate-pulse"></span>
+                    <span className="h-1.5 w-1.5 bg-[#a08672] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></span>
+                    <span className="h-1.5 w-1.5 bg-[#a08672] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></span>
                   </span>
                 </span>
               )}
@@ -333,7 +333,7 @@ export const GeneralTab = memo(function GeneralTab() {
         </div>
 
         {backgroundImage && (
-          <div className="mt-4 relative bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm border border-[#FFE0D0] dark:border-[#2A2A2A]">
+          <div className="mt-4 relative bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm border border-[#e4e4e4] dark:border-[#2A2A2A]">
             <div className="aspect-[16/9] relative">
               <Image
                 src={backgroundImage}
@@ -345,10 +345,10 @@ export const GeneralTab = memo(function GeneralTab() {
               />
               <button
                 onClick={() => setBackgroundImage(null)}
-                className="absolute top-2 right-2 p-1.5 rounded-full transition-colors bg-white/80 dark:bg-gray-900/80 hover:bg-white dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 border border-[#FFE0D0] dark:border-[#2A2A2A] group"
+                className="absolute top-2 right-2 p-1.5 rounded-full transition-colors bg-white/80 dark:bg-gray-900/80 hover:bg-white dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 border border-[#e4e4e4] dark:border-[#2A2A2A] group"
                 title="Remove"
               >
-                <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 bg-[#FFE0D0] dark:bg-[#424242] transition-opacity duration-200"></div>
+                <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 bg-[#e4e4e4] dark:bg-[#424242] transition-opacity duration-200"></div>
                 <X className="h-4 w-4 relative z-10" />
               </button>
             </div>

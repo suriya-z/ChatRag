@@ -262,7 +262,7 @@ export async function GET(request: NextRequest) {
         'Authorization': `Bearer ${env.OPENROUTER_API_KEY}`,
         'Content-Type': 'application/json',
         'HTTP-Referer': 'https://chatrag.com', // OpenRouter requires referer
-        'X-Title': 'ChatRAG Model Configuration'
+        'X-Title': 'RuneRAG Model Configuration'
       },
     });
 

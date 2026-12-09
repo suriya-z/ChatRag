@@ -41,16 +41,16 @@ export function VoiceEndButton({ isActive, onClick, disabled }: VoiceEndButtonPr
                 type="button"
                 onClick={onClick}
                 className={cn(
-                    "inline-flex w-9 h-9 items-center justify-center rounded-tl-xl rounded-tr-xl rounded-bl-xl rounded-br-3xl transition-all duration-200 group relative",
-                    "bg-[#FF6417] hover:bg-[#E55000] dark:bg-[#E6E6E6] dark:hover:bg-[#D4D4D4]",
+                    "inline-flex w-9 h-9 items-center justify-center rounded-lg transition-colors duration-150 group relative",
+                    "bg-primary hover:bg-[#b39a86] active:bg-[#8c7461] active:translate-y-px",
                     "disabled:opacity-50 disabled:cursor-not-allowed"
                 )}
                 disabled={disabled}
                 aria-label={t('voiceModeUseVoiceMode')}
             >
-                <AudioLines className="h-5 w-5 text-white dark:text-[#1A1A1A] transform -translate-x-[1px] -translate-y-[1px]" />
+                <AudioLines className="h-5 w-5 text-primary-foreground" />
 
-                <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] bg-[#FF6417] dark:bg-[#1A1A1A] rounded-md opacity-0 group-hover:opacity-100 whitespace-nowrap">
+                <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] bg-[#a08672] dark:bg-[#1A1A1A] rounded-md opacity-0 group-hover:opacity-100 whitespace-nowrap">
                     {t('voiceModeUseVoiceMode')}
                 </div>
             </button>

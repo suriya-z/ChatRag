@@ -72,15 +72,15 @@ export function WebSearchButton({
           onClick={handleButtonClick}
           disabled={disabled}
           className={cn(
-            "relative inline-flex h-9 items-center justify-center rounded-xl transition-colors border-[0.5px] overflow-hidden mr-0.25",
-            "bg-zinc-800/90 border border-white/[0.22] text-white hover:bg-zinc-700/90",
+            "relative inline-flex h-9 items-center justify-center rounded-lg transition-colors overflow-hidden",
+            "bg-primary/15 border border-primary/40 text-white hover:bg-primary/20",
             disabled && "opacity-50 cursor-not-allowed"
           )}
         >
           <div className="flex items-center px-3 gap-1">
-            <Globe className="h-5 w-5 text-[#E6E6E6]" />
+            <Globe className="h-5 w-5 text-foreground" />
             
-            <span className="text-sm font-medium whitespace-nowrap text-[#E6E6E6]">
+            <span className="text-sm font-medium whitespace-nowrap text-foreground">
               {t('webSearch')}
             </span>
           </div>
@@ -92,13 +92,13 @@ export function WebSearchButton({
           onClick={handleButtonClick}
           disabled={disabled}
           className={cn(
-            "relative inline-flex h-9 items-center justify-center rounded-xl transition-colors border-[0.5px] overflow-hidden mr-0.25",
-            "bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.18]",
+            "relative inline-flex h-9 items-center justify-center rounded-lg transition-colors overflow-hidden",
+            "bg-transparent border border-transparent text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1]",
             disabled && "opacity-50 cursor-not-allowed"
           )}
         >
           <div className="flex items-center px-3 gap-1">
-            <Globe className="h-5 w-5 text-zinc-400 group-hover:text-white transition-colors" />
+            <Globe className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors" />
             
             <span className="text-sm font-medium whitespace-nowrap text-gray-700 dark:text-[#9E9E9E]">
               {t('webSearch')}
@@ -108,7 +108,7 @@ export function WebSearchButton({
       ) : (
         // Use CollapsibleButton for all other states
         <CollapsibleButton
-          icon={<Globe className="h-5 w-5 text-zinc-400 group-hover:text-white transition-colors" />}
+          icon={<Globe className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors" />}
           text={t('webSearch')}
           tooltipText={t('searchWeb')}
           onClick={handleButtonClick}

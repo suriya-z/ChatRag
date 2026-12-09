@@ -2,27 +2,27 @@
 
 /* Theme-based CSS variables */
 [data-theme="dark"] {
-  --dropdown-bg: #11131a;
-  --dropdown-hover: #181b24;
+  --dropdown-bg: hsl(var(--secondary));
+  --dropdown-hover: hsl(var(--secondary));
   --dropdown-text: #ffffff;
-  --dropdown-border: #11131a;
+  --dropdown-border: hsl(var(--secondary));
 
-  --folder-dropdown-bg: #11131a;
-  --folder-dropdown-hover: #181b24;
+  --folder-dropdown-bg: hsl(var(--secondary));
+  --folder-dropdown-hover: hsl(var(--secondary));
   --folder-dropdown-text: #ffffff;
-  --folder-dropdown-border: #11131a;
+  --folder-dropdown-border: hsl(var(--secondary));
 }
 
 [data-theme="light"] {
-  --dropdown-bg: #11131a;
-  --dropdown-hover: #e5d6c9;
+  --dropdown-bg: hsl(var(--secondary));
+  --dropdown-hover: #d4d4d4;
   --dropdown-text: #444;
-  --dropdown-border: #11131a;
+  --dropdown-border: hsl(var(--secondary));
 
-  --folder-dropdown-bg: #11131a;
-  --folder-dropdown-hover: #e5d6c9;
+  --folder-dropdown-bg: hsl(var(--secondary));
+  --folder-dropdown-hover: #d4d4d4;
   --folder-dropdown-text: #444;
-  --folder-dropdown-border: #11131a;
+  --folder-dropdown-border: hsl(var(--secondary));
 }
 
 /* ============================================
@@ -39,35 +39,35 @@
 /* Hover styles - only apply on devices with true hover capability */
 @media (hover: hover) and (pointer: fine) {
   .chat-item-hover:hover {
-    background-color: #181b24;
+    background-color: hsl(var(--secondary));
   }
 
   .dark .chat-item-hover:hover,
   [data-theme="dark"] .chat-item-hover:hover {
-    background-color: #11131a;
+    background-color: hsl(var(--secondary));
   }
 
   .folder-item-hover:hover {
-    background-color: #181b24;
+    background-color: hsl(var(--secondary));
   }
 
   .dark .folder-item-hover:hover,
   [data-theme="dark"] .folder-item-hover:hover {
-    background-color: #11131a;
+    background-color: hsl(var(--secondary));
   }
 }
 
 /* Active state for touch devices - provides immediate feedback on tap */
 .chat-item-hover:active,
 .folder-item-hover:active {
-  background-color: #181b24;
+  background-color: hsl(var(--secondary));
 }
 
 .dark .chat-item-hover:active,
 [data-theme="dark"] .chat-item-hover:active,
 .dark .folder-item-hover:active,
 [data-theme="dark"] .folder-item-hover:active {
-  background-color: #11131a;
+  background-color: hsl(var(--secondary));
 }
 
 /* Dropdown item hover states */

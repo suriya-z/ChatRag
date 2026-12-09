@@ -192,7 +192,7 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
     return (
       <div className="space-y-3 sm:space-y-6 pb-20">
         <h3 className="hidden sm:block text-xl font-semibold text-gray-900 dark:text-white">{t('workspace')}</h3>
-        <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#FFE0D0] dark:border-[#2A2A2A]">
+        <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#e4e4e4] dark:border-[#2A2A2A]">
           <p className="text-sm text-gray-600 dark:text-gray-400">
             {t('workspaceManagementMultiTenantOnly')}
           </p>
@@ -205,9 +205,9 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
     return (
       <div className="space-y-3 sm:space-y-6 pb-20">
         <h3 className="hidden sm:block text-xl font-semibold text-gray-900 dark:text-white">{t('workspace')}</h3>
-        <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#FFE0D0] dark:border-[#2A2A2A]">
+        <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#e4e4e4] dark:border-[#2A2A2A]">
           <div className="flex items-center gap-3 mb-3">
-            <User className="h-6 w-6 text-[#38bdf8]" />
+            <User className="h-6 w-6 text-[#a08672]" />
             <h4 className="text-lg font-medium text-gray-900 dark:text-white">{t('personalWorkspace')}</h4>
           </div>
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
@@ -235,13 +235,13 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
       </h3>
 
       {/* Organization Info */}
-      <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#FFE0D0] dark:border-[#2A2A2A] overflow-hidden">
+      <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#e4e4e4] dark:border-[#2A2A2A] overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
           <div className="flex items-center gap-3 flex-1 min-w-0 overflow-hidden">
             {currentOrganization.is_personal ? (
-              <Briefcase className="h-6 w-6 text-[#38bdf8]" />
+              <Briefcase className="h-6 w-6 text-[#a08672]" />
             ) : (
-              <Building2 className="h-6 w-6 text-[#38bdf8]" />
+              <Building2 className="h-6 w-6 text-[#a08672]" />
             )}
             <div className="flex-1">
               {/* Editable name */}
@@ -276,7 +276,7 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
                   {isAdminOrOwner && (
                     <button
                       onClick={handleStartEdit}
-                      className="p-1 rounded hover:bg-white text-black hover:bg-[#38bdf8]/10 text-gray-500 hover:text-[#38bdf8] flex-shrink-0"
+                      className="p-1 rounded hover:bg-white text-black hover:bg-[#a08672]/10 text-gray-500 hover:text-[#a08672] flex-shrink-0"
                     >
                       <Edit2 className="h-4 w-4" />
                     </button>
@@ -296,7 +296,7 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
               disabled={isSharing}
               variant="outline"
               size="sm"
-              className="border-[#38bdf8] text-[#FF6417] hover:bg-white text-black hover:bg-[#38bdf8]/10 flex-shrink-0 w-full sm:w-auto"
+              className="border-[#a08672] text-[#a08672] hover:bg-white text-black hover:bg-[#a08672]/10 flex-shrink-0 w-full sm:w-auto"
             >
               <Share2 className="h-4 w-4 mr-2" />
               {isSharing ? (t('enabling') || 'Enabling...') : (t('enableCollaboration') || 'Enable Collaboration')}
@@ -315,7 +315,7 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
 
         {/* Info about personal projects */}
         {currentOrganization.is_personal && (
-          <div className="pt-4 border-t border-[#FFE0D0] dark:border-[#3A3A3A]">
+          <div className="pt-4 border-t border-[#e4e4e4] dark:border-[#3A3A3A]">
             <p className="text-xs text-gray-600 dark:text-gray-400">
               {t('personalProjectInfo') || 'This is a personal workspace - only you can access it.'}
             </p>
@@ -325,15 +325,15 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
 
       {/* Collaborators - Only show for collaborative projects */}
       {!currentOrganization.is_personal && (
-        <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#FFE0D0] dark:border-[#2A2A2A]">
+        <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#e4e4e4] dark:border-[#2A2A2A]">
           <div className="flex items-center gap-2 mb-4">
-            <Users className="h-5 w-5 text-[#38bdf8]" />
+            <Users className="h-5 w-5 text-[#a08672]" />
             <h4 className="text-lg font-medium text-gray-900 dark:text-white">{t('collaborators') || 'Collaborators'}</h4>
           </div>
 
           {isLoadingMembers ? (
             <div className="text-center py-4">
-              <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-current border-t-transparent text-[#FF6417]" />
+              <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-current border-t-transparent text-[#a08672]" />
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">{t('loadingMembers')}</p>
             </div>
           ) : members.length === 0 ? (
@@ -343,11 +343,11 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
               {members.map((member) => (
                 <div
                   key={member.id}
-                  className="flex items-center justify-between p-3 rounded-lg bg-white dark:bg-[#2A2A2A] border border-[#FFE0D0] dark:border-[#3A3A3A]"
+                  className="flex items-center justify-between p-3 rounded-lg bg-white dark:bg-[#2A2A2A] border border-[#e4e4e4] dark:border-[#3A3A3A]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-full bg-white text-black hover:bg-[#38bdf8]/10 dark:bg-[#FF8A4D]/10 flex items-center justify-center">
-                      <User className="h-4 w-4 text-[#38bdf8]" />
+                    <div className="h-8 w-8 rounded-full bg-white text-black hover:bg-[#a08672]/10 dark:bg-[#b39a86]/10 flex items-center justify-center">
+                      <User className="h-4 w-4 text-[#a08672]" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-gray-900 dark:text-white">
@@ -368,9 +368,9 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
                           className={cn(
                             'text-xs px-2 py-1 rounded border',
                             'bg-white dark:bg-[#3A3A3A]',
-                            'border-[#FFE0D0] dark:border-[#4A4A4A]',
+                            'border-[#e4e4e4] dark:border-[#4A4A4A]',
                             'text-gray-900 dark:text-white',
-                            'focus:ring-1 focus:ring-[#38bdf8]'
+                            'focus:ring-1 focus:ring-[#a08672]'
                           )}
                         >
                           <option value="admin">{t('admin')}</option>
@@ -400,9 +400,9 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
 
       {/* Invite Collaborators (Admin/Owner only) */}
       {isAdminOrOwner && !currentOrganization.is_personal && (
-        <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#FFE0D0] dark:border-[#2A2A2A]">
+        <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#e4e4e4] dark:border-[#2A2A2A]">
           <div className="flex items-center gap-2 mb-4">
-            <UserPlus className="h-5 w-5 text-[#38bdf8]" />
+            <UserPlus className="h-5 w-5 text-[#a08672]" />
             <h4 className="text-lg font-medium text-gray-900 dark:text-white">{t('inviteCollaborator') || 'Invite Collaborator'}</h4>
           </div>
 
@@ -422,9 +422,9 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
                 className={cn(
                   'px-3 py-2 rounded border',
                   'bg-white dark:bg-[#2A2A2A]',
-                  'border-[#FFE0D0] dark:border-[#3A3A3A]',
+                  'border-[#e4e4e4] dark:border-[#3A3A3A]',
                   'text-gray-900 dark:text-white',
-                  'focus:ring-1 focus:ring-[#38bdf8]'
+                  'focus:ring-1 focus:ring-[#a08672]'
                 )}
                 disabled={isInviting}
               >
@@ -435,7 +435,7 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
               <Button
                 onClick={handleInvite}
                 disabled={isInviting || !inviteEmail.trim()}
-                className="bg-white text-black hover:bg-[#38bdf8] hover:bg-[#E55A15] text-white"
+                className="bg-white text-black hover:bg-[#a08672] hover:bg-[#8c7461] text-white"
               >
                 {isInviting ? t('sending') : t('invite')}
               </Button>
@@ -456,7 +456,7 @@ export const WorkspaceTab = memo(function WorkspaceTab() {
                 {invitations.map((invitation) => (
                   <div
                     key={invitation.id}
-                    className="flex items-center justify-between p-3 rounded-lg bg-white dark:bg-[#2A2A2A] border border-[#FFE0D0] dark:border-[#3A3A3A]"
+                    className="flex items-center justify-between p-3 rounded-lg bg-white dark:bg-[#2A2A2A] border border-[#e4e4e4] dark:border-[#3A3A3A]"
                   >
                     <div className="flex items-center gap-3">
                       <Mail className="h-4 w-4 text-gray-400" />

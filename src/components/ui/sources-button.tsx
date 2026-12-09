@@ -214,8 +214,8 @@ export function SourcesButton({ disabled = false, alwaysShowText = false, skipIf
         className={`
           flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm
           ${isSourcesOpen 
-            ? 'bg-orange-100 text-[#FF6417] dark:bg-gray-800 dark:text-gray-300' 
-            : 'text-[#FF6417] hover:bg-orange-50 dark:text-gray-300 dark:hover:bg-gray-800/50'}
+            ? 'bg-orange-100 text-[#a08672] dark:bg-gray-800 dark:text-gray-300' 
+            : 'text-[#a08672] hover:bg-orange-50 dark:text-gray-300 dark:hover:bg-gray-800/50'}
           ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
         `}
         aria-label={isSourcesOpen ? 'Hide sources' : 'Show sources'}

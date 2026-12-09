@@ -67,29 +67,29 @@ function SignUpContent() {
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-[420px] z-10"
       >
-        <div className="relative rounded-2xl bg-[#0b0c10]/95 backdrop-blur-2xl border border-white/[0.08] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.02)] p-8 sm:p-9">
+        <div className="relative rounded-2xl bg-[#0b0c10]/95 backdrop-blur-2xl border border-foreground/[0.08] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.02)] p-8 sm:p-9">
           <div className="flex flex-col items-center text-center mb-7">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-b from-white/[0.12] to-white/[0.03] border border-white/[0.12] flex items-center justify-center shadow-[0_4px_20px_rgba(56,189,248,0.2)] mb-4">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-b from-white/[0.12] to-white/[0.03] border border-foreground/[0.12] flex items-center justify-center shadow-[0_4px_20px_rgba(160, 134, 114,0.2)] mb-4">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-semibold tracking-tight text-white mb-1.5 font-sans">
               Create an account
             </h1>
-            <p className="text-sm text-zinc-400">
-              {plan ? `Complete your ${plan} registration` : 'Join ChatRAG to start chatting'}
+            <p className="text-sm text-muted-foreground">
+              {plan ? `Complete your ${plan} registration` : 'Join RuneRAG to start chatting'}
             </p>
           </div>
 
           <form onSubmit={handleSignUp} className="space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor="email" className="block text-xs font-medium text-zinc-300">
+              <label htmlFor="email" className="block text-xs font-medium text-muted-foreground">
                 Email
               </label>
               <input
                 id="email"
                 type="email"
                 required
-                className="h-11 w-full bg-zinc-900/60 border border-zinc-800/80 rounded-lg px-3.5 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/20 focus:border-zinc-400 transition-all"
+                className="h-11 w-full bg-card border border-border rounded-lg px-3.5 text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/20 focus:border-zinc-400 transition-all"
                 placeholder="name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -97,7 +97,7 @@ function SignUpContent() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="password" className="block text-xs font-medium text-zinc-300">
+              <label htmlFor="password" className="block text-xs font-medium text-muted-foreground">
                 Password
               </label>
               <input
@@ -105,7 +105,7 @@ function SignUpContent() {
                 type="password"
                 required
                 minLength={8}
-                className="h-11 w-full bg-zinc-900/60 border border-zinc-800/80 rounded-lg px-3.5 text-zinc-100 text-sm placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/20 focus:border-zinc-400 transition-all"
+                className="h-11 w-full bg-card border border-border rounded-lg px-3.5 text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-white/20 focus:border-zinc-400 transition-all"
                 placeholder="At least 8 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -138,10 +138,10 @@ function SignUpContent() {
               )}
             </motion.button>
 
-            <div className="text-center pt-5 border-t border-white/[0.06]">
+            <div className="text-center pt-5 border-t border-foreground/[0.06]">
               <Link
                 href="/auth"
-                className="text-xs text-zinc-400 hover:text-zinc-200 transition-colors inline-flex items-center gap-1.5"
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to sign in</span>

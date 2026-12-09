@@ -425,7 +425,7 @@ export function ModelViewer({
           <div className="flex flex-col items-center gap-2">
             <button
               onClick={forceInteractive}
-              className="text-white bg-[#FF6417] hover:bg-[#E55000] dark:bg-[#FF6417] dark:hover:bg-[#E55000] rounded-lg px-4 py-2 font-medium text-sm flex items-center transition-colors"
+              className="text-white bg-[#a08672] hover:bg-[#8c7461] dark:bg-[#a08672] dark:hover:bg-[#8c7461] rounded-lg px-4 py-2 font-medium text-sm flex items-center transition-colors"
             >
               Dismiss message and continue
             </button>

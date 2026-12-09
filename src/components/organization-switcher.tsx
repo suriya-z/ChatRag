@@ -53,7 +53,7 @@ export function OrganizationSwitcher() {
   const hoverColor = DROPDOWN_STYLES[themeKey].hoverColor;
   const textColor = DROPDOWN_STYLES[themeKey].color;
   const iconColor = isDarkMode ? '#9E9E9E' : '#666';
-  const checkColor = '#38bdf8';
+  const checkColor = '#a08672';
 
   const handleSwitch = async (orgId: string | null) => {
     await setCurrentOrganization(orgId);
@@ -99,7 +99,7 @@ export function OrganizationSwitcher() {
       {/* Current workspace button */}
       <button
         onClick={handleToggle}
-        className="w-full flex items-center justify-between gap-2 px-3 py-3 lg:py-2 rounded-lg transition-colors hover:bg-[#FFE8DC] hover:bg-[#181b24]"
+        className="w-full flex items-center justify-between gap-2 px-3 py-3 lg:py-2 rounded-lg transition-colors hover:bg-[#e8e8e8] hover:bg-secondary"
       >
         <div className="flex items-center gap-2 truncate">
           {isPersonalMode ? (
@@ -161,7 +161,7 @@ export function OrganizationSwitcher() {
           {/* Personal Projects Section */}
           {personal.length > 0 && (
             <>
-              <div className="my-1 h-px" style={{ backgroundColor: isDarkMode ? '#424242' : '#e5d6c9' }} />
+              <div className="my-1 h-px" style={{ backgroundColor: isDarkMode ? '#424242' : '#d4d4d4' }} />
               <div className="px-4 py-2 text-xs font-semibold" style={{ color: isDarkMode ? '#9E9E9E' : '#666' }}>
                 {t('personalProjects')}
               </div>
@@ -207,7 +207,7 @@ export function OrganizationSwitcher() {
           {/* Collaborative Projects Section */}
           {teams.length > 0 && (
             <>
-              <div className="my-1 h-px" style={{ backgroundColor: isDarkMode ? '#424242' : '#e5d6c9' }} />
+              <div className="my-1 h-px" style={{ backgroundColor: isDarkMode ? '#424242' : '#d4d4d4' }} />
               <div className="px-4 py-2 text-xs font-semibold" style={{ color: isDarkMode ? '#9E9E9E' : '#666' }}>
                 {t('collaborativeProjects') || 'Collaborative Projects'}
               </div>
@@ -251,7 +251,7 @@ export function OrganizationSwitcher() {
           )}
 
           {/* Divider before create */}
-          <div className="my-1 h-px" style={{ backgroundColor: isDarkMode ? '#424242' : '#e5d6c9' }} />
+          <div className="my-1 h-px" style={{ backgroundColor: isDarkMode ? '#424242' : '#d4d4d4' }} />
 
           {/* Create new personal project */}
           {!isCreatingPersonal ? (

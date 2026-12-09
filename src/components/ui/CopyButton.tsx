@@ -101,7 +101,7 @@ export const CopyButton = React.memo(function CopyButton({
         className={cn(
           "flex items-center justify-center w-8 h-8 rounded-md transition-colors",
           "text-gray-700 dark:text-gray-400",
-          "bg-transparent hover:bg-[#FFE0D0] dark:hover:bg-[#424242]",
+          "bg-transparent hover:bg-[#e4e4e4] dark:hover:bg-[#424242]",
           "hover:text-gray-700 dark:hover:text-gray-200",
           isCopied && "text-green-600 dark:text-green-400",
           className

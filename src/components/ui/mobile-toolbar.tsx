@@ -31,8 +31,8 @@ export function MobileToolbar({ className }: MobileToolbarProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   
   // Define colors to match other dropdown menus
-  const dropdownBgColor = isDarkMode ? '#2F2F2F' : '#EFE1D5';
-  const itemBgColor = isDarkMode ? '#424242' : '#E5D6C9';
+  const dropdownBgColor = isDarkMode ? '#2F2F2F' : '#e8e8e8';
+  const itemBgColor = isDarkMode ? '#424242' : '#d4d4d4';
   const textColor = isDarkMode ? '#E6E6E6' : '#444';
   
   // Show TextSizeSlider whenever there's a current chat (saved or ghost)
@@ -86,9 +86,9 @@ export function MobileToolbar({ className }: MobileToolbarProps) {
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
           "flex items-center justify-center w-10 h-10 rounded-lg transition-colors group relative",
-          "bg-[#FFE0D0]/30 hover:bg-[#FFE0D0] dark:bg-[#2F2F2F]/30 dark:hover:bg-[#424242]",
+          "bg-[#e4e4e4]/30 hover:bg-[#e4e4e4] dark:bg-[#2F2F2F]/30 dark:hover:bg-[#424242]",
           "text-gray-700 dark:text-gray-200 backdrop-blur-md",
-          isOpen && "bg-[#FFE0D0] dark:bg-[#424242]"
+          isOpen && "bg-[#e4e4e4] dark:bg-[#424242]"
         )}
       >
         {isOpen ? (
@@ -110,7 +110,7 @@ export function MobileToolbar({ className }: MobileToolbarProps) {
           )}
           style={{
             backgroundColor: dropdownBgColor,
-            border: `1px solid ${isDarkMode ? '#3A3A3A' : '#D0C5B9'}`,
+            border: `1px solid ${isDarkMode ? '#3A3A3A' : '#c4c4c4'}`,
             animationFillMode: 'forwards'
           }}
         >
@@ -129,7 +129,7 @@ export function MobileToolbar({ className }: MobileToolbarProps) {
                 className="flex flex-col items-center p-3 rounded-lg border"
                 style={{ 
                   backgroundColor: itemBgColor,
-                  borderColor: isDarkMode ? '#3A3A3A' : '#D0C5B9'
+                  borderColor: isDarkMode ? '#3A3A3A' : '#c4c4c4'
                 }}
               >
                 <ThemeToggle />
@@ -144,7 +144,7 @@ export function MobileToolbar({ className }: MobileToolbarProps) {
                   className="flex flex-col items-center p-3 rounded-lg border"
                   style={{ 
                     backgroundColor: itemBgColor,
-                    borderColor: isDarkMode ? '#3A3A3A' : '#D0C5B9'
+                    borderColor: isDarkMode ? '#3A3A3A' : '#c4c4c4'
                   }}
                 >
                   <div className="flex items-center justify-center h-10 w-10">
@@ -162,7 +162,7 @@ export function MobileToolbar({ className }: MobileToolbarProps) {
                   className="flex flex-col items-center p-3 rounded-lg border"
                   style={{ 
                     backgroundColor: itemBgColor,
-                    borderColor: isDarkMode ? '#3A3A3A' : '#D0C5B9'
+                    borderColor: isDarkMode ? '#3A3A3A' : '#c4c4c4'
                   }}
                 >
                   <ShareChatButton className="!w-10 !h-10" />
@@ -177,7 +177,7 @@ export function MobileToolbar({ className }: MobileToolbarProps) {
                 className="flex flex-col items-center p-3 rounded-lg border"
                 style={{ 
                   backgroundColor: itemBgColor,
-                  borderColor: isDarkMode ? '#3A3A3A' : '#D0C5B9'
+                  borderColor: isDarkMode ? '#3A3A3A' : '#c4c4c4'
                 }}
               >
                 <DocumentDashboard

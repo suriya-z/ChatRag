@@ -147,9 +147,9 @@ function PageNode({
         }}
         className={cn(
           'w-full flex items-center gap-2 py-2 px-2 rounded-md transition-colors',
-          isSelectable && 'cursor-pointer hover:bg-[#FFE0D0] dark:hover:bg-[#2A2A2A]',
+          isSelectable && 'cursor-pointer hover:bg-[#e4e4e4] dark:hover:bg-[#2A2A2A]',
           !isSelectable && 'cursor-default opacity-50',
-          isSelected && 'bg-[#FF6417]/20 dark:bg-[#FF6417]/20 ring-1 ring-[#FF6417]'
+          isSelected && 'bg-[#a08672]/20 dark:bg-[#a08672]/20 ring-1 ring-[#a08672]'
         )}
         style={{ paddingLeft: `${level * 16 + 8}px` }}
       >
@@ -185,7 +185,7 @@ function PageNode({
         )}>{page.name}</span>
 
         {/* Selected indicator */}
-        {isSelected && <Check className="w-4 h-4 text-[#FF6417] flex-shrink-0" />}
+        {isSelected && <Check className="w-4 h-4 text-[#a08672] flex-shrink-0" />}
       </div>
 
       {/* Children */}
@@ -356,7 +356,7 @@ export function NotionPagePicker({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl bg-[#FFF1E5] dark:bg-[#212121] border-[#FFE0D0] dark:border-[#2A2A2A]">
+      <DialogContent className="max-w-2xl bg-[#f5f5f5] dark:bg-[#212121] border-[#e4e4e4] dark:border-[#2A2A2A]">
         <DialogHeader>
           <DialogTitle>{modeLabel}</DialogTitle>
           <DialogDescription>
@@ -367,7 +367,7 @@ export function NotionPagePicker({
         </DialogHeader>
 
         {/* Selection info */}
-        <div className="flex items-center justify-between p-2 bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-md">
+        <div className="flex items-center justify-between p-2 bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-md">
           <span className="text-sm text-gray-600 dark:text-gray-400">
             {selectedIds.size === 0
               ? t('notionPagePickerNoSelection')
@@ -388,11 +388,11 @@ export function NotionPagePicker({
         </div>
 
         {/* Page tree */}
-        <div className="border border-[#FFE0D0] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1A1A1A]">
+        <div className="border border-[#e4e4e4] dark:border-[#2A2A2A] rounded-lg bg-white dark:bg-[#1A1A1A]">
           <div className="h-[400px] overflow-auto">
             {isLoading ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-6 h-6 animate-spin text-[#FF6417]" />
+                <Loader2 className="w-6 h-6 animate-spin text-[#a08672]" />
               </div>
             ) : error ? (
               <div className="flex flex-col items-center justify-center py-12 text-center px-4">
@@ -432,14 +432,14 @@ export function NotionPagePicker({
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="border-[#FFE0D0] dark:border-[#2A2A2A]"
+            className="border-[#e4e4e4] dark:border-[#2A2A2A]"
           >
             {t('cancel')}
           </Button>
           <Button
             onClick={handleConfirm}
             disabled={selectedIds.size === 0}
-            className="bg-[#FF6417] hover:bg-[#E05A15] text-white disabled:opacity-50"
+            className="bg-[#a08672] hover:bg-[#8c7461] text-white disabled:opacity-50"
           >
             {selectedIds.size === 1
               ? t('notionPagePickerSelectSingle')

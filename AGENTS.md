@@ -1,6 +1,6 @@
-# ChatRAG Agents Guide
+# RuneRAG Agents Guide
 
-This document is the working guide for anyone, human or AI assistant (Claude, Codex, Cursor, Gemini, etc.), changing the ChatRAG codebase.
+This document is the working guide for anyone, human or AI assistant (Claude, Codex, Cursor, Gemini, etc.), changing the RuneRAG codebase.
 
 ---
 
@@ -42,7 +42,7 @@ This document is the working guide for anyone, human or AI assistant (Claude, Co
 
 ## 5. Repository Orientation
 ```
-chatrag/
+runerag/
 ├── src/
 │   ├── app/api/         # Chat, documents, MCP approval, auth, WhatsApp endpoints
 │   ├── components/      # UI components and providers

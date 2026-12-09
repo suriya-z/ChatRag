@@ -64,7 +64,7 @@ export function PortalTooltip({ content, children, className, align = 'center' }
       {isVisible && typeof document !== 'undefined' && ReactDOM.createPortal(
         <div
           ref={tooltipRef}
-          className={`fixed px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] bg-[#FF6417] dark:bg-[#1A1A1A] rounded-md pointer-events-none whitespace-nowrap ${className || ''}`}
+          className={`fixed px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] bg-[#a08672] dark:bg-[#1A1A1A] rounded-md pointer-events-none whitespace-nowrap ${className || ''}`}
           style={{
             top: `${position.top}px`,
             left: `${position.left}px`,

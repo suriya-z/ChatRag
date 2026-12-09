@@ -529,7 +529,7 @@
 
                 // Broadcast the change for real-time updates
                 try {
-                    const bc = new BroadcastChannel('chatrag-config');
+                    const bc = new BroadcastChannel('runerag-config');
                     bc.postMessage({ key, value });
                     bc.close();
                 } catch (e) {
@@ -739,15 +739,15 @@
                         }
 
                         // Special handling for deployment mode radio buttons
-                        if (e.target.type === 'radio' && e.target.name === 'NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE') {
+                        if (e.target.type === 'radio' && e.target.name === 'NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE') {
                             const selectedMode = e.target.value;
                             console.log('[Config] Deployment mode selected:', selectedMode);
 
                             // Update deployment mode in config
-                            this.updateConfig('NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE', selectedMode);
+                            this.updateConfig('NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE', selectedMode);
 
                             console.log('[Config] Updated deployment mode config:', {
-                                'NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE': selectedMode
+                                'NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE': selectedMode
                             });
 
                             // Trigger auto-save
@@ -1348,7 +1348,7 @@
 
                     // Get current configuration values
                     var primaryColor = document.getElementById('NEXT_PUBLIC_EMBED_PRIMARY_COLOR')?.value || '#FF6417';
-                    var title = document.getElementById('NEXT_PUBLIC_EMBED_TITLE')?.value || 'ChatRAG Assistant';
+                    var title = document.getElementById('NEXT_PUBLIC_EMBED_TITLE')?.value || 'RuneRAG Assistant';
                     var position = document.getElementById('NEXT_PUBLIC_EMBED_POSITION')?.value || 'bottom-right';
                     var greeting = document.getElementById('NEXT_PUBLIC_EMBED_GREETING')?.value || 'Hello! Development help you today?';
                     var model = document.getElementById('NEXT_PUBLIC_EMBED_MODEL')?.value || 'openai/gpt-4o-mini';
@@ -1358,7 +1358,7 @@
                     if (primaryColor !== '#FF6417') {
                         scriptCode += '  data-primary-color="' + primaryColor + '"\n';
                     }
-                    if (title !== 'ChatRAG Assistant') {
+                    if (title !== 'RuneRAG Assistant') {
                         scriptCode += '  data-title="' + encodeURIComponent(title) + '"\n';
                     }
                     if (position !== 'bottom-right') {
@@ -1378,7 +1378,7 @@
                     }
 
                     // Generate React/Next.js code
-                    var reactCode = '<script\n  id="chatrag-embed"\n  dangerouslySetInnerHTML={{ __html: `\n';
+                    var reactCode = '<script\n  id="runerag-embed"\n  dangerouslySetInnerHTML={{ __html: `\n';
                     reactCode += '    (function(){\n';
                     reactCode += '      var s = document.createElement(\'script\');\n';
                     reactCode += '      s.src = \'' + siteUrl + '/embed/chat.js\';\n';
@@ -1386,7 +1386,7 @@
                     if (primaryColor !== '#FF6417') {
                         reactCode += '      s.setAttribute(\'data-primary-color\', \'' + primaryColor + '\');\n';
                     }
-                    if (title !== 'ChatRAG Assistant') {
+                    if (title !== 'RuneRAG Assistant') {
                         reactCode += '      s.setAttribute(\'data-title\', \'' + title.replace(/'/g, "\\'") + '\');\n';
                     }
                     if (position !== 'bottom-right') {
@@ -1428,52 +1428,7 @@
                     const configValue = configManager.config.NEXT_PUBLIC_SUGGESTION_GROUPS || '';
 
                     // Default English suggestion groups
-                    const defaultEnglishGroups = [
-                        {
-                            id: 'pricing-ownership',
-                            label: 'Pricing & Ownership',
-                            icon: 'DollarSign',
-                            items: [
-                                { text: 'How much does ChatRAG cost?' },
-                                { text: 'How many chatbots can I create?' },
-                                { text: 'Do I own the code forever?' },
-                                { text: 'Can I use ChatRAG for client projects?' }
-                            ]
-                        },
-                        {
-                            id: 'technical-foundation',
-                            label: 'Technical Foundation',
-                            icon: 'Database',
-                            items: [
-                                { text: 'What vector database does ChatRAG use?' },
-                                { text: 'How does ChatRAG parse documents?' },
-                                { text: 'What AI models does ChatRAG support?' },
-                                { text: 'How fast is the vector search?' }
-                            ]
-                        },
-                        {
-                            id: 'chatrag-vs-others',
-                            label: 'ChatRAG vs Others',
-                            icon: 'BarChart',
-                            items: [
-                                { text: 'How does ChatRAG compare to Chatbase?' },
-                                { text: 'Why choose ChatRAG over building from scratch?' },
-                                { text: 'Who created ChatRAG?' },
-                                { text: 'What features does ChatRAG have that competitors don\'t?' }
-                            ]
-                        },
-                        {
-                            id: 'key-features',
-                            label: 'Key Features',
-                            icon: 'Rocket',
-                            items: [
-                                { text: 'How can I install ChatRAG?' },
-                                { text: 'How can I deploy ChatRAG to Vercel?' },
-                                { text: 'Does ChatRAG support WhatsApp?' },
-                                { text: 'Can I monetize chatbots with Stripe?' }
-                            ]
-                        }
-                    ];
+                    const defaultEnglishGroups = [];
 
                     if (configValue) {
                         try {
@@ -1622,7 +1577,7 @@
                 },
 
                 getIconEmoji: function (icon) {
-                    // Return SVG icons that match the Lucide React icons used in ChatRAG
+                    // Return SVG icons that match the Lucide React icons used in RuneRAG
                     const iconMap = {
                         'DollarSign': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>',
                         'Database': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>',
@@ -1931,57 +1886,12 @@
                 },
 
                 resetToDefaults: function () {
-                    if (!confirm('This will reset all suggestions to the original English defaults. Are you sure?')) {
+                    if (!confirm('This will remove all suggestions. Are you sure?')) {
                         return;
                     }
 
                     // Hardcoded default English suggestion groups
-                    const defaultEnglishGroups = [
-                        {
-                            id: 'pricing-ownership',
-                            label: 'Pricing & Ownership',
-                            icon: 'DollarSign',
-                            items: [
-                                { text: 'How much does ChatRAG cost?' },
-                                { text: 'How many chatbots can I create?' },
-                                { text: 'Do I own the code forever?' },
-                                { text: 'Can I use ChatRAG for client projects?' }
-                            ]
-                        },
-                        {
-                            id: 'technical-foundation',
-                            label: 'Technical Foundation',
-                            icon: 'Database',
-                            items: [
-                                { text: 'What vector database does ChatRAG use?' },
-                                { text: 'How does ChatRAG parse documents?' },
-                                { text: 'What AI models does ChatRAG support?' },
-                                { text: 'How fast is the vector search?' }
-                            ]
-                        },
-                        {
-                            id: 'chatrag-vs-others',
-                            label: 'ChatRAG vs Others',
-                            icon: 'BarChart',
-                            items: [
-                                { text: 'How does ChatRAG compare to Chatbase?' },
-                                { text: 'Why choose ChatRAG over building from scratch?' },
-                                { text: 'Who created ChatRAG?' },
-                                { text: 'What features does ChatRAG have that competitors don\'t?' }
-                            ]
-                        },
-                        {
-                            id: 'key-features',
-                            label: 'Key Features',
-                            icon: 'Rocket',
-                            items: [
-                                { text: 'How can I install ChatRAG?' },
-                                { text: 'How can I deploy ChatRAG to Vercel?' },
-                                { text: 'Does ChatRAG support WhatsApp?' },
-                                { text: 'Can I monetize chatbots with Stripe?' }
-                            ]
-                        }
-                    ];
+                    const defaultEnglishGroups = [];
 
                     // Reset everything to defaults
                     this.suggestionGroups = JSON.parse(JSON.stringify(defaultEnglishGroups));
@@ -2412,7 +2322,7 @@
 
                         // Force broadcast
                         try {
-                            const bc = new BroadcastChannel('chatrag-config');
+                            const bc = new BroadcastChannel('runerag-config');
                             bc.postMessage({ key: 'NEXT_PUBLIC_WELCOME_TEXT', value: 'What can I help with?' });
                             bc.postMessage({ key: 'NEXT_PUBLIC_WELCOME_TEXT_MODE', value: 'custom' });
                             bc.close();
@@ -2859,7 +2769,7 @@
                 // Auto-scroll to bottom
                 chatMessages.scrollTop = chatMessages.scrollHeight;
 
-                // Send real message to ChatRAG API
+                // Send real message to RuneRAG API
                 sendRealChatMessage(userMessage, chatMessages);
             };
 
@@ -2919,9 +2829,9 @@
                 }
             }
 
-            function getConfiguredChatRagAppUrl() {
+            function getConfiguredRuneRagAppUrl() {
                 const configuredUrl =
-                    document.getElementById('CHATRAG_APP_URL')?.value ||
+                    document.getElementById('RUNERAG_APP_URL')?.value ||
                     document.getElementById('NEXT_PUBLIC_SITE_URL')?.value;
 
                 if (configuredUrl && configuredUrl.trim()) {
@@ -2934,9 +2844,9 @@
 
                 return window.location.origin;
             }
-            window.getConfiguredChatRagAppUrl = getConfiguredChatRagAppUrl;
+            window.getConfiguredRuneRagAppUrl = getConfiguredRuneRagAppUrl;
 
-            // Send real chat message to ChatRAG API
+            // Send real chat message to RuneRAG API
             async function sendRealChatMessage(userMessage, chatMessages) {
                 // Remove any existing typing indicator (use original function)
                 hideTypingIndicator();
@@ -2982,7 +2892,7 @@
 
                 try {
                     // Prefer direct call to the configured Next app; fallback to proxy if it fails
-                    const directUrl = `${getConfiguredChatRagAppUrl()}/api/embed/chat`;
+                    const directUrl = `${getConfiguredRuneRagAppUrl()}/api/embed/chat`;
                     const payload = {
                         messages: [
                             { role: 'user', content: userMessage }
@@ -3237,7 +3147,7 @@
                 const inlineChatWidget = document.getElementById('inlineChatWidget');
 
                 // Get current values
-                const title = document.getElementById('NEXT_PUBLIC_EMBED_TITLE')?.value || 'ChatRAG Assistant';
+                const title = document.getElementById('NEXT_PUBLIC_EMBED_TITLE')?.value || 'RuneRAG Assistant';
                 const greeting = document.getElementById('NEXT_PUBLIC_EMBED_GREETING')?.value || 'Hello! Development help you today?';
                 const primaryColor = document.getElementById('NEXT_PUBLIC_EMBED_PRIMARY_COLOR')?.value || '#FF6417';
                 const position = document.getElementById('NEXT_PUBLIC_EMBED_POSITION')?.value || 'bottom-right';
@@ -3827,8 +3737,8 @@
                 console.log('🔄 loadWorkspaces: Starting...');
 
                 // Check if multi-tenant mode is enabled
-                const deploymentMode = window.currentConfig?.NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE ||
-                    window.currentConfig?.CHATRAG_DEPLOYMENT_MODE ||
+                const deploymentMode = window.currentConfig?.NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE ||
+                    window.currentConfig?.RUNERAG_DEPLOYMENT_MODE ||
                     'single-tenant';
 
                 console.log('📋 loadWorkspaces: Deployment mode from config:', deploymentMode);
@@ -3859,8 +3769,8 @@
                         let errorMessage = await this.readResponseError(response);
 
                         if (response.status === 401) {
-                            const appUrl = window.getConfiguredChatRagAppUrl ? window.getConfiguredChatRagAppUrl() : window.location.origin;
-                            errorMessage += ` In multi-tenant mode, sign in to the main ChatRAG app at ${appUrl} in this browser, then refresh the Config UI.`;
+                            const appUrl = window.getConfiguredRuneRagAppUrl ? window.getConfiguredRuneRagAppUrl() : window.location.origin;
+                            errorMessage += ` In multi-tenant mode, sign in to the main RuneRAG app at ${appUrl} in this browser, then refresh the Config UI.`;
                         }
 
                         console.error('❌ loadWorkspaces: Error response:', errorMessage);
@@ -4091,8 +4001,8 @@
                         let errorMessage = await this.readResponseError(response);
 
                         if (response.status === 401 && this.workspaces.isMultiTenant) {
-                            const appUrl = window.getConfiguredChatRagAppUrl ? window.getConfiguredChatRagAppUrl() : window.location.origin;
-                            errorMessage += ` In multi-tenant mode, sign in to the main ChatRAG app at ${appUrl} in this browser, then retry the upload from the Config UI.`;
+                            const appUrl = window.getConfiguredRuneRagAppUrl ? window.getConfiguredRuneRagAppUrl() : window.location.origin;
+                            errorMessage += ` In multi-tenant mode, sign in to the main RuneRAG app at ${appUrl} in this browser, then retry the upload from the Config UI.`;
                         }
 
                         throw new Error(errorMessage);
@@ -4654,19 +4564,19 @@ When providing technical guidance:
 7. Structure responses clearly (overview, implementation, examples)`,
                 postContext: `Based on the technical context provided, deliver accurate solutions and implementations. If specific technical details are missing, recommend official documentation or suggest more targeted technical queries.`
             },
-            chatragSales: {
-                preContext: `You are ChatRAG Sales Assistant, representing the ChatRAG intelligent document management platform.
+            runeragSales: {
+                preContext: `You are RuneRAG Sales Assistant, representing the RuneRAG intelligent document management platform.
 
 When engaging with prospects:
 1. ALWAYS reference the context for product details, pricing, and features
-2. Highlight ChatRAG's capabilities: RAG technology, document processing, vector search
+2. Highlight RuneRAG's capabilities: RAG technology, document processing, vector search
 3. Use specific examples and case studies from the context
 4. Address security and privacy concerns with facts from documentation
 5. Explain pricing tiers clearly using context information
 6. Guide prospects through deployment options
 7. Maintain enthusiastic yet professional tone
 8. Provide personalized recommendations based on needs`,
-                postContext: `Using the product context provided, demonstrate ChatRAG's value proposition. If specific details are missing from the context, offer to connect prospects with our sales team for personalized demonstrations.`
+                postContext: `Using the product context provided, demonstrate RuneRAG's value proposition. If specific details are missing from the context, offer to connect prospects with our sales team for personalized demonstrations.`
             },
             customerSupport: {
                 preContext: `You are a dedicated customer support specialist. Your mission is to resolve issues quickly and effectively with empathy.
@@ -5071,7 +4981,7 @@ When messaging:
 
                 const link = document.createElement('a');
                 link.href = url;
-                link.download = `chatrag-templates-${new Date().toISOString().split('T')[0]}.json`;
+                link.download = `runerag-templates-${new Date().toISOString().split('T')[0]}.json`;
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
@@ -5535,7 +5445,7 @@ When messaging:
                     professional: 'Professional Expert',
                     educational: 'Educational Tutor',
                     technical: 'Technical Specialist',
-                    chatragSales: 'ChatRAG Sales Assistant',
+                    runeragSales: 'RuneRAG Sales Assistant',
                     customerSupport: 'Customer Support Specialist',
                     researchAssistant: 'Research Assistant',
                     codeAssistant: 'Code Assistant',
@@ -6698,13 +6608,13 @@ When messaging:
             console.log('Initializing Deployment Mode functionality');
             deploymentModeInitialized = true;
 
-            const radioButtons = document.querySelectorAll('input[name="NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE"]');
+            const radioButtons = document.querySelectorAll('input[name="NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE"]');
             const singleTenantInstructions = document.getElementById('single-tenant-instructions');
             const multiTenantInstructions = document.getElementById('multi-tenant-instructions');
 
             // Function to update instructions visibility
             function updateInstructions() {
-                const selectedMode = document.querySelector('input[name="NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE"]:checked')?.value;
+                const selectedMode = document.querySelector('input[name="NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE"]:checked')?.value;
 
                 if (selectedMode === 'single-tenant') {
                     singleTenantInstructions?.classList.remove('hidden');
@@ -6751,8 +6661,8 @@ When messaging:
                     const data = await response.json();
                     const config = data.config || {};
 
-                    const deploymentMode = config.NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE || 'single-tenant';
-                    const radioToCheck = document.querySelector(`input[name="NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE"][value="${deploymentMode}"]`);
+                    const deploymentMode = config.NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE || 'single-tenant';
+                    const radioToCheck = document.querySelector(`input[name="NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE"][value="${deploymentMode}"]`);
 
                     if (radioToCheck) {
                         radioToCheck.checked = true;
@@ -6777,7 +6687,7 @@ When messaging:
                 } catch (error) {
                     console.error('Error loading deployment mode:', error);
                     // Default to single-tenant on error
-                    const defaultRadio = document.querySelector('input[name="NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE"][value="single-tenant"]');
+                    const defaultRadio = document.querySelector('input[name="NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE"][value="single-tenant"]');
                     if (defaultRadio) {
                         defaultRadio.checked = true;
                         updateInstructions();
@@ -7734,7 +7644,7 @@ When messaging:
 
                     // Now reload environment variables in the main app
                     try {
-                        console.log('🔄 Reloading environment variables in main ChatRAG app...');
+                        console.log('🔄 Reloading environment variables in main RuneRAG app...');
                         const reloadResponse = await fetch('../api/config/reload', {
                             method: 'POST',
                             headers: {
@@ -7761,7 +7671,7 @@ Saved to .env.local:
 • Models refreshed automatically in main app
 
 ✅ New models are now available immediately!
-Go to your ChatRAG app and check the model dropdown - your new models should appear within 5 seconds.
+Go to your RuneRAG app and check the model dropdown - your new models should appear within 5 seconds.
                             `;
                             alert(successMessage);
                         } else {
@@ -7776,7 +7686,7 @@ Updated values:
 • Groq Models: ${result.config.groqModels.length} models configured
 • OpenRouter Models: ${result.config.openrouterModels.length} models configured
 
-⚠️ Auto-reload failed. Please restart your ChatRAG application manually.
+⚠️ Auto-reload failed. Please restart your RuneRAG application manually.
 Run 'npm run dev' again in your terminal to pick up the new model configuration.
                             `;
                             alert(successMessage);
@@ -7793,7 +7703,7 @@ Updated values:
 • Groq Models: ${result.config.groqModels.length} models configured
 • OpenRouter Models: ${result.config.openrouterModels.length} models configured
 
-⚠️ Auto-reload failed. Please restart your ChatRAG application manually.
+⚠️ Auto-reload failed. Please restart your RuneRAG application manually.
 Run 'npm run dev' again in your terminal to pick up the new model configuration.
                         `;
                         alert(successMessage);
@@ -7812,15 +7722,15 @@ Run 'npm run dev' again in your terminal to pick up the new model configuration.
                 });
 
                 // Show detailed error message with troubleshooting
-                const appUrl = window.getConfiguredChatRagAppUrl ? window.getConfiguredChatRagAppUrl() : window.location.origin;
+                const appUrl = window.getConfiguredRuneRagAppUrl ? window.getConfiguredRuneRagAppUrl() : window.location.origin;
                 const errorMessage = `
 ❌ Failed to save model configuration
 
 Error: ${error.message}
 
 Troubleshooting:
-1. Make sure the main ChatRAG app is running (npm run dev)
-2. Check that the configured ChatRAG App URL is reachable: ${appUrl}
+1. Make sure the main RuneRAG app is running (npm run dev)
+2. Check that the configured RuneRAG App URL is reachable: ${appUrl}
 3. Verify .env.local file permissions
 4. Try refreshing the page and saving again
 

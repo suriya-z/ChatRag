@@ -21,11 +21,11 @@ export function TextSizeSlider({ className }: { className?: string }) {
   const { t } = useLanguage();
   const isDarkMode = theme === 'dark';
 
-  const dropdownBgColor = isDarkMode ? '#2F2F2F' : '#EFE1D5';
-  const hoverColor = isDarkMode ? '#424242' : '#E5D6C9';
+  const dropdownBgColor = isDarkMode ? '#2F2F2F' : '#e8e8e8';
+  const hoverColor = isDarkMode ? '#424242' : '#d4d4d4';
   const textColor = isDarkMode ? '#E6E6E6' : '#444';
-  const accentColor = isDarkMode ? '#424242' : '#FF6417';
-  const checkColor = isDarkMode ? '#E6E6E6' : '#FF6417';
+  const accentColor = isDarkMode ? '#424242' : '#a08672';
+  const checkColor = isDarkMode ? '#E6E6E6' : '#a08672';
 
   const sizeToValue = {
     'small': 0,
@@ -53,7 +53,7 @@ export function TextSizeSlider({ className }: { className?: string }) {
     <DropdownMenu>
       <PortalTooltip content={t('textSize')}>
         <DropdownMenuTrigger asChild>
-          <button className="dropdown-trigger flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-200 transition-colors bg-transparent hover:bg-[#FFE0D0] dark:bg-transparent dark:hover:bg-[#424242] rounded-lg">
+          <button aria-label={t('textSize')} className="dropdown-trigger flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-200 transition-colors bg-transparent hover:bg-[#e4e4e4] dark:bg-transparent dark:hover:bg-[#424242] rounded-lg">
             <span className="text-base font-medium">Aa</span>
           </button>
         </DropdownMenuTrigger>
@@ -92,7 +92,7 @@ export function TextSizeSlider({ className }: { className?: string }) {
           >
             <Slider.Track
               className="relative grow rounded-full h-[3px]"
-              style={{ backgroundColor: isDarkMode ? '#1A1A1A' : '#FFE0D0' }}
+              style={{ backgroundColor: isDarkMode ? '#1A1A1A' : '#e4e4e4' }}
             >
               <Slider.Range
                 className="absolute rounded-full h-full"

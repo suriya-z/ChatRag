@@ -16,7 +16,7 @@ export default function SharedChatError({
   }, [error]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFFAF5] dark:bg-[#1A1A1A]">
+    <div className="flex flex-col min-h-screen bg-[#fafafa] dark:bg-[#1A1A1A]">
       <main className="flex-1 flex items-center justify-center">
         <div className="container max-w-md mx-auto px-4 py-6 text-center">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
@@ -28,7 +28,7 @@ export default function SharedChatError({
           <div className="space-y-4">
             <button
               onClick={reset}
-              className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#FF6417] hover:bg-[#E05A15] text-white dark:bg-[#2A2A2A] dark:hover:bg-[#1A1A1A] transition-colors"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#a08672] hover:bg-[#8c7461] text-white dark:bg-[#2A2A2A] dark:hover:bg-[#1A1A1A] transition-colors"
             >
               Try again
             </button>
@@ -36,7 +36,7 @@ export default function SharedChatError({
               or{' '}
               <Link
                 href="/"
-                className="text-[#FF6417] dark:text-[#FF8A4D] hover:underline"
+                className="text-[#a08672] dark:text-[#b39a86] hover:underline"
               >
                 return home
               </Link>

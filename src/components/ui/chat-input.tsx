@@ -660,12 +660,12 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
   const borderLength = parseInt(process.env.NEXT_PUBLIC_BORDER_LENGTH || env.NEXT_PUBLIC_BORDER_LENGTH || '220');
 
   const borderColor1 = borderGradientEnabled
-    ? (process.env.NEXT_PUBLIC_BORDER_GRADIENT_COLOR_1 || env.NEXT_PUBLIC_BORDER_GRADIENT_COLOR_1 || '#38bdf8')
-    : (process.env.NEXT_PUBLIC_BORDER_COLOR || env.NEXT_PUBLIC_BORDER_COLOR || '#38bdf8');
+    ? (process.env.NEXT_PUBLIC_BORDER_GRADIENT_COLOR_1 || env.NEXT_PUBLIC_BORDER_GRADIENT_COLOR_1 || '#a08672')
+    : (process.env.NEXT_PUBLIC_BORDER_COLOR || env.NEXT_PUBLIC_BORDER_COLOR || '#a08672');
 
   const borderColor2 = borderGradientEnabled
     ? (process.env.NEXT_PUBLIC_BORDER_GRADIENT_COLOR_2 || env.NEXT_PUBLIC_BORDER_GRADIENT_COLOR_2 || '#0284c7')
-    : (process.env.NEXT_PUBLIC_BORDER_COLOR || env.NEXT_PUBLIC_BORDER_COLOR || '#38bdf8');
+    : (process.env.NEXT_PUBLIC_BORDER_COLOR || env.NEXT_PUBLIC_BORDER_COLOR || '#a08672');
 
 
 
@@ -996,7 +996,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
     // Listen for config changes via BroadcastChannel
     let bc: BroadcastChannel | null = null;
     try {
-      bc = new BroadcastChannel('chatrag-config');
+      bc = new BroadcastChannel('runerag-config');
       bc.onmessage = (event) => {
         if (event.data && event.data.key === 'SHOW_SUGGESTIONS') {
           const newValue = event.data.value === 'true';
@@ -3227,7 +3227,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
         <button
           className={cn(
             "inline-flex h-9 w-9 items-center justify-center rounded-lg transition-all",
-            "bg-white text-zinc-950 hover:bg-zinc-200 active:bg-zinc-300 font-medium shadow-sm",
+            "bg-primary text-primary-foreground hover:bg-[#b39a86] active:bg-[#8c7461] active:translate-y-px",
             "group relative focus:outline-none"
           )}
           onClick={(e) => {
@@ -3238,7 +3238,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
           disabled={parentIsLoading || isProcessingDoc}
         >
           <ArrowUp className="h-5 w-5 text-black transform -translate-x-[0.5px] -translate-y-[0.5px]" />
-          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white bg-[#11131a] border border-[#1a1c24] rounded-[4px] opacity-0 group-hover:opacity-100 whitespace-nowrap">
+          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white bg-card border border-border rounded-[4px] opacity-0 group-hover:opacity-100 whitespace-nowrap">
             {t('generate3DModel')}
           </div>
         </button>
@@ -3263,12 +3263,12 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             type="button"
             onClick={isRecording ? handleStopRecording : handleStartRecording}
             className={cn(
-              "inline-flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-200 group relative",
+              "inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-150 group relative",
               isRecording
                 ? "bg-red-500 hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-700 animate-pulse"
                 : isTranscribing
-                  ? "bg-zinc-800/80 text-zinc-300"
-                  : "bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700/80 text-zinc-200",
+                  ? "bg-transparent text-muted-foreground"
+                  : "bg-transparent text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06]",
               "disabled:opacity-50 disabled:cursor-not-allowed"
             )}
             disabled={isProcessingDoc}
@@ -3277,11 +3277,11 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             {isRecording ? (
               <Mic className="h-5 w-5 text-white" />
             ) : isTranscribing ? (
-              <Loader2 className="h-4 w-4 animate-spin text-[#38bdf8]" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#a08672]" />
             ) : (
               <Mic className="h-5 w-5 text-gray-700 dark:text-gray-400" />
             )}
-            <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] bg-zinc-900 border border-white/[0.08] text-zinc-200 rounded-md opacity-0 group-hover:opacity-100 whitespace-nowrap">
+            <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white dark:text-[#E6E6E6] bg-card border border-foreground/[0.08] text-foreground rounded-md opacity-0 group-hover:opacity-100 whitespace-nowrap">
               {isRecording ? t('stopRecording') : isTranscribing ? t('processing') : t('voiceModeDictate')}
             </div>
           </button>
@@ -3307,8 +3307,8 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
           parentIsLoading
             ? "bg-rose-600 hover:bg-rose-500 text-white"
             : isDisabled || !input.trim()
-              ? "bg-zinc-800/40 text-zinc-500 border border-white/[0.06]"
-              : "bg-white text-zinc-950 hover:bg-zinc-200 active:bg-zinc-300 font-medium shadow-sm",
+              ? "bg-secondary text-muted-foreground border border-foreground/[0.06]"
+              : "bg-primary text-primary-foreground hover:bg-[#b39a86] active:bg-[#8c7461] active:translate-y-px",
           "disabled:opacity-50 disabled:cursor-not-allowed"
         )}
         disabled={!parentIsLoading && (isDisabled || !input.trim())}
@@ -3324,7 +3324,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
               : "text-black"
           )} />
         )}
-        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white bg-[#11131a] border border-[#1a1c24] rounded-[4px] opacity-0 group-hover:opacity-100 whitespace-nowrap">
+        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+4px)] px-2 py-1 text-xs font-medium text-white bg-card border border-border rounded-[4px] opacity-0 group-hover:opacity-100 whitespace-nowrap">
           {parentIsLoading ? t('stopGenerating') : t('sendPrompt')}
         </div>
       </button>
@@ -3659,7 +3659,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
     .chat-input-container .flex-1.relative > textarea,
     .chat-input-container .flex-1.relative > div:first-child {
       /* Use explicit font stack to ensure consistency */
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+      font-family: inherit !important;
       font-size: ${fontSize} !important; /* Configurable size from environment */
       line-height: ${lineHeight} !important; /* Proportional line height */
       font-weight: 400 !important;
@@ -3827,12 +3827,11 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
 
       /* ENHANCED FORM STYLING WITH BETTER TOUCH TARGETS */
       .chat-input-container form {
-        background: #EFE1D5 !important;
-        border-radius: 28px !important;
+        background: hsl(var(--card)) !important;
+        border-radius: 12px !important;
         padding: 6px !important;
         margin: 8px !important;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
-        transition: box-shadow 0.2s ease-out;
+        box-shadow: none !important;
         -webkit-tap-highlight-color: transparent;
         tap-highlight-color: transparent;
         touch-action: manipulation;
@@ -3846,8 +3845,8 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
       }
 
       .dark .chat-input-container form {
-        background: #3a3a3a !important;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+        background: hsl(var(--card)) !important;
+        box-shadow: none !important;
         margin: 8px 8px 0px 8px !important; /* Consistent with light mode */
         margin-bottom: 0px !important;
         padding-bottom: 6px !important; /* Increased for better touch targets */
@@ -4186,7 +4185,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
         -webkit-user-select: text !important;
         user-select: text !important;
         /* Better cursor visibility */
-        caret-color: #38bdf8 !important;
+        caret-color: #a08672 !important;
         /* Critical iOS fixes */
         font-size: max(16px, 1rem) !important; /* Prevent zoom on all mobile devices */
         /* Enhanced iOS Safari input behavior */
@@ -4217,7 +4216,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
       }
       
       .chat-input-container button:focus-visible {
-        outline: 2px solid rgba(255, 100, 23, 0.5) !important;
+        outline: 2px solid rgba(160, 134, 114, 0.5) !important;
         outline-offset: 2px !important;
       }
       
@@ -4589,14 +4588,14 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
             onSubmit={handleFormSubmit}
             onClick={handleFormClick}
             className={cn(
-              'relative rounded-2xl p-2 w-full sm:max-w-full lg:max-w-[52rem] border border-white/[0.08] bg-[#0c0d12]/95 backdrop-blur-2xl shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.02)] focus-within:border-zinc-500/40 focus-within:ring-1 focus-within:ring-white/[0.08] transition-all duration-300',
+              'relative rounded-xl p-2 w-full sm:max-w-full lg:max-w-[52rem] border border-border bg-card focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors duration-150',
               'sm:mb-8',
               (isProcessingDoc && !isVoiceModeActive) && 'opacity-70',
               'z-20'
             )}
           >
                         {/* Milled Monolith Background */}
-            <div className="absolute inset-0 rounded-2xl bg-[#0c0d12]/95 border border-white/[0.08] z-10 pointer-events-none" />
+            <div className="absolute inset-0 rounded-xl bg-card z-10 pointer-events-none" />
             <div className={cn("relative px-2 sm:px-1 flex flex-col z-20", isLongInput && "max-h-[400px]")}>
 
               {/* Document preview - Minimal design */}
@@ -4615,7 +4614,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                       )} />
                       {processingDoc && !docProcessingError && (
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <Loader2 className="h-5 w-5 animate-spin text-[#38bdf8] dark:text-[#38bdf8]" />
+                          <Loader2 className="h-5 w-5 animate-spin text-[#a08672] dark:text-[#a08672]" />
                         </div>
                       )}
                     </div>
@@ -4628,7 +4627,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                           handleClearFile();
                         }
                       }}
-                      className="absolute w-5 h-5 p-0 rounded-full hover:bg-[#38bdf8]/10 transition-all border border-[#D4C0B6]/30 dark:border-gray-600/30 hover:border-[#38bdf8] dark:hover:border-[#38bdf8] bg-[#EFE1D5]/90 dark:bg-[#2F2F2F]/90 flex items-center justify-center shadow-sm"
+                      className="absolute w-5 h-5 p-0 rounded-full hover:bg-[#a08672]/10 transition-all border border-[#d4d4d4]/30 dark:border-gray-600/30 hover:border-[#a08672] dark:hover:border-[#a08672] bg-[#e8e8e8]/90 dark:bg-[#2F2F2F]/90 flex items-center justify-center shadow-sm"
                       style={{
                         position: 'absolute',
                         top: '-8px',
@@ -4636,7 +4635,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                         zIndex: 30
                       }}
                     >
-                      <X className="w-3 h-3 text-[#38bdf8] dark:text-[#38bdf8]" />
+                      <X className="w-3 h-3 text-[#a08672] dark:text-[#a08672]" />
                     </button>
                   </div>
                 </div>
@@ -4668,7 +4667,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                     <button
                       type="button"
                       onClick={handleClearFile}
-                      className="absolute w-5 h-5 p-0 rounded-full hover:bg-[#38bdf8]/10 transition-all border border-[#D4C0B6]/30 dark:border-gray-600/30 hover:border-[#38bdf8] dark:hover:border-[#38bdf8] bg-[#EFE1D5]/90 dark:bg-[#2F2F2F]/90 flex items-center justify-center shadow-sm"
+                      className="absolute w-5 h-5 p-0 rounded-full hover:bg-[#a08672]/10 transition-all border border-[#d4d4d4]/30 dark:border-gray-600/30 hover:border-[#a08672] dark:hover:border-[#a08672] bg-[#e8e8e8]/90 dark:bg-[#2F2F2F]/90 flex items-center justify-center shadow-sm"
                       style={{
                         position: 'absolute',
                         top: '-8px',
@@ -4676,7 +4675,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                         zIndex: 30
                       }}
                     >
-                      <X className="w-3 h-3 text-[#38bdf8] dark:text-[#38bdf8]" />
+                      <X className="w-3 h-3 text-[#a08672] dark:text-[#a08672]" />
                     </button>
                   </div>
                 </div>
@@ -4716,7 +4715,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                         <button
                           type="button"
                           onClick={() => multiFileStore.removeFile(index)}
-                          className="absolute w-5 h-5 p-0 rounded-full hover:bg-[#38bdf8]/10 transition-all border border-[#D4C0B6]/30 dark:border-gray-600/30 hover:border-[#38bdf8] dark:hover:border-[#38bdf8] bg-[#EFE1D5]/90 dark:bg-[#2F2F2F]/90 flex items-center justify-center shadow-sm"
+                          className="absolute w-5 h-5 p-0 rounded-full hover:bg-[#a08672]/10 transition-all border border-[#d4d4d4]/30 dark:border-gray-600/30 hover:border-[#a08672] dark:hover:border-[#a08672] bg-[#e8e8e8]/90 dark:bg-[#2F2F2F]/90 flex items-center justify-center shadow-sm"
                           style={{
                             position: 'absolute',
                             top: '-8px',
@@ -4724,7 +4723,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                             zIndex: 30
                           }}
                         >
-                          <X className="w-3 h-3 text-[#38bdf8] dark:text-[#38bdf8]" />
+                          <X className="w-3 h-3 text-[#a08672] dark:text-[#a08672]" />
                         </button>
                       </div>
                     ))}
@@ -4746,6 +4745,7 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
                     <textarea
                       ref={textareaRef}
                       tabIndex={0}
+                      aria-label={t('messagePlaceholder')}
                       rows={1}
                       value={isGenerating3D ? "" : (input.length > 10000 ? "" : input)}
                       onChange={optimizedHandleInputChange}
@@ -4971,13 +4971,13 @@ export const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function Ch
 
         {/* Mobile disclaimer text - inside chat-input-container so it's visible in fixed mobile dock */}
         <div
-          className="sm:hidden w-full text-center pointer-events-none bg-[#000000]"
+          className="sm:hidden w-full text-center pointer-events-none bg-background"
           style={{
             paddingTop: '4px',
             paddingBottom: '6px'
           }}
         >
-          <p className="text-gray-500 dark:text-gray-400 text-center" style={{ fontSize: '10px' }}>
+          <p className="text-gray-500 dark:text-gray-400 text-center text-[13px]">
             {t('mobileDisclaimer')}
           </p>
         </div>

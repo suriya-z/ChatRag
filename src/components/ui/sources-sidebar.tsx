@@ -226,7 +226,7 @@ export function SourcesSidebar({
         {isSourcesOpen && (
           <motion.aside
             ref={sidebarRef}
-            className="fixed right-2 top-4 bottom-4 z-[60] bg-[#090a0f] border border-[#1a1c24] rounded-[4px] overflow-hidden shadow-2xl"
+            className="fixed right-2 top-4 bottom-4 z-[60] bg-background border border-border rounded-[4px] overflow-hidden shadow-2xl"
             style={{ width: `${width}px` }}
             initial={{ x: '100%' }}
             animate={{ x: 0, transition: { type: 'spring', stiffness: 300, damping: 30, mass: 1 } }}
@@ -234,14 +234,14 @@ export function SourcesSidebar({
           >
             <div className="flex h-full flex-col">
               {/* Header - Modern design */}
-              <div className="flex items-center justify-between px-6 py-4 bg-[#11131a] border-b border-[#1a1c24]">
+              <div className="flex items-center justify-between px-6 py-4 bg-card border-b border-border">
                 <h2 className="text-lg font-semibold text-white tracking-tight">
                   Sources
                 </h2>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleClose}
-                    className="group relative flex items-center justify-center w-8 h-8 rounded-[4px] text-gray-300 hover:text-white bg-[#090a0f] hover:bg-[#181b24] border border-[#1a1c24] hover:border-[#38bdf8] transition-colors"
+                    className="group relative flex items-center justify-center w-8 h-8 rounded-[4px] text-gray-300 hover:text-foreground bg-background hover:bg-secondary border border-border hover:border-[#a08672] transition-colors"
                   >
                     <X className="w-4 h-4 transition-transform duration-200 group-hover:rotate-90" />
                   </button>
@@ -345,12 +345,12 @@ export function SourcesSidebar({
                             href={source.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block rounded-2xl bg-white/25 hover:bg-white/40 dark:bg-black/20 dark:hover:bg-black/30 backdrop-blur-sm border border-[#FFE0D0]/60 hover:border-[#FFE0D0]/80 dark:border-white/10 dark:hover:border-white/20 p-5 hover:scale-[1.02] transition-all duration-300 cursor-pointer group"
+                            className="block rounded-2xl bg-white/25 hover:bg-white/40 dark:bg-black/20 dark:hover:bg-black/30 backdrop-blur-sm border border-[#e4e4e4]/60 hover:border-[#e4e4e4]/80 dark:border-white/10 dark:hover:border-white/20 p-5 hover:scale-[1.02] transition-all duration-300 cursor-pointer group"
                           >
                             {sourceContent}
                           </a>
                         ) : (
-                          <div className="rounded-2xl bg-white/25 dark:bg-black/20 backdrop-blur-sm border border-[#FFE0D0]/60 dark:border-white/10 p-5">
+                          <div className="rounded-2xl bg-white/25 dark:bg-black/20 backdrop-blur-sm border border-[#e4e4e4]/60 dark:border-white/10 p-5">
                             {sourceContent}
                           </div>
                         )}
@@ -359,7 +359,7 @@ export function SourcesSidebar({
                   })
                 ) : (
                   /* No sources available */
-                  <div className="flex flex-col items-center justify-center h-32 rounded-2xl bg-white/20 dark:bg-black/15 backdrop-blur-sm border border-[#FFE0D0]/40 dark:border-white/10 text-gray-500 dark:text-gray-400">
+                  <div className="flex flex-col items-center justify-center h-32 rounded-2xl bg-white/20 dark:bg-black/15 backdrop-blur-sm border border-[#e4e4e4]/40 dark:border-white/10 text-gray-500 dark:text-gray-400">
                     <Compass className="w-8 h-8 mb-3 opacity-50" />
                     <p className="font-medium">No sources referenced</p>
                     <p className="text-xs mt-1 text-center px-4">This response was generated using the AI&apos;s training knowledge.</p>

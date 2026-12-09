@@ -222,7 +222,7 @@ const DocumentSelector: React.FC<DocumentSelectorProps> = ({
   return (
     <div
       ref={containerRef}
-      className="document-selector fixed z-[9999] w-72 rounded-md shadow-lg bg-white dark:bg-[#212121] flex flex-col border-2 border-[#FF6417] dark:border-[#FF6417]"
+      className="document-selector fixed z-[9999] w-72 rounded-md shadow-lg bg-white dark:bg-[#212121] flex flex-col border-2 border-[#a08672] dark:border-[#a08672]"
       style={{
         top: position.top,
         left: position.left,
@@ -251,7 +251,7 @@ const DocumentSelector: React.FC<DocumentSelectorProps> = ({
             placeholder="Search documents..."
             value={searchQuery}
             onChange={handleSearchChange}
-            className="w-full pl-7 pr-2 py-1.5 text-xs border border-gray-200 dark:border-gray-600 rounded bg-white dark:bg-[#1A1A1A] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#FF6417] focus:border-[#FF6417]"
+            className="w-full pl-7 pr-2 py-1.5 text-xs border border-gray-200 dark:border-gray-600 rounded bg-white dark:bg-[#1A1A1A] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#a08672] focus:border-[#a08672]"
             aria-label="Search documents"
           />
         </div>
@@ -279,8 +279,8 @@ const DocumentSelector: React.FC<DocumentSelectorProps> = ({
               onClick={() => handleDocumentClick(doc, index)}
               className={`flex items-center gap-2 w-full p-2 text-left rounded-md transition-colors ${
                 index === selectedIndex
-                  ? 'bg-[#FF6417] text-white'
-                  : 'hover:bg-[#FFF0E8] dark:hover:bg-[#2A2A2A] text-gray-900 dark:text-white'
+                  ? 'bg-[#a08672] text-white'
+                  : 'hover:bg-[#f5f5f5] dark:hover:bg-[#2A2A2A] text-gray-900 dark:text-white'
               }`}
               role="option"
               aria-selected={index === selectedIndex}
@@ -289,10 +289,10 @@ const DocumentSelector: React.FC<DocumentSelectorProps> = ({
               <div className={`flex-shrink-0 w-8 h-8 rounded-md flex items-center justify-center ${
                 index === selectedIndex
                   ? 'bg-white bg-opacity-20'
-                  : 'bg-[#FFF0E8] dark:bg-[#1A1A1A]'
+                  : 'bg-[#f5f5f5] dark:bg-[#1A1A1A]'
               }`}>
                 <FileText className={`h-4 w-4 ${
-                  index === selectedIndex ? 'text-white' : 'text-[#FF6417]'
+                  index === selectedIndex ? 'text-white' : 'text-[#a08672]'
                 }`} />
               </div>
               <div className="flex-1 min-w-0">

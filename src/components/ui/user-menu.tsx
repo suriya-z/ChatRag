@@ -32,8 +32,8 @@ export function UserMenu({ email, onSignOut }: UserMenuProps) {
   const { t } = useLanguage();
 
   // Define colors to match other dropdown menus
-  const dropdownBgColor = '#11131a';
-  const hoverColor = '#181b24';
+  const dropdownBgColor = '#1c1c1c';
+  const hoverColor = '#242424';
   const textColor = '#ffffff';
 
   // Get first two letters of email if available
@@ -109,7 +109,8 @@ export function UserMenu({ email, onSignOut }: UserMenuProps) {
         <DropdownMenuTrigger asChild>
           <button
             ref={triggerRef}
-            className="dropdown-trigger inline-flex items-center justify-center w-10 h-10 rounded-full bg-transparent dark:bg-transparent border border-[#FFE0D0] dark:border-[#2F2F2F] hover:bg-[#181b24] transition-colors backdrop-blur-md"
+            aria-label={t('settings')}
+            className="dropdown-trigger inline-flex items-center justify-center w-10 h-10 rounded-full bg-transparent border border-border hover:bg-foreground/[0.06] transition-colors"
           >
             {initials ? (
               <span className="text-xs font-medium text-gray-800 dark:text-gray-200 leading-none">{initials}</span>

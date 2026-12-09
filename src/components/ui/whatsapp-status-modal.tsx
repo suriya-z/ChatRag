@@ -157,7 +157,7 @@ export function WhatsAppStatusModal({
       <DialogContent className="sm:max-w-md">
         {/* Custom close button matching document dashboard style */}
         <DialogPrimitive.Close 
-          className="absolute right-4 top-4 rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100 hover:bg-[#FF6417] dark:hover:bg-[#FF8A4D] hover:text-white dark:hover:text-white shadow-md transition-all duration-200 focus:outline-none cursor-pointer z-[100] w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
+          className="absolute right-4 top-4 rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100 hover:bg-[#a08672] dark:hover:bg-[#b39a86] hover:text-foreground dark:hover:text-foreground shadow-md transition-all duration-200 focus:outline-none cursor-pointer z-[100] w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
           onClick={onClose}
         >
           <X className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
@@ -246,7 +246,7 @@ export function WhatsAppStatusModal({
           <div className="text-center">
             <p className="text-sm text-gray-600 dark:text-gray-400">
               {displayStatus.isConnected
-                ? t('whatsAppWorkingMessage') || 'Everything is working correctly. Messages sent to your WhatsApp will be processed by ChatRAG automatically.'
+                ? t('whatsAppWorkingMessage') || 'Everything is working correctly. Messages sent to your WhatsApp will be processed by RuneRAG automatically.'
                 : t('whatsAppReconnectMessage') || 'Connection lost. Please disconnect and reconnect WhatsApp to resume messaging.'}
             </p>
           </div>

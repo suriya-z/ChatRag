@@ -76,10 +76,10 @@ export function UrlScraper({ organizationId, onComplete }: UrlScraperProps) {
     };
 
     return (
-        <Card className="border-[#FFE0D0] dark:border-[#2A2A2A] bg-[#FFF0E8] dark:bg-[#1A1A1A]">
+        <Card className="border-[#e4e4e4] dark:border-[#2A2A2A] bg-[#f5f5f5] dark:bg-[#1A1A1A]">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-gray-900 dark:text-white">
-                    <Globe className="h-5 w-5 text-[#FF6417]" />
+                    <Globe className="h-5 w-5 text-[#a08672]" />
                     Scrape Web Page
                 </CardTitle>
                 <CardDescription className="text-gray-600 dark:text-gray-400">
@@ -100,12 +100,12 @@ export function UrlScraper({ organizationId, onComplete }: UrlScraperProps) {
                             onChange={(e) => setUrl(e.target.value)}
                             onKeyPress={handleKeyPress}
                             disabled={isLoading}
-                            className="flex-1 bg-white dark:bg-[#212121] border-[#FFE0D0] dark:border-[#2A2A2A] text-gray-900 dark:text-white"
+                            className="flex-1 bg-white dark:bg-[#212121] border-[#e4e4e4] dark:border-[#2A2A2A] text-gray-900 dark:text-white"
                         />
                         <Button
                             onClick={handleScrape}
                             disabled={isLoading || !url.trim()}
-                            className="bg-[#FF6417] hover:bg-[#E05A15] text-white dark:bg-[#212121] dark:hover:bg-[#1A1A1A] dark:border dark:border-[#3A3A3A]"
+                            className="bg-[#a08672] hover:bg-[#8c7461] text-white dark:bg-[#212121] dark:hover:bg-[#1A1A1A] dark:border dark:border-[#3A3A3A]"
                         >
                             {isLoading ? (
                                 <>
@@ -142,7 +142,7 @@ export function UrlScraper({ organizationId, onComplete }: UrlScraperProps) {
                     </div>
                 )}
 
-                <div className="text-xs text-gray-600 dark:text-gray-400 bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-3 border border-[#FFE0D0] dark:border-[#2A2A2A]">
+                <div className="text-xs text-gray-600 dark:text-gray-400 bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-3 border border-[#e4e4e4] dark:border-[#2A2A2A]">
                     <p className="font-medium mb-2">This will:</p>
                     <ul className="ml-4 space-y-1 list-disc">
                         <li>Extract the main content from the page</li>

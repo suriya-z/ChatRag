@@ -290,7 +290,7 @@ export function WorkspaceSettingsModal({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className={cn(
         'p-0 gap-0 max-w-3xl w-[95vw] lg:w-[90vw]',
-        'bg-[#FFF1E5] dark:bg-[#212121] overflow-hidden',
+        'bg-[#f5f5f5] dark:bg-[#212121] overflow-hidden',
         'h-[95vh] lg:h-[650px] max-h-[95vh] lg:max-h-[80vh]',
         'border shadow-lg rounded-lg',
         styles.settingsDialog,
@@ -299,7 +299,7 @@ export function WorkspaceSettingsModal({
         {/* Custom close button with inline styles and important classes to ensure correct positioning */}
         <DialogPrimitive.Close
           style={{ position: 'absolute', right: '1rem', top: '1rem', zIndex: 100 }}
-          className="!absolute !right-4 !top-4 rounded-full p-2 bg-[#FFE0D0] dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-100 hover:bg-[#FF6417] dark:hover:bg-[#FF8A4D] hover:text-white dark:hover:text-white shadow-md transition-all duration-200 focus:outline-none cursor-pointer w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
+          className="!absolute !right-4 !top-4 rounded-full p-2 bg-[#e4e4e4] dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-100 hover:bg-[#a08672] dark:hover:bg-[#b39a86] hover:text-foreground dark:hover:text-foreground shadow-md transition-all duration-200 focus:outline-none cursor-pointer w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
           onClick={() => onClose()}
         >
           <X className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
@@ -309,9 +309,9 @@ export function WorkspaceSettingsModal({
         <DialogTitle className="sr-only">{t('workspaceSettings')} - {organizationName}</DialogTitle>
 
         <div className="flex flex-col h-full">
-          <DialogHeader className="p-6 pb-4 border-b border-[#FFE0D0] dark:border-[#2A2A2A]">
+          <DialogHeader className="p-6 pb-4 border-b border-[#e4e4e4] dark:border-[#2A2A2A]">
             <div className="flex items-center gap-2">
-              <Settings className="h-5 w-5 text-[#FF6417] dark:text-[#FF8A4D]" />
+              <Settings className="h-5 w-5 text-[#a08672] dark:text-[#b39a86]" />
               <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
                 {t('workspaceSettings')}
               </h2>
@@ -329,10 +329,10 @@ export function WorkspaceSettingsModal({
                     value="general"
                     className={cn(
                       "flex items-center gap-2 px-4 py-3 rounded-xl",
-                      "data-[state=active]:bg-[#FFE0D0] data-[state=active]:dark:bg-[#2A2A2A]",
+                      "data-[state=active]:bg-[#e4e4e4] data-[state=active]:dark:bg-[#2A2A2A]",
                       "data-[state=active]:text-gray-900 data-[state=active]:dark:text-white",
                       "data-[state=inactive]:text-gray-700 data-[state=inactive]:dark:text-gray-300",
-                      "data-[state=inactive]:hover:bg-[#FFE0D0] data-[state=inactive]:dark:hover:bg-[#2A2A2A]"
+                      "data-[state=inactive]:hover:bg-[#e4e4e4] data-[state=inactive]:dark:hover:bg-[#2A2A2A]"
                     )}
                   >
                     <Settings className="h-4 w-4" />
@@ -342,10 +342,10 @@ export function WorkspaceSettingsModal({
                     value="ai-behavior"
                     className={cn(
                       "flex items-center gap-2 px-4 py-3 rounded-xl",
-                      "data-[state=active]:bg-[#FFE0D0] data-[state=active]:dark:bg-[#2A2A2A]",
+                      "data-[state=active]:bg-[#e4e4e4] data-[state=active]:dark:bg-[#2A2A2A]",
                       "data-[state=active]:text-gray-900 data-[state=active]:dark:text-white",
                       "data-[state=inactive]:text-gray-700 data-[state=inactive]:dark:text-gray-300",
-                      "data-[state=inactive]:hover:bg-[#FFE0D0] data-[state=inactive]:dark:hover:bg-[#2A2A2A]"
+                      "data-[state=inactive]:hover:bg-[#e4e4e4] data-[state=inactive]:dark:hover:bg-[#2A2A2A]"
                     )}
                   >
                     <Brain className="h-4 w-4" />
@@ -361,9 +361,9 @@ export function WorkspaceSettingsModal({
                 styles.tabContent
               )}>
                 {/* Workspace Information */}
-                <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#FFE0D0] dark:border-[#2A2A2A]">
+                <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#e4e4e4] dark:border-[#2A2A2A]">
                   <div className="flex items-center gap-3 mb-4">
-                    <Building2 className="h-6 w-6 text-[#FF6417] dark:text-[#FF8A4D]" />
+                    <Building2 className="h-6 w-6 text-[#a08672] dark:text-[#b39a86]" />
                     <div className="flex-1 min-w-0">
                       {isEditingName ? (
                         <div className="flex items-center gap-2">
@@ -401,7 +401,7 @@ export function WorkspaceSettingsModal({
                           {canEdit && (
                             <button
                               onClick={handleStartEdit}
-                              className="p-1 rounded hover:bg-[#FF6417]/10 text-gray-500 hover:text-[#FF6417]"
+                              className="p-1 rounded hover:bg-[#a08672]/10 text-gray-500 hover:text-[#a08672]"
                             >
                               <Edit2 className="h-4 w-4" />
                             </button>
@@ -453,14 +453,14 @@ export function WorkspaceSettingsModal({
               )}>
                 {isLoading ? (
                   <div className="flex items-center justify-center py-8">
-                    <Loader2 className="h-8 w-8 animate-spin text-[#FF6417] dark:text-[#FF8A4D]" />
+                    <Loader2 className="h-8 w-8 animate-spin text-[#a08672] dark:text-[#b39a86]" />
                   </div>
                 ) : (
                   <>
                     {/* Introduction */}
-                    <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#FFE0D0] dark:border-[#2A2A2A]">
+                    <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#e4e4e4] dark:border-[#2A2A2A]">
                       <div className="flex items-center gap-3 mb-3">
-                        <Sparkles className="h-5 w-5 text-[#FF6417] dark:text-[#FF8A4D]" />
+                        <Sparkles className="h-5 w-5 text-[#a08672] dark:text-[#b39a86]" />
                         <h4 className="text-lg font-medium text-gray-900 dark:text-white">
                           {t('customizeAiAssistant')}
                         </h4>
@@ -472,8 +472,8 @@ export function WorkspaceSettingsModal({
                         <p className="font-medium text-gray-900 dark:text-white mb-2">{t('howItWorks')}</p>
 
                         <div className="flex items-start gap-3">
-                          <div className="h-6 w-6 rounded-full bg-[#FF6417]/10 dark:bg-[#FF8A4D]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <span className="text-xs font-bold text-[#FF6417] dark:text-[#FF8A4D]">1</span>
+                          <div className="h-6 w-6 rounded-full bg-[#a08672]/10 dark:bg-[#b39a86]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="text-xs font-bold text-[#a08672] dark:text-[#b39a86]">1</span>
                           </div>
                           <div className="flex-1">
                             <p className="font-medium text-gray-900 dark:text-white">{t('before')}</p>
@@ -482,8 +482,8 @@ export function WorkspaceSettingsModal({
                         </div>
 
                         <div className="flex items-start gap-3">
-                          <div className="h-6 w-6 rounded-full bg-[#FF6417]/10 dark:bg-[#FF8A4D]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <span className="text-xs font-bold text-[#FF6417] dark:text-[#FF8A4D]">2</span>
+                          <div className="h-6 w-6 rounded-full bg-[#a08672]/10 dark:bg-[#b39a86]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="text-xs font-bold text-[#a08672] dark:text-[#b39a86]">2</span>
                           </div>
                           <div className="flex-1">
                             <p className="font-medium text-gray-900 dark:text-white">{t('during')}</p>
@@ -492,8 +492,8 @@ export function WorkspaceSettingsModal({
                         </div>
 
                         <div className="flex items-start gap-3">
-                          <div className="h-6 w-6 rounded-full bg-[#FF6417]/10 dark:bg-[#FF8A4D]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <span className="text-xs font-bold text-[#FF6417] dark:text-[#FF8A4D]">3</span>
+                          <div className="h-6 w-6 rounded-full bg-[#a08672]/10 dark:bg-[#b39a86]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span className="text-xs font-bold text-[#a08672] dark:text-[#b39a86]">3</span>
                           </div>
                           <div className="flex-1">
                             <p className="font-medium text-gray-900 dark:text-white">{t('after')}</p>
@@ -507,15 +507,15 @@ export function WorkspaceSettingsModal({
                     <div className={cn(
                       "relative rounded-lg p-6 border-2 transition-all duration-200",
                       enabled
-                        ? "bg-[#FF6417]/5 dark:bg-[#FF8A4D]/5 border-[#FF6417] dark:border-[#FF8A4D] shadow-sm"
-                        : "bg-[#FFF0E8] dark:bg-[#1A1A1A] border-[#FFE0D0] dark:border-[#2A2A2A] hover:border-[#FF6417]/40 dark:hover:border-[#FF8A4D]/40"
+                        ? "bg-[#a08672]/5 dark:bg-[#b39a86]/5 border-[#a08672] dark:border-[#b39a86] shadow-sm"
+                        : "bg-[#f5f5f5] dark:bg-[#1A1A1A] border-[#e4e4e4] dark:border-[#2A2A2A] hover:border-[#a08672]/40 dark:hover:border-[#b39a86]/40"
                     )}>
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
                             <Sparkles className={cn(
                               "h-5 w-5",
-                              enabled ? "text-[#FF6417] dark:text-[#FF8A4D]" : "text-gray-400 dark:text-gray-500"
+                              enabled ? "text-[#a08672] dark:text-[#b39a86]" : "text-gray-400 dark:text-gray-500"
                             )} />
                             <h4 className="text-base font-semibold text-gray-900 dark:text-white">
                               {t('useCustomInstructions')}
@@ -533,12 +533,12 @@ export function WorkspaceSettingsModal({
                             checked={enabled}
                             onCheckedChange={setEnabled}
                             disabled={!canEdit}
-                            className="data-[state=checked]:bg-[#FF6417] dark:data-[state=checked]:bg-[#FF8A4D]"
+                            className="data-[state=checked]:bg-[#a08672] dark:data-[state=checked]:bg-[#b39a86]"
                           />
                           <span className={cn(
                             "text-xs font-medium transition-colors",
                             enabled
-                              ? "text-[#FF6417] dark:text-[#FF8A4D]"
+                              ? "text-[#a08672] dark:text-[#b39a86]"
                               : "text-gray-400 dark:text-gray-500"
                           )}>
                             {enabled ? t('enabled') : t('disabled')}
@@ -546,7 +546,7 @@ export function WorkspaceSettingsModal({
                         </div>
                       </div>
                       {enabled && (
-                        <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#FF6417]/5 to-transparent dark:from-[#FF8A4D]/5 pointer-events-none" />
+                        <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#a08672]/5 to-transparent dark:from-[#b39a86]/5 pointer-events-none" />
                       )}
                     </div>
 
@@ -555,7 +555,7 @@ export function WorkspaceSettingsModal({
                         {/* Pre-Context Editor */}
                         <div className="space-y-3">
                           <div className="flex items-center gap-2 mb-3">
-                            <User className="h-5 w-5 text-[#FF6417] dark:text-[#FF8A4D]" />
+                            <User className="h-5 w-5 text-[#a08672] dark:text-[#b39a86]" />
                             <label className="text-base font-semibold text-gray-900 dark:text-white">
                               {t('step1SetPersonality')}
                             </label>
@@ -563,7 +563,7 @@ export function WorkspaceSettingsModal({
                           <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
                             {t('tellAiWhoItIs')}
                           </p>
-                          <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-3 border border-[#FFE0D0] dark:border-[#2A2A2A] mb-3">
+                          <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-3 border border-[#e4e4e4] dark:border-[#2A2A2A] mb-3">
                             <p className="text-xs text-gray-600 dark:text-gray-400">
                               <span className="font-semibold text-gray-900 dark:text-white">{t('examples')}</span> {t('personalityExamples')}
                             </p>
@@ -597,7 +597,7 @@ export function WorkspaceSettingsModal({
                         {/* Post-Context Editor */}
                         <div className="space-y-3">
                           <div className="flex items-center gap-2 mb-3">
-                            <FileText className="h-5 w-5 text-[#FF6417] dark:text-[#FF8A4D]" />
+                            <FileText className="h-5 w-5 text-[#a08672] dark:text-[#b39a86]" />
                             <label className="text-base font-semibold text-gray-900 dark:text-white">
                               {t('step2GiveInstructions')}
                             </label>
@@ -605,7 +605,7 @@ export function WorkspaceSettingsModal({
                           <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
                             {t('tellAiHowToUseKnowledgeBase')}
                           </p>
-                          <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-3 border border-[#FFE0D0] dark:border-[#2A2A2A] mb-3">
+                          <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-3 border border-[#e4e4e4] dark:border-[#2A2A2A] mb-3">
                             <p className="text-xs text-gray-600 dark:text-gray-400">
                               <span className="font-semibold text-gray-900 dark:text-white">{t('examples')}</span> {t('instructionsExamples')}
                             </p>
@@ -670,7 +670,7 @@ export function WorkspaceSettingsModal({
             </Tabs>
           </div>
 
-          <DialogFooter className="px-6 py-4 border-t border-[#FFE0D0] dark:border-[#2A2A2A] flex-shrink-0">
+          <DialogFooter className="px-6 py-4 border-t border-[#e4e4e4] dark:border-[#2A2A2A] flex-shrink-0">
             <Button
               type="button"
               variant="outline"
@@ -684,7 +684,7 @@ export function WorkspaceSettingsModal({
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving || isLoading || !enabled}
-                className="bg-[#FF6417] hover:bg-[#E55A15] text-white"
+                className="bg-[#a08672] hover:bg-[#8c7461] text-white"
               >
                 {isSaving ? (
                   <>

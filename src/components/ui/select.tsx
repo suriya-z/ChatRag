@@ -160,7 +160,7 @@ SelectLabel.displayName = SelectPrimitive.Label.displayName
       >
         <span className="absolute left-3 flex h-4 w-4 items-center justify-center">
           <SelectPrimitive.ItemIndicator>
-            <Check className="h-4 w-4 text-[#FF6417] dark:text-[#FF8A4D]" />
+            <Check className="h-4 w-4 text-[#a08672] dark:text-[#b39a86]" />
           </SelectPrimitive.ItemIndicator>
         </span>
 

@@ -3,16 +3,16 @@
 // Dropdown styles - frozen to prevent mutations
 export const DROPDOWN_STYLES = Object.freeze({
   dark: Object.freeze({
-    backgroundColor: '#11131a',
-    color: '#ffffff',
-    border: '1px solid #1a1c24',
-    hoverColor: '#181b24'
+    backgroundColor: 'hsl(var(--popover))',
+    color: 'hsl(var(--foreground))',
+    border: '1px solid hsl(var(--border))',
+    hoverColor: 'hsl(var(--secondary))'
   }),
   light: Object.freeze({
-    backgroundColor: '#11131a',
-    color: '#cbd5e1',
-    border: '1px solid #1a1c24',
-    hoverColor: '#181b24'
+    backgroundColor: 'hsl(var(--popover))',
+    color: 'hsl(var(--foreground))',
+    border: '1px solid hsl(var(--border))',
+    hoverColor: 'hsl(var(--secondary))'
   })
 });
 
@@ -29,14 +29,14 @@ export const DROPDOWN_ITEM_BASE_STYLE = Object.freeze({
 // Folder dropdown styles - matching chat dropdown for consistency
 export const FOLDER_DROPDOWN_STYLES = Object.freeze({
   dark: Object.freeze({
-    backgroundColor: '#11131a',
-    border: '1px solid #1a1c24',
-    hoverColor: '#181b24'
+    backgroundColor: 'hsl(var(--popover))',
+    border: '1px solid hsl(var(--border))',
+    hoverColor: 'hsl(var(--secondary))'
   }),
   light: Object.freeze({
-    backgroundColor: '#11131a',
-    border: '1px solid #1a1c24',
-    hoverColor: '#181b24'
+    backgroundColor: 'hsl(var(--popover))',
+    border: '1px solid hsl(var(--border))',
+    hoverColor: 'hsl(var(--secondary))'
   })
 });
 

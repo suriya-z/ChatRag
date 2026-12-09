@@ -26,11 +26,11 @@ Next.js 16.0.10 + React 19.2.1 App Router on port 3000 for the internal assistan
 
 Capabilities: HNSW vector search (<50ms queries), single-tenant shared-KB and multi-tenant org isolation modes, multi-format document parsing (PDF, DOCX, TXT, EPUB), source citations with direct context passages, RAG behavior modes (Strict/Balanced/Flexible), MCP tool execution, Nango cloud connectors, and Firecrawl web scraping.
 
-Constraints: Complete departure from the legacy "ChatRag" moniker and assets. The archaic 17,000-line static HTML config page on port 3333 is designated for architectural replacement with a clean, modern Vite/React SPA studio. Config contracts across `.env.local` and `scripts/config-server.js` must remain synchronized.
+Constraints: Complete departure from the legacy "RuneRag" moniker and assets. The archaic 17,000-line static HTML config page on port 3333 is designated for architectural replacement with a clean, modern Vite/React SPA studio. Config contracts across `.env.local` and `scripts/config-server.js` must remain synchronized.
 
 ## Brand Commitments
 
-Full rebrand locked: **Pulsar** (Pulsar Enterprise Knowledge Platform & Pulsar Studio). Abandon Carlos Marcial and "ChatRag" branding, logos, and template artifacts. Visual system anchored in the Peter Saville Factory Records aesthetic (FAC-01 through FAC-23 catalog sequencing, matte black canvas, stacked pulsar frequency telemetry, electric cyan accents).
+Full rebrand locked: **RuneRAG** (RuneRAG Enterprise Knowledge Platform & RuneRAG Studio). Abandon Carlos Marcial and "RuneRag" branding, logos, and template artifacts. Visual system anchored in the Peter Saville Factory Records aesthetic (FAC-01 through FAC-23 catalog sequencing, matte black canvas, stacked runerag frequency telemetry, electric cyan accents).
 
 ## Evidence on Hand
 

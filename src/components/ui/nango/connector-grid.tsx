@@ -280,7 +280,7 @@ export function ConnectorGrid({ onConnectionChange }: ConnectorGridProps) {
       <Card className="bg-transparent border-0 shadow-none">
         <CardContent className="flex flex-col items-center justify-center py-12 gap-3">
           <div className="relative">
-            <Loader2 className="w-8 h-8 animate-spin text-[#FF6417] dark:text-[#FF8A4D]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#a08672] dark:text-[#b39a86]" />
           </div>
           <p className="text-sm text-gray-600 dark:text-gray-400">{t('loading') || 'Loading connectors...'}</p>
         </CardContent>

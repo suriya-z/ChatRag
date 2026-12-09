@@ -58,7 +58,7 @@ export function PermanentDocUploadButton({
         disabled={disabled}
         isActive={isActive}
         className={cn(
-          "flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-200 bg-transparent hover:bg-[#FFE0D0] dark:bg-transparent dark:hover:bg-[#424242] transition-colors backdrop-blur-md rounded-lg"
+          "flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-200 bg-transparent hover:bg-[#e4e4e4] dark:bg-transparent dark:hover:bg-[#424242] transition-colors backdrop-blur-md rounded-lg"
         )}
         readOnly={showReadOnly}
         tooltip={isAdmin ? t('uploadDocument') : t('viewDocuments')}

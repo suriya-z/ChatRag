@@ -84,8 +84,8 @@ export function MobileToolsModal({
   };
 
   // Match the model selector dropdown colors exactly
-  const dropdownBgColor = isDarkMode ? '#2F2F2F' : '#EFE1D5';
-  const hoverColor = isDarkMode ? '#424242' : '#E5D6C9';
+  const dropdownBgColor = isDarkMode ? '#2F2F2F' : '#e8e8e8';
+  const hoverColor = isDarkMode ? '#424242' : '#d4d4d4';
   const textColor = isDarkMode ? '#E6E6E6' : '#444';
   const borderColor = isDarkMode ? '#3F3F3F' : '#E5D1C3';
 

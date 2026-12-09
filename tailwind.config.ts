@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const bronze = { 50: '#f6f2ef', 100: '#ebe3dd', 200: '#dbcdc2', 300: '#c8b5a6', 400: '#b39a86', 500: '#a08672', 600: '#8c7461', 700: '#73604f', 800: '#5c4d40', 900: '#473c33', 950: '#2a231e' };
+
 export default {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,7 +11,18 @@ export default {
   darkMode: 'class',
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+  			mono: ['var(--font-mono)', 'ui-monospace', 'monospace']
+  		},
   		colors: {
+  			// One accent: every former blue, sky, orange, purple and indigo resolves to the bronze scale
+  			blue: bronze,
+  			sky: bronze,
+  			orange: bronze,
+  			purple: bronze,
+  			indigo: bronze,
+  			violet: bronze,
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

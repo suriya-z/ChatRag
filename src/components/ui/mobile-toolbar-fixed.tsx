@@ -139,8 +139,7 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
           <button
             className={cn(
               "flex items-center justify-center w-10 h-10 rounded-lg transition-colors group relative",
-              "bg-[#FFE0D0]/30 hover:bg-[#FFE0D0] dark:bg-[#2F2F2F]/30 dark:hover:bg-[#424242]",
-              "text-gray-700 dark:text-gray-200 backdrop-blur-md",
+              "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1]",
               className
             )}
           >
@@ -166,7 +165,7 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
           {/* Inner container matching ModelSelector structure */}
           <div
             style={{
-              backgroundColor: isDarkMode ? '#2F2F2F' : '#EFE1D5',
+              backgroundColor: isDarkMode ? '#2F2F2F' : '#e8e8e8',
               padding: '8px'
             }}
             className="w-full rounded-lg"
@@ -176,7 +175,7 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
               onClick={handleThemeToggle}
               className="w-full text-left text-sm transition-colors flex items-center justify-between"
               style={{
-                backgroundColor: isDarkMode ? '#2F2F2F' : '#EFE1D5',
+                backgroundColor: isDarkMode ? '#2F2F2F' : '#e8e8e8',
                 color: isDarkMode ? '#E6E6E6' : '#555',
                 padding: '12px 16px',
                 border: 'none',
@@ -185,8 +184,8 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                 boxShadow: 'none',
                 outline: 'none',
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#E5D6C9'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#EFE1D5'}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#d4d4d4'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#e8e8e8'}
             >
               <span>{t('themeLabel')}</span>
               <div className="flex-shrink-0 flex items-center justify-center">
@@ -204,7 +203,7 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                 onClick={handleTextSizeClick}
                 className="w-full text-left text-sm transition-colors flex items-center justify-between"
                 style={{
-                  backgroundColor: isDarkMode ? '#2F2F2F' : '#EFE1D5',
+                  backgroundColor: isDarkMode ? '#2F2F2F' : '#e8e8e8',
                   color: isDarkMode ? '#E6E6E6' : '#555',
                   padding: '12px 16px',
                   border: 'none',
@@ -213,8 +212,8 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                   boxShadow: 'none',
                   outline: 'none',
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#E5D6C9'}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#EFE1D5'}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#d4d4d4'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#e8e8e8'}
               >
                 <span>{t('textSizeLabel')}</span>
                 <div className="flex-shrink-0 flex items-center justify-center">
@@ -229,7 +228,7 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                 onClick={handleShareClick}
                 className="w-full text-left text-sm transition-colors flex items-center justify-between"
                 style={{
-                  backgroundColor: isDarkMode ? '#2F2F2F' : '#EFE1D5',
+                  backgroundColor: isDarkMode ? '#2F2F2F' : '#e8e8e8',
                   color: isDarkMode ? '#E6E6E6' : '#555',
                   padding: '12px 16px',
                   border: 'none',
@@ -238,8 +237,8 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                   boxShadow: 'none',
                   outline: 'none',
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#E5D6C9'}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#EFE1D5'}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#d4d4d4'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#e8e8e8'}
               >
                 <span>{t('shareLabel')}</span>
                 <div className="flex-shrink-0 flex items-center justify-center">
@@ -255,7 +254,7 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
               style={{
                 backgroundColor: isGhostMode
                   ? (isDarkMode ? 'rgba(147, 51, 234, 0.2)' : 'rgba(147, 51, 234, 0.15)')
-                  : (isDarkMode ? '#2F2F2F' : '#EFE1D5'),
+                  : (isDarkMode ? '#2F2F2F' : '#e8e8e8'),
                 color: isGhostMode
                   ? (isDarkMode ? '#c084fc' : '#9333ea')
                   : (isDarkMode ? '#E6E6E6' : '#555'),
@@ -270,14 +269,14 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                 if (isGhostMode) {
                   e.currentTarget.style.backgroundColor = isDarkMode ? 'rgba(147, 51, 234, 0.3)' : 'rgba(147, 51, 234, 0.25)';
                 } else {
-                  e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#E5D6C9';
+                  e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#d4d4d4';
                 }
               }}
               onMouseLeave={(e) => {
                 if (isGhostMode) {
                   e.currentTarget.style.backgroundColor = isDarkMode ? 'rgba(147, 51, 234, 0.2)' : 'rgba(147, 51, 234, 0.15)';
                 } else {
-                  e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#EFE1D5';
+                  e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#e8e8e8';
                 }
               }}
             >
@@ -293,7 +292,7 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                 onClick={handleDocumentsClick}
                 className="w-full text-left text-sm transition-colors flex items-center justify-between"
                 style={{
-                  backgroundColor: isDarkMode ? '#2F2F2F' : '#EFE1D5',
+                  backgroundColor: isDarkMode ? '#2F2F2F' : '#e8e8e8',
                   color: isDarkMode ? '#E6E6E6' : '#555',
                   padding: '12px 16px',
                   border: 'none',
@@ -302,8 +301,8 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                   boxShadow: 'none',
                   outline: 'none',
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#E5D6C9'}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#EFE1D5'}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#d4d4d4'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#e8e8e8'}
               >
                 <span>{t('documentsLabel')}</span>
                 <div className="flex-shrink-0 flex items-center justify-center">
@@ -318,7 +317,7 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                 onClick={handleWhatsAppClick}
                 className="w-full text-left text-sm transition-colors flex items-center justify-between"
                 style={{
-                  backgroundColor: isDarkMode ? '#2F2F2F' : '#EFE1D5',
+                  backgroundColor: isDarkMode ? '#2F2F2F' : '#e8e8e8',
                   color: isDarkMode ? '#E6E6E6' : '#555',
                   padding: '12px 16px',
                   border: 'none',
@@ -327,8 +326,8 @@ export function MobileToolbarFixed({ className }: MobileToolbarProps) {
                   boxShadow: 'none',
                   outline: 'none',
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#E5D6C9'}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#EFE1D5'}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#424242' : '#d4d4d4'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isDarkMode ? '#2F2F2F' : '#e8e8e8'}
               >
                 <span>WhatsApp</span>
                 <div className="flex-shrink-0 flex items-center justify-center">

@@ -54,7 +54,7 @@ const getTabs = () => {
 
   // Add workspace tab after admin if in multi-tenant mode
   // Use NEXT_PUBLIC_ version for client-side access
-  const deploymentMode = env.NEXT_PUBLIC_CHATRAG_DEPLOYMENT_MODE || env.CHATRAG_DEPLOYMENT_MODE || 'single-tenant';
+  const deploymentMode = env.NEXT_PUBLIC_RUNERAG_DEPLOYMENT_MODE || env.RUNERAG_DEPLOYMENT_MODE || 'single-tenant';
   if (deploymentMode === 'multi-tenant') {
     baseTabs.push({ id: 'workspace', label: 'workspace', icon: Building2, Component: WorkspaceTab });
   }
@@ -115,12 +115,12 @@ export const SettingsModal = memo(function SettingsModal({ isOpen, onOpenChange 
   const dialogClasses = useMemo(() => cn(
     'fixed left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] z-50',
     // Mobile: narrower width to prevent edge clipping, desktop: normal width
-    'p-0 gap-0 max-w-3xl w-[92vw] lg:w-[90vw] bg-[#090a0f] border border-[#1a1c24] rounded-[4px]',
+    'p-0 gap-0 max-w-3xl w-[92vw] lg:w-[90vw] bg-background border border-border rounded-[4px]',
     'overflow-hidden',
     // Mobile: auto height that fits content, desktop: fixed height
     // Increased mobile max-height to 92vh to accommodate longer i18n translations
     'h-auto lg:h-[650px] max-h-[92vh] lg:max-h-[80vh]',
-    'border border-[#1a1c24] shadow-2xl rounded-[4px]',
+    'border border-border shadow-2xl rounded-[4px]',
     styles.settingsDialog,
     styles.accelerated
   ), []);
@@ -130,8 +130,8 @@ export const SettingsModal = memo(function SettingsModal({ isOpen, onOpenChange 
     // Absolute positioned in top-right on both mobile and desktop
     'absolute right-3 top-3 lg:right-4 lg:top-4 rounded-full p-2',
     'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100',
-    'hover:bg-[#181b24] hover:text-[#38bdf8]',
-    'hover:text-white dark:hover:text-white',
+    'hover:bg-secondary hover:text-[#a08672]',
+    'hover:text-foreground dark:hover:text-foreground',
     'shadow-md transition-all duration-200 focus:outline-none cursor-pointer',
     'z-[100] w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7',
     styles.closeButton
@@ -162,7 +162,7 @@ export const SettingsModal = memo(function SettingsModal({ isOpen, onOpenChange 
 
         <div className="flex flex-col lg:flex-row h-full lg:h-[650px]">
           {/* Sidebar - reduced bottom padding on mobile for more content space */}
-          <div className={cn('w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-[#FFE0D0] dark:border-[#2A2A2A] px-3 pt-10 pb-2 lg:p-4 flex-shrink-0', styles.sidebar)}>
+          <div className={cn('w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-[#e4e4e4] dark:border-[#2A2A2A] px-3 pt-10 pb-2 lg:p-4 flex-shrink-0', styles.sidebar)}>
             {/* Settings title - smaller margin on mobile */}
             <h2 className="text-lg lg:text-2xl font-bold mb-2 lg:mb-6 px-1 text-gray-800 dark:text-gray-100">{t('settings')}</h2>
 
@@ -192,8 +192,8 @@ export const SettingsModal = memo(function SettingsModal({ isOpen, onOpenChange 
                       "flex-1 lg:flex-none min-w-0",
                       styles.tabButton,
                       activeTab === tab.id
-                        ? "bg-[#FFE0D0] dark:bg-[#2A2A2A] text-gray-900 dark:text-white"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-[#FFE0D0] dark:hover:bg-[#2A2A2A]"
+                        ? "bg-[#e4e4e4] dark:bg-[#2A2A2A] text-gray-900 dark:text-white"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-[#e4e4e4] dark:hover:bg-[#2A2A2A]"
                     )}
                     onClick={() => handleTabChange(tab.id)}
                   >

@@ -309,7 +309,7 @@ export function WhatsAppConnectionButton() {
       return `${baseStyle} border-yellow-500/50 dark:border-yellow-500/50 bg-yellow-50/50 dark:bg-yellow-950/30 hover:bg-yellow-100/70 dark:hover:bg-yellow-900/50 text-yellow-700 dark:text-yellow-400`;
     }
     // Default (not connected)
-    return `${baseStyle} border-[#FFE0D0] dark:border-[#2F2F2F] bg-transparent dark:bg-transparent hover:bg-[#FFE0D0] dark:hover:bg-[#424242] text-gray-700 dark:text-gray-200`;
+    return `${baseStyle} border-[#e4e4e4] dark:border-[#2F2F2F] bg-transparent dark:bg-transparent hover:bg-[#e4e4e4] dark:hover:bg-[#424242] text-gray-700 dark:text-gray-200`;
   };
 
   // Don't render if WhatsApp is not enabled or we're still loading the config

@@ -35,7 +35,7 @@ function PreviewPanelComponent({
           <Loader2 className="w-8 h-8 animate-spin" />
           <p className="text-sm font-medium">Generating preview...</p>
           <div className="w-32 h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-            <div className="h-full bg-[#FF6417] rounded-full animate-pulse" />
+            <div className="h-full bg-[#a08672] rounded-full animate-pulse" />
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 #!/usr/bin/env npx tsx
 /**
- * Quick script to delete/close the chatrag-voice room
+ * Quick script to delete/close the runerag-voice room
  * Run with: npx tsx scripts/close-room.ts
  */
 
@@ -29,8 +29,8 @@ async function main() {
     const rooms = await svc.listRooms();
     console.log(`Found ${rooms.length} room(s):`, rooms.map(r => r.name));
 
-    // Delete the chatrag-voice room
-    const roomName = 'chatrag-voice';
+    // Delete the runerag-voice room
+    const roomName = 'runerag-voice';
     try {
         console.log(`\nDeleting room: ${roomName}...`);
         await svc.deleteRoom(roomName);

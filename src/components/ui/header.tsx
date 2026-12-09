@@ -43,8 +43,8 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
   const { theme } = useTheme();
   const { t } = useLanguage();
   const isDarkMode = theme === 'dark';
-  const dropdownBgColor = '#11131a';
-  const dropdownBorder = '1px solid #1a1c24';
+  const dropdownBgColor = '#1c1c1c';
+  const dropdownBorder = '1px solid #2e2e2e';
 
   // Separate dropdown states for each ModelSelector instance
   const [isModelDropdownOpenClosed, setIsModelDropdownOpenClosed] = useState(false);
@@ -62,7 +62,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
   const mcpTriggerRef = useRef<HTMLButtonElement>(null);
   const { isAdmin } = useAdmin();
   const [headerLogoType, setHeaderLogoType] = useState<string>('text');
-  const [headerLogoText, setHeaderLogoText] = useState<string>('Pulsar');
+  const [headerLogoText, setHeaderLogoText] = useState<string>('RuneRAG');
   const [headerLogoUrl, setHeaderLogoUrl] = useState<string | null>(null);
   const [sidebarWidth, setSidebarWidth] = useState(256); // Default sidebar width
 
@@ -155,7 +155,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
     const savedLogoUrl = localStorage.getItem('HEADER_LOGO_URL');
 
     if (savedLogoType) setHeaderLogoType(savedLogoType);
-    if (savedLogoText && savedLogoText !== 'ChatRAG') { setHeaderLogoText(savedLogoText); } else { setHeaderLogoText('Pulsar'); localStorage.setItem('HEADER_LOGO_TEXT', 'Pulsar'); }
+    if (savedLogoText && savedLogoText !== 'RuneRAG') { setHeaderLogoText(savedLogoText); } else { setHeaderLogoText('RuneRAG'); localStorage.setItem('HEADER_LOGO_TEXT', 'RuneRAG'); }
     if (savedLogoUrl) setHeaderLogoUrl(savedLogoUrl);
 
     // Then fetch latest from server
@@ -286,10 +286,8 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
         
         /* Make header transparent in both light and dark mode */
         .header-container {
-          background-color: rgba(0, 0, 0, 0.85) !important;
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          border-bottom: 1px solid rgba(26, 28, 36, 0.8);
+          background-color: hsl(var(--background)) !important;
+          border-bottom: 1px solid hsl(var(--border));
         }
         
         /* Ensure header remains visible when keyboard is open */
@@ -332,8 +330,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                 <button
                   onClick={onToggleSidebar}
                   className={cn(
-                    "flex items-center justify-center w-9 h-9 text-zinc-100 rounded-[4px] transition-colors group relative backdrop-blur-md",
-                    "bg-[#121318]/70 border border-white/[0.08] text-zinc-200 hover:text-white hover:bg-[#181a22] hover:border-white/[0.16] rounded-lg shadow-sm transition-all"
+                    "flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1] transition-colors group relative"
                   )}
                 >
                   <PanelLeft className="h-5 w-5" />
@@ -351,8 +348,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                     onNewChat();
                   }}
                   className={cn(
-                    "flex items-center justify-center w-9 h-9 text-zinc-100 rounded-[4px] transition-colors group relative backdrop-blur-md",
-                    "bg-[#121318]/70 border border-white/[0.08] text-zinc-200 hover:text-white hover:bg-[#181a22] hover:border-white/[0.16] rounded-lg shadow-sm transition-all"
+                    "flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1] transition-colors group relative"
                   )}
                 >
                   <SquarePen className="h-5 w-5" />
@@ -370,16 +366,16 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                       <button
                         ref={modelTriggerRef}
                         className={cn(
-                          "inline-flex items-center h-9 px-3 border border-white/[0.08] hover:border-white/[0.16] bg-[#121318]/70 text-zinc-200 hover:text-white rounded-lg shadow-sm transition-all",
+                          "inline-flex items-center h-9 px-3 text-foreground hover:text-foreground rounded-lg transition-colors",
                           isModelDropdownOpenClosed
-                            ? "bg-[#11131a] text-white"
-                            : "hover:bg-[#181b24] hover:text-white bg-transparent"
+                            ? "bg-foreground/[0.08] text-white"
+                            : "hover:bg-foreground/[0.06] hover:text-foreground bg-transparent"
                         )}
                       >
-                        <span className="font-medium text-sm truncate max-w-[140px] md:max-w-none text-zinc-100">
+                        <span className="font-medium text-sm truncate max-w-[140px] md:max-w-none text-foreground">
                           {headerLogoText}
                         </span>
-                        <ChevronDown className="h-3 w-3 ml-2 opacity-60 flex-shrink-0 text-zinc-100" />
+                        <ChevronDown className="h-3 w-3 ml-2 opacity-60 flex-shrink-0 text-foreground" />
                       </button>
                     </DropdownMenuTrigger>
                   </PortalTooltip>
@@ -388,7 +384,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                     align="start"
                     side="bottom"
                     sideOffset={4}
-                    className="w-72 rounded-xl border border-white/[0.08] bg-[#121318]/95 backdrop-blur-xl shadow-2xl"
+                    className="w-72 rounded-xl border border-border bg-popover shadow-none"
                     style={{
                       backgroundColor: 'transparent',
                       border: 'none',
@@ -423,10 +419,10 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                       <button
                         ref={modelTriggerOpenRef}
                         className={cn(
-                          "inline-flex items-center h-9 px-3 border border-white/[0.08] hover:border-white/[0.16] bg-[#121318]/70 text-zinc-200 hover:text-white rounded-lg shadow-sm transition-all",
+                          "inline-flex items-center h-9 px-3 text-foreground hover:text-foreground rounded-lg transition-colors",
                           isModelDropdownOpenOpen
-                            ? "bg-[#11131a] text-white"
-                            : "hover:bg-[#181b24] hover:text-white bg-transparent"
+                            ? "bg-foreground/[0.08] text-white"
+                            : "hover:bg-foreground/[0.06] hover:text-foreground bg-transparent"
                         )}
                         style={{
                           // Ensure consistent appearance across browsers
@@ -434,10 +430,10 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                           MozAppearance: 'none'
                         }}
                       >
-                        <span className="font-medium text-sm truncate max-w-[140px] md:max-w-none text-zinc-100">
+                        <span className="font-medium text-sm truncate max-w-[140px] md:max-w-none text-foreground">
                           {headerLogoText}
                         </span>
-                        <ChevronDown className="h-3 w-3 ml-2 opacity-60 flex-shrink-0 text-zinc-100" />
+                        <ChevronDown className="h-3 w-3 ml-2 opacity-60 flex-shrink-0 text-foreground" />
                       </button>
                     </DropdownMenuTrigger>
                   </PortalTooltip>
@@ -446,7 +442,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                     align="start"
                     side="bottom"
                     sideOffset={4}
-                    className="w-72 rounded-xl border border-white/[0.08] bg-[#121318]/95 backdrop-blur-xl shadow-2xl"
+                    className="w-72 rounded-xl border border-border bg-popover shadow-none"
                     style={{
                       backgroundColor: 'transparent',
                       border: 'none',
@@ -467,7 +463,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
           {/* Right section */}
           <div className="flex items-center pointer-events-auto min-w-[80px] z-20">
             <div className={cn(
-              "flex items-center border border-white/[0.08] bg-[#121318]/70 rounded-lg mr-2 sm:mr-4 shadow-sm"
+              "flex items-center gap-1 mr-2 sm:mr-4"
             )} style={{ background: 'transparent' }}>
               {!isAuthPage && hasActiveChat ? (
                 <TextSizeSlider />
@@ -489,7 +485,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                     onProcessingComplete={handlePermanentDocProcessingComplete}
                     onProcessingError={handlePermanentDocProcessingError}
                     className={cn(
-                      "flex items-center justify-center w-9 h-9 text-zinc-100 bg-transparent hover:bg-[#FFE0D0] dark:bg-transparent dark:hover:bg-[#424242] transition-colors group relative backdrop-blur-md"
+                      "flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1] transition-colors group relative"
                     )}
                   />
                   <PortalTooltip content={t('useIncognitoChat')}>
@@ -500,10 +496,10 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                       }}
                       onClick={handleGhostModeToggle}
                       className={cn(
-                        "flex items-center justify-center w-10 h-10 rounded-[4px] text-zinc-100 transition-colors group relative backdrop-blur-md",
+                        "flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground transition-colors group relative",
                         isGhostMode
                           ? "bg-purple-500/20 hover:bg-purple-500/30 dark:bg-purple-600/20 dark:hover:bg-purple-600/30 text-purple-600 dark:text-purple-400"
-                          : "bg-transparent hover:bg-[#FFE0D0] dark:bg-transparent dark:hover:bg-[#424242]"
+                          : "bg-transparent hover:text-foreground hover:bg-foreground/[0.06]"
                       )}
                     >
                       <Ghost className="h-5 w-5" />
@@ -534,8 +530,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
             <button
               onClick={onToggleSidebar}
               className={cn(
-                "flex items-center justify-center w-10 h-10 text-zinc-100 rounded-[4px] transition-colors group relative backdrop-blur-md",
-                "bg-[#121318]/70 border border-white/[0.08] text-zinc-200 hover:text-white hover:bg-[#181a22] hover:border-white/[0.16] rounded-lg shadow-sm transition-all"
+                "flex items-center justify-center w-10 h-10 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1] transition-colors group relative"
               )}
             >
               <PanelLeft className="h-5 w-5" />
@@ -551,16 +546,16 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                   <button
                     ref={modelTriggerMobileRef}
                     className={cn(
-                      "inline-flex items-center h-9 px-3 border border-white/[0.08] hover:border-white/[0.16] bg-[#121318]/70 text-zinc-200 hover:text-white rounded-lg shadow-sm transition-all",
+                      "inline-flex items-center h-9 px-3 text-foreground hover:text-foreground rounded-lg transition-colors",
                       isModelDropdownOpenMobile
-                        ? "bg-[#11131a] text-white"
-                        : "hover:bg-[#181b24] hover:text-white bg-transparent"
+                        ? "bg-foreground/[0.08] text-white"
+                        : "hover:bg-foreground/[0.06] hover:text-foreground bg-transparent"
                     )}
                   >
-                    <span className="font-medium text-sm truncate max-w-[140px] text-zinc-100">
+                    <span className="font-medium text-sm truncate max-w-[140px] text-foreground">
                       {headerLogoText}
                     </span>
-                    <ChevronDown className="h-3 w-3 ml-2 opacity-60 flex-shrink-0 text-zinc-100" />
+                    <ChevronDown className="h-3 w-3 ml-2 opacity-60 flex-shrink-0 text-foreground" />
                   </button>
                 </DropdownMenuTrigger>
               </PortalTooltip>
@@ -569,7 +564,7 @@ export function Header({ onNewChat, onToggleSidebar, isSidebarOpen }: HeaderProp
                 align="center"
                 side="bottom"
                 sideOffset={4}
-                className="w-72 rounded-xl border border-white/[0.08] bg-[#121318]/95 backdrop-blur-xl shadow-2xl"
+                className="w-72 rounded-xl border border-border bg-popover shadow-none"
                 style={{
                   backgroundColor: 'transparent',
                   border: 'none',

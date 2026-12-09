@@ -219,7 +219,7 @@ export function MCPToolsButton({
   // Create server display info with proper icons and names
   const getServerDisplayInfo = useCallback((serverId: string) => {
     const serverMap: Record<string, { name: string; icon: string; color: string }> = {
-      'zapier': { name: 'Zapier', icon: '⚡', color: 'text-zinc-400 group-hover:text-white transition-colors' },
+      'zapier': { name: 'Zapier', icon: '⚡', color: 'text-muted-foreground group-hover:text-foreground transition-colors' },
       'coingecko-mcp': { name: 'CoinGecko MCP', icon: '🦎', color: 'text-green-600 dark:text-green-400' },
       'brave-search': { name: 'Brave Search', icon: '🔍', color: 'text-orange-600 dark:text-orange-400' },
       'supabase': { name: 'Supabase', icon: '🗄️', color: 'text-emerald-600 dark:text-emerald-400' },
@@ -315,7 +315,7 @@ export function MCPToolsButton({
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <div className="relative mt-1.5">
         <CollapsibleButton
-          icon={<Hammer className="h-5 w-5 text-zinc-400 group-hover:text-white transition-colors" />}
+          icon={<Hammer className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors" />}
           text={t('mcpToolsButton')}
           onClick={() => setIsOpen(true)}
           isActive={isOpen || isActive}
@@ -334,7 +334,7 @@ export function MCPToolsButton({
           <div className="relative px-6 py-6 border-b border-neutral-200 dark:border-neutral-800">
             {/* Close button - positioned absolute within the header */}
             <DialogPrimitive.Close
-              className="absolute left-auto right-2 top-2 rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100 hover:bg-[#FF6417] dark:hover:bg-[#FF8A4D] hover:text-white dark:hover:text-white shadow-md transition-all duration-200 focus:outline-none cursor-pointer z-10 flex items-center justify-center w-8 h-8 lg:w-7 lg:h-7"
+              className="absolute left-auto right-2 top-2 rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100 hover:bg-[#a08672] dark:hover:bg-[#b39a86] hover:text-foreground dark:hover:text-foreground shadow-md transition-all duration-200 focus:outline-none cursor-pointer z-10 flex items-center justify-center w-8 h-8 lg:w-7 lg:h-7"
               style={{
                 position: 'absolute',
                 left: 'auto',
@@ -347,7 +347,7 @@ export function MCPToolsButton({
             </DialogPrimitive.Close>
             <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 pr-10">{t('availableMcpTools')}</h2>
             <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-              ChatRAG can use tools provided by specialized servers using Model Context Protocol. 
+              RuneRAG can use tools provided by specialized servers using Model Context Protocol. 
               <a href="#" className="text-blue-600 dark:text-blue-400 hover:underline ml-1">{t('learnMore')}</a>
             </p>
           </div>

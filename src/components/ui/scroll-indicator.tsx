@@ -201,7 +201,7 @@ export function ScrollIndicator({
           onMouseLeave={onMouseLeave}
           className={cn(
             "absolute left-1/2 -translate-x-1/2 flex items-center justify-center w-8 h-8",
-            "rounded-full bg-[#EFE1D5] dark:bg-[#2F2F2F] hover:bg-[#D4C0B6]",
+            "rounded-full bg-[#e8e8e8] dark:bg-[#2F2F2F] hover:bg-[#d4d4d4]",
             "dark:hover:bg-[#424242] shadow-md z-50", // Higher z-index
             isScrollIdle && "blur-[0.8px]", // Apply blur only when idle
             direction === 'up'

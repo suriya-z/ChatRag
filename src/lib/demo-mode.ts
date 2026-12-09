@@ -3,7 +3,7 @@ type DemoEnv = {
   NEXT_PUBLIC_DEMO_MODE?: string;
 };
 
-export const DEMO_USER_STORAGE_KEY = 'chatrag_mock_user';
+export const DEMO_USER_STORAGE_KEY = 'runerag_mock_user';
 
 export function isDemoLoginAllowed(
   envVars: DemoEnv = {

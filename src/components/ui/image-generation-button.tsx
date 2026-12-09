@@ -356,15 +356,15 @@ export function ImageGenerationButton({
           onClick={handleButtonClick}
           disabled={disabled}
           className={cn(
-            "relative inline-flex h-9 items-center justify-center rounded-xl transition-colors border-[0.5px] overflow-hidden mr-0.25",
-            "bg-zinc-800/90 border border-white/[0.22] text-white hover:bg-zinc-700/90",
+            "relative inline-flex h-9 items-center justify-center rounded-lg transition-colors overflow-hidden",
+            "bg-primary/15 border border-primary/40 text-white hover:bg-primary/20",
             disabled && "opacity-50 cursor-not-allowed"
           )}
         >
           <div className="flex items-center px-3 gap-1">
-            <Palette className="h-5 w-5 text-[#E6E6E6]" />
+            <Palette className="h-5 w-5 text-foreground" />
 
-            <span className="text-sm font-medium whitespace-nowrap text-[#E6E6E6]">
+            <span className="text-sm font-medium whitespace-nowrap text-foreground">
               {(sourceImages.length > 0 || sourceImage) ? String(t('editImage')) : String(t('generateImage'))}
             </span>
 
@@ -373,8 +373,8 @@ export function ImageGenerationButton({
               className="flex items-center cursor-pointer ml-1"
             >
               <div className="flex items-center px-1 py-0 rounded-full border border-white/40 hover:bg-white/10">
-                <span className="text-[10px] text-[#E6E6E6]">{selectedAspectRatio.value}</span>
-                <ChevronDown className="h-2.5 w-2.5 ml-0.5 text-[#E6E6E6]" />
+                <span className="text-[10px] text-foreground">{selectedAspectRatio.value}</span>
+                <ChevronDown className="h-2.5 w-2.5 ml-0.5 text-foreground" />
               </div>
             </div>
           </div>
@@ -386,13 +386,13 @@ export function ImageGenerationButton({
           onClick={handleButtonClick}
           disabled={disabled}
           className={cn(
-            "relative inline-flex h-9 items-center justify-center rounded-xl transition-colors border-[0.5px] overflow-hidden mr-0.25",
-            "bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.18]",
+            "relative inline-flex h-9 items-center justify-center rounded-lg transition-colors overflow-hidden",
+            "bg-transparent border border-transparent text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1]",
             disabled && "opacity-50 cursor-not-allowed"
           )}
         >
           <div className="flex items-center px-3 gap-1">
-            <Palette className="h-5 w-5 text-zinc-400 group-hover:text-white transition-colors" />
+            <Palette className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors" />
 
             <span className="text-sm font-medium whitespace-nowrap text-gray-700 dark:text-[#9E9E9E]">
               {(sourceImages.length > 0 || sourceImage) ? String(t('editImage')) : String(t('generateImage'))}
@@ -402,7 +402,7 @@ export function ImageGenerationButton({
       ) : (
         // Use CollapsibleButton for all other states
         <CollapsibleButton
-          icon={<Palette className="h-5 w-5 text-zinc-400 group-hover:text-white transition-colors" />}
+          icon={<Palette className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors" />}
           text={(sourceImages.length > 0 || sourceImage) ? String(t('editImage')) : String(t('generateImage'))}
           onClick={handleButtonClick}
           isActive={false}
@@ -435,7 +435,7 @@ export function ImageGenerationButton({
                       className={cn(
                         "px-3 py-1.5 text-sm rounded-lg transition-colors",
                         selectedAspectRatio.value === option.value
-                          ? "bg-[#FF6417] text-white dark:bg-[#E55000]"
+                          ? "bg-[#a08672] text-white dark:bg-[#8c7461]"
                           : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
                       )}
                     >
@@ -458,7 +458,7 @@ export function ImageGenerationButton({
                       className={cn(
                         "px-3 py-1.5 text-sm rounded-lg transition-colors",
                         selectedOutputFormat.value === option.value
-                          ? "bg-[#FF6417] text-white dark:bg-[#E55000]"
+                          ? "bg-[#a08672] text-white dark:bg-[#8c7461]"
                           : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
                       )}
                     >
@@ -595,7 +595,7 @@ export function ImageGenerationButton({
                   <div className={cn(
                     "w-5 h-5 rounded flex items-center justify-center transition-colors",
                     enableSafetyChecker
-                      ? "bg-[#FF6417] dark:bg-[#E55000]"
+                      ? "bg-[#a08672] dark:bg-[#8c7461]"
                       : "border border-gray-300 dark:border-gray-600"
                   )}>
                     {enableSafetyChecker && <Check className="h-3.5 w-3.5 text-white" />}
@@ -629,7 +629,7 @@ export function ImageGenerationButton({
                   <div className={cn(
                     "w-5 h-5 rounded flex items-center justify-center transition-colors",
                     useContext
-                      ? "bg-[#FF6417] dark:bg-[#E55000]"
+                      ? "bg-[#a08672] dark:bg-[#8c7461]"
                       : "border border-gray-300 dark:border-gray-600"
                   )}>
                     {useContext && <Check className="h-3.5 w-3.5 text-white" />}

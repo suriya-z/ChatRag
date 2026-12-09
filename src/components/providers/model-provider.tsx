@@ -1,5 +1,6 @@
 'use client';
 
+import { selectModelsForProvider } from '@/lib/model-list';
 import { createContext, useContext, useState, useEffect } from 'react';
 import { env } from '@/lib/env';
 import { getSupabase } from '@/lib/supabase';
@@ -77,16 +78,8 @@ const fetchModelsFromAPI = async (): Promise<{ models: Model[], provider: 'opena
     }
 
     const data = await response.json();
-    AI_PROVIDER = data.provider; // Update the provider
-
-    let models: Model[] = [];
-    if (data.provider === 'openai') {
-      models = data.openaiModels;
-    } else if (data.provider === 'openrouter') {
-      models = data.openrouterModels;
-    } else if (data.provider === 'groq') {
-      models = data.groqModels;
-    }
+    const { provider, models } = selectModelsForProvider<Model>(data);
+    AI_PROVIDER = provider; // Update the provider
 
     // Enhance models with reasoning detection
     const enhancedModels = models.map((model: Model) => {
@@ -97,7 +90,7 @@ const fetchModelsFromAPI = async (): Promise<{ models: Model[], provider: 'opena
       };
     });
 
-    return { models: enhancedModels, provider: data.provider };
+    return { models: enhancedModels, provider };
   } catch (error) {
     console.error('Error fetching models from API:', error);
     // Fallback to environment variables
@@ -108,14 +101,12 @@ const fetchModelsFromAPI = async (): Promise<{ models: Model[], provider: 'opena
 // Fallback function to load from environment variables
 const getAvailableModelsFromEnv = (): Model[] => {
   try {
-    let models: Model[] = [];
-    if (AI_PROVIDER === 'openai') {
-      models = JSON.parse(env.NEXT_PUBLIC_OPENAI_MODELS || '[]');
-    } else if (AI_PROVIDER === 'openrouter') {
-      models = JSON.parse(env.NEXT_PUBLIC_OPENROUTER_MODELS || '[]');
-    } else if (AI_PROVIDER === 'groq') {
-      models = JSON.parse(env.NEXT_PUBLIC_GROQ_MODELS || '[]');
-    }
+    const { models } = selectModelsForProvider<Model>({
+      provider: AI_PROVIDER,
+      openaiModels: JSON.parse(env.NEXT_PUBLIC_OPENAI_MODELS || '[]'),
+      openrouterModels: JSON.parse(env.NEXT_PUBLIC_OPENROUTER_MODELS || '[]'),
+      groqModels: JSON.parse(env.NEXT_PUBLIC_GROQ_MODELS || '[]'),
+    });
 
     // Enhance with reasoning detection
     return models.map((model: Model) => {
@@ -229,14 +220,7 @@ export function ModelProvider({ children }: { children: React.ReactNode }) {
         const response = await fetch('/api/config/models');
         if (response.ok) {
           const data = await response.json();
-          let currentModelsStr = '';
-          if (data.provider === 'openai') {
-            currentModelsStr = JSON.stringify(data.openaiModels);
-          } else if (data.provider === 'openrouter') {
-            currentModelsStr = JSON.stringify(data.openrouterModels);
-          } else if (data.provider === 'groq') {
-            currentModelsStr = JSON.stringify(data.groqModels);
-          }
+          const currentModelsStr = JSON.stringify(selectModelsForProvider<Model>(data).models);
           const currentAvailableStr = JSON.stringify(availableModels);
 
           // Only refresh if models actually changed

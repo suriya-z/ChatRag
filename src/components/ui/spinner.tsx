@@ -15,7 +15,7 @@ export function Spinner({ className, size = "md" }: SpinnerProps) {
   return (
     <div className={cn("flex items-center justify-center", className)}>
       <div className={cn(
-        "animate-spin rounded-full border-solid border-[#FF6417] border-t-transparent dark:border-[#666666]",
+        "animate-spin rounded-full border-solid border-[#a08672] border-t-transparent dark:border-[#666666]",
         sizeClasses[size]
       )} />
     </div>

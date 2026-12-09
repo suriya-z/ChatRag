@@ -401,7 +401,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
     >
       <DialogContent
         ref={dialogRef}
-        className="p-0 gap-0 max-w-3xl w-[95vw] lg:w-[90vw] bg-[#FFF1E5] dark:bg-[#212121] overflow-hidden settings-dialog h-[95vh] lg:h-auto max-h-[95vh] lg:max-h-[80vh]"
+        className="p-0 gap-0 max-w-3xl w-[95vw] lg:w-[90vw] bg-[#f5f5f5] dark:bg-[#212121] overflow-hidden settings-dialog h-[95vh] lg:h-auto max-h-[95vh] lg:max-h-[80vh]"
         onPointerDownOutside={(e) => {
           // Prevent closing when clicking on select dropdown or during interactions
           if (isSelectingOption || isInteractingWithSelect) {
@@ -440,7 +440,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
       >
         {/* Custom close button with high z-index to ensure it's clickable */}
         <DialogPrimitive.Close
-          className="absolute right-4 top-4 rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100 hover:bg-[#FF6417] dark:hover:bg-[#FF8A4D] hover:text-white dark:hover:text-white shadow-md transition-all duration-200 focus:outline-none cursor-pointer z-[100] w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
+          className="absolute right-4 top-4 rounded-full p-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-100 hover:bg-[#a08672] dark:hover:bg-[#b39a86] hover:text-foreground dark:hover:text-foreground shadow-md transition-all duration-200 focus:outline-none cursor-pointer z-[100] w-8 h-8 flex items-center justify-center lg:w-7 lg:h-7"
           onClick={() => {
             setIsClosing(true);
             onOpenChange(false);
@@ -452,7 +452,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
         <DialogTitle className="sr-only">{t('settings')}</DialogTitle>
         <div className="flex flex-col lg:flex-row h-full lg:h-[650px]">
           {/* Left sidebar - horizontal tabs on mobile, vertical on desktop */}
-          <div className="w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-[#FFE0D0] dark:border-[#2A2A2A] p-4">
+          <div className="w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-[#e4e4e4] dark:border-[#2A2A2A] p-4">
             <h2 className="text-xl lg:text-2xl font-bold mb-4 lg:mb-6 px-2 text-gray-800 dark:text-gray-100">{t('settings')}</h2>
 
             <nav className="flex lg:flex-col space-x-2 lg:space-x-0 lg:space-y-1 overflow-x-auto lg:overflow-x-visible mobile-tabs-scroll">
@@ -460,8 +460,8 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 text-left rounded-xl transition-colors lg:whitespace-nowrap lg:w-full min-h-[44px] mobile-tab-responsive",
                   activeTab === 'general'
-                    ? "bg-[#FFE0D0] dark:bg-[#2A2A2A] text-gray-900 dark:text-white"
-                    : "text-gray-700 dark:text-gray-300 hover:bg-[#FFE0D0] dark:hover:bg-[#2A2A2A]"
+                    ? "bg-[#e4e4e4] dark:bg-[#2A2A2A] text-gray-900 dark:text-white"
+                    : "text-gray-700 dark:text-gray-300 hover:bg-[#e4e4e4] dark:hover:bg-[#2A2A2A]"
                 )}
                 onClick={() => setActiveTab('general')}
               >
@@ -473,8 +473,8 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 text-left rounded-xl transition-colors lg:whitespace-nowrap lg:w-full min-h-[44px] mobile-tab-responsive",
                   activeTab === 'admin'
-                    ? "bg-[#FFE0D0] dark:bg-[#2A2A2A] text-gray-900 dark:text-white"
-                    : "text-gray-700 dark:text-gray-300 hover:bg-[#FFE0D0] dark:hover:bg-[#2A2A2A]"
+                    ? "bg-[#e4e4e4] dark:bg-[#2A2A2A] text-gray-900 dark:text-white"
+                    : "text-gray-700 dark:text-gray-300 hover:bg-[#e4e4e4] dark:hover:bg-[#2A2A2A]"
                 )}
                 onClick={() => setActiveTab('admin')}
               >
@@ -492,7 +492,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
 
                 <div className="space-y-4">
                   {/* Language Selection */}
-                  <div className="flex items-center justify-between pb-4 border-b border-[#FFE0D0] dark:border-[#2A2A2A]">
+                  <div className="flex items-center justify-between pb-4 border-b border-[#e4e4e4] dark:border-[#2A2A2A]">
                     <div>
                       <h4 className="text-base font-medium text-gray-900 dark:text-white">{t('language')}</h4>
                       <p className="text-sm text-gray-500 dark:text-gray-400">{t('languageSelector')}</p>
@@ -509,9 +509,9 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                         }}
                       >
                         <SelectTrigger
-                          className="w-full sm:w-[180px] min-w-[120px] relative group border border-[#FFE0D0] dark:border-[#2A2A2A] bg-transparent mobile-select-dynamic"
+                          className="w-full sm:w-[180px] min-w-[120px] relative group border border-[#e4e4e4] dark:border-[#2A2A2A] bg-transparent mobile-select-dynamic"
                         >
-                          <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#FFE0D0] dark:bg-[#424242] transition-opacity duration-200"></div>
+                          <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#e4e4e4] dark:bg-[#424242] transition-opacity duration-200"></div>
                           <div className="relative z-10">
                             <SelectValue placeholder={t('language')} />
                           </div>
@@ -568,7 +568,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                   </div>
 
                   {/* Notification Sound Toggle */}
-                  <div className="space-y-2 pb-4 border-b border-[#FFE0D0] dark:border-[#2A2A2A]">
+                  <div className="space-y-2 pb-4 border-b border-[#e4e4e4] dark:border-[#2A2A2A]">
                     <div className="flex items-center justify-between group">
                       <div>
                         <div className="flex items-center gap-2">
@@ -576,10 +576,10 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                             <div className="relative">
                               {notificationSoundEnabled ? (
                                 <>
-                                  <Volume2 className="h-5 w-5 text-[#FF6417] dark:text-[#FF8A4D] transition-all" />
+                                  <Volume2 className="h-5 w-5 text-[#a08672] dark:text-[#b39a86] transition-all" />
                                   <span className="absolute -right-1 -top-1 flex h-3 w-3">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6417] dark:bg-[#FF8A4D] opacity-30"></span>
-                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FF6417] dark:bg-[#FF8A4D]"></span>
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#a08672] dark:bg-[#b39a86] opacity-30"></span>
+                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#a08672] dark:bg-[#b39a86]"></span>
                                   </span>
                                 </>
                               ) : (
@@ -597,7 +597,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                           checked={notificationSoundEnabled}
                           onCheckedChange={setNotificationSoundEnabled}
                           className={cn(
-                            "data-[state=checked]:!bg-[#FF6417] dark:data-[state=checked]:!bg-[#FF8A4D]",
+                            "data-[state=checked]:!bg-[#a08672] dark:data-[state=checked]:!bg-[#b39a86]",
                             "transition-all duration-300"
                           )}
                         />
@@ -606,7 +606,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
 
                     {soundOptionsVisible && (
                       <div className={cn(
-                        "mt-3 ml-2 px-2 border-l-2 border-[#FFE0D0] dark:border-[#2A2A2A] transition-all duration-300",
+                        "mt-3 ml-2 px-2 border-l-2 border-[#e4e4e4] dark:border-[#2A2A2A] transition-all duration-300",
                         notificationSoundEnabled
                           ? "max-h-40 opacity-100"
                           : "max-h-0 opacity-0 overflow-hidden"
@@ -625,12 +625,12 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                               disabled={!notificationSoundEnabled}
                             >
                               <SelectTrigger
-                                className="w-full sm:w-[180px] min-w-[120px] relative group border border-[#FFE0D0] dark:border-[#2A2A2A] bg-transparent mobile-select-dynamic"
+                                className="w-full sm:w-[180px] min-w-[120px] relative group border border-[#e4e4e4] dark:border-[#2A2A2A] bg-transparent mobile-select-dynamic"
                                 style={{
                                   opacity: notificationSoundEnabled ? 1 : 0.5,
                                 }}
                               >
-                                <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#FFE0D0] dark:bg-[#424242] transition-opacity duration-200"></div>
+                                <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#e4e4e4] dark:bg-[#424242] transition-opacity duration-200"></div>
                                 <div className="relative z-10">
                                   <SelectValue placeholder={t('soundType')} />
                                 </div>
@@ -651,7 +651,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                               onClick={testNotificationSound}
                               className={cn(
                                 "w-[180px] px-4 py-2 rounded-md transition-colors relative group",
-                                "border border-[#FFE0D0] dark:border-[#2A2A2A] bg-transparent",
+                                "border border-[#e4e4e4] dark:border-[#2A2A2A] bg-transparent",
                                 "text-gray-700 dark:text-gray-300",
                                 "flex items-center justify-center gap-2",
                                 isTestingSound && "relative",
@@ -660,17 +660,17 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                               disabled={isTestingSound || !notificationSoundEnabled}
                               title="Test notification sound"
                             >
-                              <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#FFE0D0] dark:bg-[#424242] transition-opacity duration-200"></div>
+                              <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#e4e4e4] dark:bg-[#424242] transition-opacity duration-200"></div>
                               <div className="relative z-10 flex items-center justify-center gap-2">
                                 <Volume2 className="h-4 w-4" />
                                 <span className="text-xs font-medium">{t('playSound')}</span>
                               </div>
                               {isTestingSound && (
-                                <span className="absolute inset-0 flex items-center justify-center bg-[#FFD0B5] dark:bg-[#3A3A3A] rounded-md z-20">
+                                <span className="absolute inset-0 flex items-center justify-center bg-[#d4d4d4] dark:bg-[#3A3A3A] rounded-md z-20">
                                   <span className="flex items-center space-x-1">
-                                    <span className="h-1.5 w-1.5 bg-[#FF6417] dark:bg-[#FF8A4D] rounded-full animate-pulse"></span>
-                                    <span className="h-1.5 w-1.5 bg-[#FF6417] dark:bg-[#FF8A4D] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></span>
-                                    <span className="h-1.5 w-1.5 bg-[#FF6417] dark:bg-[#FF8A4D] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></span>
+                                    <span className="h-1.5 w-1.5 bg-[#a08672] dark:bg-[#b39a86] rounded-full animate-pulse"></span>
+                                    <span className="h-1.5 w-1.5 bg-[#a08672] dark:bg-[#b39a86] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></span>
+                                    <span className="h-1.5 w-1.5 bg-[#a08672] dark:bg-[#b39a86] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></span>
                                   </span>
                                 </span>
                               )}
@@ -682,7 +682,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                   </div>
 
                   {/* Custom Background */}
-                  <div className="pb-4 border-b border-[#FFE0D0] dark:border-[#2A2A2A]">
+                  <div className="pb-4 border-b border-[#e4e4e4] dark:border-[#2A2A2A]">
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h4 className="text-base font-medium text-gray-900 dark:text-white flex items-center gap-2">
@@ -702,20 +702,20 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
 
                       <button
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-4 py-2 rounded-md transition-colors relative group border border-[#FFE0D0] dark:border-[#2A2A2A] bg-transparent text-gray-700 dark:text-gray-300 flex items-center gap-2"
+                        className="px-4 py-2 rounded-md transition-colors relative group border border-[#e4e4e4] dark:border-[#2A2A2A] bg-transparent text-gray-700 dark:text-gray-300 flex items-center gap-2"
                         disabled={isUploading}
                       >
-                        <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#FFE0D0] dark:bg-[#424242] transition-opacity duration-200"></div>
+                        <div className="absolute inset-0 rounded-md opacity-0 group-hover:opacity-100 bg-[#e4e4e4] dark:bg-[#424242] transition-opacity duration-200"></div>
                         <div className="relative z-10 flex items-center justify-center gap-2">
                           <Upload className="h-4 w-4" />
                           <span className="text-xs font-medium">{t('upload')}</span>
                         </div>
                         {isUploading && (
-                          <span className="absolute inset-0 flex items-center justify-center bg-[#FFD0B5] dark:bg-[#3A3A3A] rounded-md z-20">
+                          <span className="absolute inset-0 flex items-center justify-center bg-[#d4d4d4] dark:bg-[#3A3A3A] rounded-md z-20">
                             <span className="flex items-center space-x-1">
-                              <span className="h-1.5 w-1.5 bg-[#FF6417] dark:bg-[#FF8A4D] rounded-full animate-pulse"></span>
-                              <span className="h-1.5 w-1.5 bg-[#FF6417] dark:bg-[#FF8A4D] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></span>
-                              <span className="h-1.5 w-1.5 bg-[#FF6417] dark:bg-[#FF8A4D] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></span>
+                              <span className="h-1.5 w-1.5 bg-[#a08672] dark:bg-[#b39a86] rounded-full animate-pulse"></span>
+                              <span className="h-1.5 w-1.5 bg-[#a08672] dark:bg-[#b39a86] rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></span>
+                              <span className="h-1.5 w-1.5 bg-[#a08672] dark:bg-[#b39a86] rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></span>
                             </span>
                           </span>
                         )}
@@ -724,7 +724,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                   </div>
 
                   {backgroundImage && (
-                    <div className="mt-4 relative bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm border border-[#FFE0D0] dark:border-[#2A2A2A]">
+                    <div className="mt-4 relative bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm border border-[#e4e4e4] dark:border-[#2A2A2A]">
                       <div className="aspect-[16/9] relative">
                         <img
                           src={backgroundImage}
@@ -733,10 +733,10 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                         />
                         <button
                           onClick={() => setBackgroundImage(null)}
-                          className="absolute top-2 right-2 p-1.5 rounded-full transition-colors bg-white/80 dark:bg-gray-900/80 hover:bg-white dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 border border-[#FFE0D0] dark:border-[#2A2A2A] group"
+                          className="absolute top-2 right-2 p-1.5 rounded-full transition-colors bg-white/80 dark:bg-gray-900/80 hover:bg-white dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 border border-[#e4e4e4] dark:border-[#2A2A2A] group"
                           title="Remove"
                         >
-                          <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 bg-[#FFE0D0] dark:bg-[#424242] transition-opacity duration-200"></div>
+                          <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 bg-[#e4e4e4] dark:bg-[#424242] transition-opacity duration-200"></div>
                           <X className="h-4 w-4 relative z-10" />
                         </button>
                       </div>
@@ -752,9 +752,9 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
 
                 <div className="space-y-6">
                   {!isAdmin ? (
-                    <div className="bg-[#FFF0E8] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#FFE0D0] dark:border-[#2A2A2A]">
+                    <div className="bg-[#f5f5f5] dark:bg-[#1A1A1A] rounded-lg p-5 border border-[#e4e4e4] dark:border-[#2A2A2A]">
                       <div className="flex items-center gap-2 mb-4">
-                        <Lock className="h-5 w-5 text-[#FF6417] dark:text-[#FF8A4D]" />
+                        <Lock className="h-5 w-5 text-[#a08672] dark:text-[#b39a86]" />
                         <h4 className="text-lg font-medium text-gray-900 dark:text-white">{t('adminLogin')}</h4>
                       </div>
 
@@ -769,7 +769,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                             value={adminPassword}
                             onChange={(e) => setAdminPassword(e.target.value)}
                             placeholder="••••••••"
-                            className="bg-white dark:bg-[#212121] border border-[#FFE0D0] dark:border-[#2A2A2A]"
+                            className="bg-white dark:bg-[#212121] border border-[#e4e4e4] dark:border-[#2A2A2A]"
                           />
                           {adminError && (
                             <p className="text-sm text-red-600 dark:text-red-400">{adminError}</p>
@@ -778,7 +778,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
 
                         <Button
                           type="submit"
-                          className="w-full bg-[#FF6417] hover:bg-[#E05A15] text-white dark:bg-[#FF8A4D] dark:hover:bg-[#E05A15] dark:text-white font-medium rounded-lg"
+                          className="w-full bg-[#a08672] hover:bg-[#8c7461] text-white dark:bg-[#b39a86] dark:hover:bg-[#8c7461] dark:text-white font-medium rounded-lg"
                           disabled={isAdminLoggingIn || !adminPassword.trim()}
                         >
                           {isAdminLoggingIn ? (
@@ -794,9 +794,9 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between pb-6 mb-4 border-b border-[#FFE0D0] dark:border-[#2A2A2A]">
+                      <div className="flex items-center justify-between pb-6 mb-4 border-b border-[#e4e4e4] dark:border-[#2A2A2A]">
                         <div className="flex items-center gap-2">
-                          <ShieldAlert className="h-5 w-5 text-[#FF6417] dark:text-[#FF8A4D]" />
+                          <ShieldAlert className="h-5 w-5 text-[#a08672] dark:text-[#b39a86]" />
                           <div>
                             <h4 className="text-base font-medium text-gray-900 dark:text-white">{t('adminAuthenticated')}</h4>
                             <p className="text-sm text-gray-500 dark:text-gray-400">{t('adminAuthenticatedDesc')}</p>
@@ -829,7 +829,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
 
       <style jsx global>{`
         .settings-dialog {
-          background-color: #FFF1E5 !important; 
+          background-color: #f5f5f5 !important; 
           backdrop-filter: none !important;
           -webkit-backdrop-filter: none !important;
         }
@@ -857,7 +857,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
         
         /* Style dropdown content to match user menu */
         [data-radix-select-content] {
-          background-color: #EFE1D5 !important;
+          background-color: #e8e8e8 !important;
           border-radius: 0.5rem !important;
           overflow: hidden !important;
           padding: 0 !important;
@@ -921,7 +921,7 @@ export function SettingsModal({ isOpen, onOpenChange }: SettingsModalProps) {
         }
         
         [data-radix-select-item]:hover {
-          background-color: #FFE0D0 !important;
+          background-color: #e4e4e4 !important;
         }
         
         .dark [data-radix-select-item]:hover {

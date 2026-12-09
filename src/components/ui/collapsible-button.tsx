@@ -40,8 +40,8 @@ export function CollapsibleButton({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "relative inline-flex h-9 items-center justify-center rounded-xl transition-colors group border-[0.5px] mr-0.25",
-        isActive ? "bg-zinc-800/90 border-white/[0.22] text-white shadow-[0_0_16px_rgba(255,255,255,0.06)] hover:bg-zinc-700/90" : "bg-white/[0.04] border-white/[0.08] text-zinc-400 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.18]",
+        "relative inline-flex h-9 items-center justify-center rounded-lg transition-colors group border",
+        isActive ? "bg-primary/15 border-primary/40 text-white hover:bg-primary/20" : "bg-transparent border-transparent text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:bg-foreground/[0.1]",
         disabled && "opacity-50 cursor-not-allowed",
         className
       )}
@@ -58,7 +58,7 @@ export function CollapsibleButton({
         >
           <span className={cn(
             "flex items-center justify-center",
-            isActive ? "text-white" : "text-zinc-400 group-hover:text-white"
+            isActive ? "text-white" : "text-muted-foreground group-hover:text-foreground"
           )}>
             {icon}
           </span>
@@ -76,7 +76,7 @@ export function CollapsibleButton({
         >
           <span className={cn(
             "text-sm font-medium whitespace-nowrap pr-3",
-            isActive ? "text-white font-medium" : "text-zinc-300 group-hover:text-white"
+            isActive ? "text-white font-medium" : "text-muted-foreground group-hover:text-foreground"
           )}>
             {text}
           </span>

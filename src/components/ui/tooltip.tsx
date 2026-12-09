@@ -23,7 +23,7 @@ export function Tooltip({ content, position = 'bottom', show, anchorElement }: T
     position: 'fixed',
     zIndex: 99999,
     padding: '0.4rem 0.6rem',
-    backgroundColor: isDarkMode ? '#1A1A1A' : '#FF6417',
+    backgroundColor: isDarkMode ? '#1A1A1A' : '#a08672',
     color: isDarkMode ? '#E6E6E6' : 'white',
     borderRadius: '0.25rem',
     fontSize: '0.75rem',
